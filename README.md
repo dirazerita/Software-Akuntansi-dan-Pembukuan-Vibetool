@@ -36,7 +36,7 @@ Buka http://localhost:8000, buat akun pertama, lalu tekan **Buka contoh** untuk 
 
 ## Aplikasi Windows
 
-Setiap perubahan kode dibangun oleh GitHub Actions. Buka tab **Actions**, pilih proses terakhir yang hijau, lalu unduh **Akuntansi-Vibetool-Windows** di bagian Artifacts. Isinya:
+Unduh versi terbaru dari halaman [Releases](https://github.com/dirazerita/Software-Akuntansi-dan-Pembukuan-Vibetool/releases/latest):
 
 - `Akuntansi-Vibetool-Setup-….exe`: pasang seperti biasa.
 - `Akuntansi-Vibetool-….zip`: ekstrak, lalu jalankan `Akuntansi Vibetool.exe`.
@@ -116,5 +116,9 @@ Berkas XML disusun menurut contoh DJP, tetapi belum pernah dicoba unggah ke Core
 | `php artisan akuntansi:harian` | Pekerjaan harian, aman diulang |
 | `php artisan akuntansi:salin berkas.sqlite` | Menyalin basis data SQLite |
 | `npm install && npm run build` | Membangun ulang tampilan setelah mengubah CSS atau JS |
+
+## Menerbitkan versi baru
+
+Naikkan nomor di `config/app.php` dan `desktop/package.json`, lalu tulis catatannya di `docs/rilis/<versi>.md`. Setelah itu buka **Actions**, **Uji dan bangun**, **Run workflow**, dan isi nomor versinya. Rilis hanya terbit bila semua uji lulus.
 
 Struktur kode dan aturan pengembangannya ada di [CLAUDE.md](CLAUDE.md).

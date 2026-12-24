@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       rilis:
-        description: 'Nomor versi untuk dibuatkan draf rilis, misalnya 1.0.0. Kosongkan bila hanya membangun.'
+        description: 'Nomor versi untuk diterbitkan di Releases, misalnya 1.0.0. Kosongkan bila hanya membangun.'
         required: false
         default: ''
 
@@ -77,6 +77,13 @@ jobs:
       - name: Susun kode dan PHP
         run: node siapkan.mjs
         working-directory: desktop
+      - name: Pastikan tidak ada data atau kunci yang ikut terbungkus
+        shell: pwsh
+        working-directory: desktop
+        run: |
+          $x = Get-ChildItem bahan -Recurse -Force -File | Where-Object { $_.Name -match '^\.env($|\.)' -or $_.Name -match '\.(sqlite|sqlite-wal|key|pfx|p12)$' -or $_.Name -eq 'auth.json' -or $_.Name -eq 'kunci.txt' }
+          if ($x) { $x.FullName; throw 'Ada berkas yang tidak boleh ikut.' }
+          'Bersih.'
       - name: Bangun Setup dan ZIP
         run: npm run build
         working-directory: desktop
@@ -130,13 +137,19 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: Akuntansi-Vibetool-Windows
           path: hasil
-      - name: Buat draf rilis
+      - name: Terbitkan rilis
         run: |
-          gh release create "v$VERSI" hasil/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "Akuntansi Vibetool $VERSI" --notes "Dibuat Oleh : Harindra Darmawan. Powered By Vibetool.Id"
+          test "$VERSI" = "$(jq -r .version desktop/package.json)"
+          test -f "docs/rilis/$VERSI.md"
+          test -f "hasil/Akuntansi-Vibetool-Setup-$VERSI.exe"
+          test -f "hasil/Akuntansi-Vibetool-$VERSI.zip"
+          (cd hasil && sha256sum *.exe *.zip | tee SHA256SUMS.txt)
+          gh release create "v$VERSI" hasil/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "Akuntansi Vibetool $VERSI" --notes-file "docs/rilis/$VERSI.md"
         env:
           GH_TOKEN: ${{ github.token }}
           VERSI: ${{ inputs.rilis }}
