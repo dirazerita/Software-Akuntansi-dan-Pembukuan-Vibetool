@@ -75,7 +75,7 @@ class ApiController extends Dasar
         return $this->halaman(Produk::when($r->q, fn ($q, $c) => $q->where(fn ($x) => $x->where('nama', 'like', "%{$c}%")->orWhere('kode', $c)->orWhere('barcode', $c)))->orderBy('id'), fn ($p) => $p->only('id', 'kode', 'barcode', 'nama', 'varian', 'jenis', 'satuan', 'aktif') + ['harga_jual' => Uang::polos($p->harga_jual), 'harga_beli' => Uang::polos($p->harga_beli), 'stok' => self::qty($p->stok), 'nilai_stok' => Uang::polos($p->nilai_stok)]);
     }
 
-    public function akun()
+    public function daftarAkun()
     {
         $this->izin('akuntansi.lihat');
 

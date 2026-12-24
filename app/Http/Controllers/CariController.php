@@ -16,15 +16,16 @@ class CariController extends Dasar
     public function produk(Request $r)
     {
         $c = trim((string) $r->q);
-        $hasil = Produk::with('satuanLain')->where('aktif', true)
+        $hanyaAkun = $r->hanya === 'akun';
+        $hasil = $hanyaAkun ? [] : Produk::with('satuanLain')->where('aktif', true)
             ->when($r->boolean('kasir'), fn ($q) => $q->where('dijual', true))->when($r->boolean('stok'), fn ($q) => $q->where('jenis', 'barang'))
             ->when($r->sisi === 'jual', fn ($q) => $q->where('dijual', true))->when($r->sisi === 'beli', fn ($q) => $q->where('dibeli', true)->where('jenis', '!=', 'bundel'))
             ->when($c, fn ($q) => $q->where(fn ($x) => $x->where('nama', 'like', "%{$c}%")->orWhere('kode', 'like', "%{$c}%")->orWhere('varian', 'like', "%{$c}%")->orWhere('barcode', $c)->orWhereHas('satuanLain', fn ($s) => $s->where('barcode', $c))))
             ->orderBy('nama')->limit($r->boolean('kasir') ? 60 : 25)->get()->map(fn ($p) => self::barang($p))->all();
-        if ($r->boolean('akun') && ($c || count($hasil) < 8)) {
+        if ($hanyaAkun || $r->boolean('akun') && ($c || count($hasil) < 8)) {
             foreach (Akun::where('aktif', true)->whereDoesntHave('anak')->whereNotIn('tipe', ['kas_bank'])->when($c, fn ($q) => $q->where(fn ($x) => $x->where('nama', 'like', "%{$c}%")->orWhere('kode', 'like', "{$c}%")))
-                ->when(! $c, fn ($q) => $q->whereIn('tipe', $r->sisi === 'jual' ? ['pendapatan', 'pendapatan_lain'] : ['beban', 'aset_tetap']))->orderBy('kode')->limit(15)->get() as $a) {
-                $hasil[] = ['id' => 'a'.$a->id, 'akun_id' => $a->id, 'jenis' => 'akun', 'nama' => $a->nama, 'label' => 'Akun '.$a->namaLengkap()];
+                ->when(! $c, fn ($q) => $q->whereIn('tipe', $r->sisi === 'jual' ? ['pendapatan', 'pendapatan_lain'] : ['beban', 'aset_tetap']))->orderBy('kode')->limit($hanyaAkun ? 60 : 15)->get() as $a) {
+                $hasil[] = ['id' => 'a'.$a->id, 'akun_id' => $a->id, 'jenis' => 'akun', 'nama' => $a->nama, 'label' => ($hanyaAkun ? '' : 'Akun ').$a->namaLengkap()];
             }
         }
 

@@ -1,0 +1,1 @@
+<p {{ $attributes->merge(['class' => 'text-[.8rem] leading-relaxed']) }}>Dibuat Oleh : Harindra Darmawan. Powered By <a href="https://vibetool.id" target="_blank" rel="noopener" class="font-semibold underline underline-offset-2">Vibetool.Id</a></p>

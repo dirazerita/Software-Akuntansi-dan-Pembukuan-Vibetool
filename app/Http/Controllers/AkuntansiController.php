@@ -29,7 +29,7 @@ class AkuntansiController extends Dasar
 {
     // ---------- Bagan akun ----------
 
-    public function akun()
+    public function bagan()
     {
         $saldo = JurnalBaris::where('posting', true)->groupBy('akun_id')->selectRaw('akun_id, SUM(debit - kredit) s')->pluck('s', 'akun_id');
 

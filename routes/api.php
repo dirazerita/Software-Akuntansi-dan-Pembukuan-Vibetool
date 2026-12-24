@@ -13,7 +13,7 @@ Route::prefix('v1')->middleware(['throttle:120,1', 'kunci'])->group(function () 
     Route::post('/kontak', [A::class, 'simpanKontak']);
     Route::patch('/kontak/{id}', [A::class, 'simpanKontak'])->whereNumber('id');
     Route::get('/produk', [A::class, 'produk']);
-    Route::get('/akun', [A::class, 'akun']);
+    Route::get('/akun', [A::class, 'daftarAkun']);
     Route::get('/dokumen/{jenis}', [A::class, 'dokumen']);
     Route::post('/dokumen/{jenis}', [A::class, 'buatDokumen']);
     Route::get('/dokumen/{jenis}/{id}', [A::class, 'lihatDokumen'])->whereNumber('id');

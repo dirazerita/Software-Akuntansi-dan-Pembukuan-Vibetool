@@ -150,7 +150,7 @@ Route::middleware(['auth', 'usaha'])->group(function () {
     Route::post('/gerak-stok/{id}/batal', [Stok::class, 'batalGerak'])->middleware('izin:persediaan.hapus');
 
     Route::middleware('izin:akuntansi.lihat')->group(function () {
-        Route::get('/akun', [Akuntansi::class, 'akun']);
+        Route::get('/akun', [Akuntansi::class, 'bagan']);
         Route::get('/jurnal', [Akuntansi::class, 'jurnal']);
         Route::get('/jurnal/{id}', [Akuntansi::class, 'lihatJurnal']);
         Route::get('/anggaran', [Akuntansi::class, 'anggaran']);

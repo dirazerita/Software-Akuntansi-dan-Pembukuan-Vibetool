@@ -31,6 +31,9 @@
     --biru: #1d4f8c;
     --biru-muda: #e0ebf8;
     --sorot: #e9b63b;
+    /* Warna grafik; pasangan ini sudah diperiksa untuk buta warna di kedua tampilan. */
+    --seri-1: #0f8061;
+    --seri-2: #c98500;
     color-scheme: light;
 }
 .gelap {
@@ -54,6 +57,8 @@
     --merah-muda: #431d18;
     --biru: #8dbaf0;
     --biru-muda: #172c45;
+    --seri-1: #2ba37f;
+    --seri-2: #c98500;
     color-scheme: dark;
 }
 

@@ -1,0 +1,1 @@
+@include('errors.tampil', ['kode' => 500, 'judul' => 'Ada kesalahan di aplikasi', 'teks' => 'Datanya tidak berubah. Coba lagi; bila terulang, kirim berkas storage/logs/laravel.log ke pembuat aplikasi.'])
