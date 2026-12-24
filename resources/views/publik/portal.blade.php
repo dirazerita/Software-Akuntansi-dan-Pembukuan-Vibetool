@@ -26,5 +26,6 @@
         </form>
     </section>@endif
     <x-merek class="text-center text-tinta2" />
+    <x-bahasa class="mt-3 justify-center text-tinta2" />
 </main>
 @endsection

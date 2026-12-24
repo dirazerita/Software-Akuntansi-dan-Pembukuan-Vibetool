@@ -19,6 +19,7 @@
         <div class="w-full max-w-md max-lg:mx-auto">
             <x-pesan />
             @yield('isi')
+            <x-bahasa class="mt-8 -ml-2 text-tinta2" />
             <x-merek class="mt-10 text-tinta2 lg:hidden" />
         </div>
     </main>

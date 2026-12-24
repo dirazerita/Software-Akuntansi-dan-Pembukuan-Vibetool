@@ -129,7 +129,7 @@ class StokController extends Dasar
         $p = Produk::whereIn('id', array_map('intval', (array) $r->id))->get();
         $n = max(1, min(60, (int) $r->input('jumlah', 1)));
 
-        return \Barryvdh\DomPDF\Facade\Pdf::loadView('cetak.label', ['produk' => $p, 'n' => $n, 'kode' => $p->mapWithKeys(fn ($x) => [$x->id => Barcode::svgData($x->barcode ?: $x->kode)])])->stream('label.pdf');
+        return \App\Support\Cetak::pdf('cetak.label', ['produk' => $p, 'n' => $n, 'kode' => $p->mapWithKeys(fn ($x) => [$x->id => Barcode::svgData($x->barcode ?: $x->kode)])])->stream('label.pdf');
     }
 
     // ---------- Gerak stok ----------

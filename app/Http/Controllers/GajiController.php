@@ -12,7 +12,6 @@ use App\Models\Kasbon;
 use App\Models\KomponenGaji;
 use App\Models\Penggajian;
 use App\Models\SlipGaji;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 
@@ -52,14 +51,14 @@ class GajiController extends Dasar
         $s = SlipGaji::with('karyawan.departemen', 'penggajian.perusahaan')->findOrFail($id);
         Penggajian::findOrFail($s->penggajian_id);
 
-        return Pdf::loadView('cetak.slip', ['semua' => [$s]])->setPaper('a5', 'portrait')->stream('slip-gaji.pdf');
+        return \App\Support\Cetak::pdf('cetak.slip', ['semua' => [$s]])->setPaper('a5', 'portrait')->stream('slip-gaji.pdf');
     }
 
     public function semuaSlip(int $id)
     {
         Penggajian::findOrFail($id);
 
-        return Pdf::loadView('cetak.slip', ['semua' => SlipGaji::with('karyawan.departemen', 'penggajian.perusahaan')->where('penggajian_id', $id)->get()])->setPaper('a5', 'portrait')->stream('slip-gaji.pdf');
+        return \App\Support\Cetak::pdf('cetak.slip', ['semua' => SlipGaji::with('karyawan.departemen', 'penggajian.perusahaan')->where('penggajian_id', $id)->get()])->setPaper('a5', 'portrait')->stream('slip-gaji.pdf');
     }
 
     /** Daftar transfer untuk diunggah ke internet banking (CSV umum). */

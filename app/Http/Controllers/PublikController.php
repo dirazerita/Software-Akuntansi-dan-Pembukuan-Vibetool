@@ -12,6 +12,7 @@ use App\Models\Integrasi;
 use App\Models\Kontak;
 use App\Models\Lampiran;
 use App\Models\Pemberitahuan;
+use App\Support\Bahasa;
 use App\Support\Cetak;
 use App\Support\Gerbang;
 use Illuminate\Http\Request;
@@ -30,6 +31,7 @@ class PublikController extends Dasar
         $d = Konteks::tanpaBatas(fn () => Dokumen::with('perusahaan')->where('token', $token)->whereNotIn('status', ['draf', 'menunggu', 'ditolak', 'batal'])->first()) ?? abort(404);
         abort_unless(in_array($d->jenis, [...self::UNTUK_PELANGGAN, ...self::UNTUK_PEMASOK], true), 404);
         Konteks::pakai($d->perusahaan);
+        self::bahasa($d->kontak);
 
         return $d->load('baris.pajakRef', 'kontak');
     }
@@ -127,8 +129,15 @@ class PublikController extends Dasar
         abort_unless(strlen($token) === 40, 404);
         $k = Konteks::tanpaBatas(fn () => Kontak::with('perusahaan')->where('token', $token)->where('aktif', true)->first()) ?? abort(404);
         Konteks::pakai($k->perusahaan);
+        self::bahasa($k);
 
         return $k;
+    }
+
+    /** Halaman untuk kontak memakai bahasa yang dipilihnya sendiri, atau yang diatur di data kontaknya. */
+    private static function bahasa(?Kontak $k): void
+    {
+        request()->cookie('bahasa') || Bahasa::pakai($k?->bahasa);
     }
 
     public function portal(string $token)

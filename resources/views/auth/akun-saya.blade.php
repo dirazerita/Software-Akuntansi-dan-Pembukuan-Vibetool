@@ -1,6 +1,7 @@
 @extends('layouts.app', ['judul' => 'Akun saya'])
 @section('isi')
 <x-kepala judul="Akun dan keamanan" :sub="$u->email" />
+<section class="lembar mb-4 flex flex-wrap items-center justify-between gap-3 p-4"><span><span class="block font-semibold">Bahasa tampilan</span><span class="text-sm text-tinta2">Berlaku untuk Anda saja. Angka tetap ditulis 1.250.000,50.</span></span><x-bahasa /></section>
 <div class="grid items-start gap-4 lg:grid-cols-2">
     <form method="post" action="/akun-saya" class="lembar">
         @csrf

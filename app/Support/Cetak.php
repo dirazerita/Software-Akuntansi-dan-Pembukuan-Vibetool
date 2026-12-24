@@ -10,6 +10,18 @@ use Illuminate\Support\Facades\Storage;
 
 final class Cetak
 {
+    /** PDF dari tampilan, dalam bahasa yang sedang dipakai. */
+    public static function pdf(string $tampilan, array $data): \Barryvdh\DomPDF\PDF
+    {
+        return Pdf::loadHTML(Bahasa::halaman(view($tampilan, $data)->render()));
+    }
+
+    /** Dokumen untuk kontak memakai bahasa kontak itu, bukan bahasa orang yang mencetaknya. */
+    private static function untukKontak(Dokumen $d, string $tampilan, array $data): \Barryvdh\DomPDF\PDF
+    {
+        return Bahasa::dalam($d->kontak?->bahasa, fn () => self::pdf($tampilan, $data));
+    }
+
     /** Rekening yang ditampilkan di faktur: akun kas dan bank yang diisi nomor rekeningnya. */
     public static function rekening()
     {
@@ -28,9 +40,9 @@ final class Cetak
         $nama = str_replace(['/', '\\', ' '], '-', $d->nomor).'.pdf';
         if (in_array($ukuran, ['58', '80'], true)) {
             $tinggi = 220 + $d->baris->count() * 34;
-            $pdf = Pdf::loadView('cetak.struk', ['d' => $d, 'lebar' => (int) $ukuran])->setPaper([0, 0, $ukuran === '58' ? 164 : 227, $tinggi]);
+            $pdf = self::untukKontak($d, 'cetak.struk', ['d' => $d, 'lebar' => (int) $ukuran])->setPaper([0, 0, $ukuran === '58' ? 164 : 227, $tinggi]);
         } else {
-            $pdf = Pdf::loadView('cetak.dokumen', ['semua' => [$d]])->setPaper($ukuran === 'a5' ? 'a5' : 'a4', $ukuran === 'a5' ? 'landscape' : 'portrait');
+            $pdf = self::untukKontak($d, 'cetak.dokumen', ['semua' => [$d]])->setPaper($ukuran === 'a5' ? 'a5' : 'a4', $ukuran === 'a5' ? 'landscape' : 'portrait');
         }
 
         return $unduh ? $pdf->download($nama) : $pdf->stream($nama);
@@ -40,13 +52,13 @@ final class Cetak
     {
         $d->load('baris.produk', 'baris.pajakRef', 'baris.potongRef', 'kontak', 'perusahaan');
 
-        return Pdf::loadView('cetak.dokumen', ['semua' => [$d]])->output();
+        return self::untukKontak($d, 'cetak.dokumen', ['semua' => [$d]])->output();
     }
 
     public static function banyak(Collection $dok)
     {
         $dok->load('baris.produk', 'baris.pajakRef', 'baris.potongRef', 'kontak', 'perusahaan');
 
-        return Pdf::loadView('cetak.dokumen', ['semua' => $dok])->stream('dokumen.pdf');
+        return self::pdf('cetak.dokumen', ['semua' => $dok])->stream('dokumen.pdf');
     }
 }

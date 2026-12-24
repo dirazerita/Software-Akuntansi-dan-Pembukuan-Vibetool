@@ -38,6 +38,8 @@ Route::middleware('throttle:90,1')->group(function () {
     Route::post('/p/{token}/tagihan', [Publik::class, 'kirimTagihan'])->middleware('throttle:20,1');
 });
 
+Route::post('/bahasa', [Auth::class, 'bahasa'])->middleware('throttle:60,1');
+
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [Auth::class, 'formMasuk'])->name('login');
     Route::post('/masuk', [Auth::class, 'masuk']);

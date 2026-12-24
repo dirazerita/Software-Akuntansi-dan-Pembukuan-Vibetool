@@ -11,7 +11,7 @@
                 $lebar = ['2' => 'sm:col-span-2', '3' => 'sm:col-span-2 lg:col-span-3'][$o['lebar'] ?? ''] ?? '';
             @endphp
             @if ($t === 'centang')<div class="self-end pb-1 {{ $lebar }}"><x-centang :nama="$n" :label="$l" :nilai="$m->$n" :petunjuk="$o['petunjuk'] ?? null" /></div>
-            @elseif ($t === 'pilih')<x-pilihan :nama="$n" :label="$l" :dari="is_callable($o['dari']) ? $o['dari']() : $o['dari']" :nilai="$m->$n" :wajib="isset($o['wajib'])" :petunjuk="$o['petunjuk'] ?? null" :lebar="$lebar" />
+            @elseif ($t === 'pilih')<x-pilihan :nama="$n" :label="$l" :dari="is_callable($o['dari']) ? $o['dari']() : $o['dari']" :nilai="$m->$n" :kosong="$o['kosong'] ?? null" :wajib="isset($o['wajib'])" :petunjuk="$o['petunjuk'] ?? null" :lebar="$lebar" />
             @else<x-isian :nama="$n" :label="$l" :tipe="['teks' => 'text', 'tanggal' => 'date', 'bulat' => 'number', 'kurs' => 'qty'][$t] ?? $t" :nilai="M::tampil($m->$n, $t)" :wajib="isset($o['wajib'])" :petunjuk="$o['petunjuk'] ?? null" :lebar="$lebar" />@endif
         @endforeach
         @foreach ($kustom as $k)<x-isian :nama="'kustom['.$k->kunci.']'" :label="$k->nama" :tipe="['angka' => 'number', 'tanggal' => 'date'][$k->tipe] ?? 'text'" :nilai="$m->kustom[$k->kunci] ?? ''" />@endforeach

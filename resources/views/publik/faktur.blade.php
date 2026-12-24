@@ -16,5 +16,6 @@
         @if ($d->catatan || $d->syarat)<div class="space-y-2 border-t border-garis2 p-6 text-sm whitespace-pre-line">@if ($d->catatan)<p>{{ $d->catatan }}</p>@endif @if ($d->syarat)<p class="text-tinta2">{{ $d->syarat }}</p>@endif</div>@endif
     </article>
     <x-merek class="mt-6 text-center text-tinta2" />
+    <x-bahasa class="mt-3 justify-center text-tinta2" />
 </main>
 @endsection

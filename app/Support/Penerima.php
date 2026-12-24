@@ -21,13 +21,21 @@ final class Penerima
 
     public static function pesan(Dokumen $d, bool $pengingat = false): string
     {
+        return Bahasa::dalam($d->kontak?->bahasa, fn () => self::susunPesan($d, $pengingat));
+    }
+
+    private static function susunPesan(Dokumen $d, bool $pengingat): string
+    {
         $u = Konteks::perusahaan();
+        $en = Bahasa::kini() === 'en';
         $pola = $u->setelan($pengingat ? 'pesan.pengingat' : 'pesan.kirim') ?: ($pengingat
-            ? "Halo {nama}, kami mengingatkan tagihan {nomor} sebesar {sisa} jatuh tempo {tempo}. Rinciannya: {tautan}\nBila sudah dibayar, abaikan pesan ini. Terima kasih, {usaha}"
-            : "Halo {nama}, berikut {jenis} {nomor} sebesar {total}. Rinciannya: {tautan}\nTerima kasih, {usaha}");
+            ? ($en ? "Hello {nama}, this is a reminder that invoice {nomor} for {sisa} is due on {tempo}. Details: {tautan}\nIf you have already paid, please ignore this message. Thank you, {usaha}"
+                : "Halo {nama}, kami mengingatkan tagihan {nomor} sebesar {sisa} jatuh tempo {tempo}. Rinciannya: {tautan}\nBila sudah dibayar, abaikan pesan ini. Terima kasih, {usaha}")
+            : ($en ? "Hello {nama}, here is {jenis} {nomor} for {total}. Details: {tautan}\nThank you, {usaha}"
+                : "Halo {nama}, berikut {jenis} {nomor} sebesar {total}. Rinciannya: {tautan}\nTerima kasih, {usaha}"));
 
         return strtr($pola, [
-            '{nama}' => $d->namaKontak(), '{jenis}' => mb_strtolower($d->info('label')), '{nomor}' => $d->nomor, '{total}' => Uang::rp($d->total, $d->mata_uang), '{sisa}' => Uang::rp($d->sisa(), $d->mata_uang),
+            '{nama}' => $d->namaKontak(), '{jenis}' => mb_strtolower((string) Bahasa::t($d->info('label'))), '{nomor}' => $d->nomor, '{total}' => Uang::rp($d->total, $d->mata_uang), '{sisa}' => Uang::rp($d->sisa(), $d->mata_uang),
             '{tempo}' => $d->jatuh_tempo?->translatedFormat('j F Y') ?? '-', '{tautan}' => self::tautan($d), '{usaha}' => $u->nama,
         ]);
     }
@@ -55,7 +63,7 @@ final class Penerima
         $u = Konteks::perusahaan();
         try {
             Mail::raw(self::pesan($d, $pengingat), function ($m) use ($d, $ke, $u, $pengingat) {
-                $m->to($ke)->subject(($pengingat ? 'Pengingat: ' : '').$d->info('label').' '.$d->nomor.' dari '.$u->nama)->attachData(Cetak::isi($d), str_replace('/', '-', $d->nomor).'.pdf', ['mime' => 'application/pdf']);
+                $m->to($ke)->subject(Bahasa::dalam($d->kontak?->bahasa, fn () => ($pengingat ? Bahasa::t('Pengingat').': ' : '').Bahasa::t($d->info('label')).' '.$d->nomor.(Bahasa::kini() === 'en' ? ' from ' : ' dari ').$u->nama))->attachData(Cetak::isi($d), str_replace('/', '-', $d->nomor).'.pdf', ['mime' => 'application/pdf']);
                 if ($u->email) {
                     $m->replyTo($u->email, $u->nama);
                 }

@@ -113,7 +113,7 @@ class KasController extends Dasar
     {
         $b = Pembayaran::with('alokasi.dokumen', 'kontak', 'perusahaan')->findOrFail($id);
 
-        return \Barryvdh\DomPDF\Facade\Pdf::loadView('cetak.kuitansi', ['b' => $b])->setPaper('a5', 'landscape')->stream("kuitansi-{$b->id}.pdf");
+        return \App\Support\Cetak::pdf('cetak.kuitansi', ['b' => $b])->setPaper('a5', 'landscape')->stream("kuitansi-{$b->id}.pdf");
     }
 
     /** Bayar banyak faktur pemasok sekaligus dalam satu kali simpan. */

@@ -31,7 +31,7 @@ class MasterController extends Dasar
                 ['npwp', 'NPWP (16 digit)', 'teks', ['aturan' => 'nullable|digits_between:15,16']], ['nik', 'NIK', 'teks', ['aturan' => 'nullable|digits:16']], ['nitku', 'NITKU (22 digit)', 'teks', ['aturan' => 'nullable|digits:22']],
                 ['termin_hari', 'Jatuh tempo setelah (hari)', 'bulat'], ['batas_kredit', 'Batas kredit', 'uang', ['petunjuk' => '0 berarti tanpa batas']], ['level_harga_id', 'Level harga', 'pilih', ['dari' => fn () => M\LevelHarga::pluck('nama', 'id')]],
                 ['sales_id', 'Tenaga penjual tetap', 'pilih', ['dari' => $kontak('sales')]], ['komisi_persen', 'Komisi, bila ia tenaga penjual (%)', 'persen'],
-                ['catatan', 'Catatan', 'area', ['lebar' => 3]], ['aktif', 'Aktif', 'centang', ['awal' => 1]],
+                ['bahasa', 'Bahasa faktur dan portal', 'pilih', ['dari' => ['en' => 'English'], 'kosong' => 'Bahasa Indonesia']], ['catatan', 'Catatan', 'area', ['lebar' => 3]], ['aktif', 'Aktif', 'centang', ['awal' => 1]],
             ], ['entitas' => 'kontak', 'lihat' => '/kontak/']],
             'gudang' => ['Gudang', 'gudang', M\Gudang::class, 'persediaan', ['nama', 'kode'], ['kode' => 'Kode', 'nama' => 'Nama', 'jenis' => 'Jenis'], [
                 ['nama', 'Nama', 'teks', ['wajib' => 1]], ['kode', 'Kode', 'teks'], ['jenis', 'Jenis', 'pilih', ['dari' => ['biasa' => 'Gudang sendiri', 'konsinyasi' => 'Titipan di tempat lain (konsinyasi)'], 'wajib' => 1]],

@@ -5,6 +5,7 @@ use App\Http\Middleware\BukaPerusahaan;
 use App\Http\Middleware\CekIzin;
 use App\Http\Middleware\KepalaAman;
 use App\Http\Middleware\KunciApi;
+use App\Http\Middleware\PilihBahasa;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -22,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['usaha' => BukaPerusahaan::class, 'izin' => CekIzin::class, 'kunci' => KunciApi::class]);
         $middleware->append(KepalaAman::class);
+        $middleware->web(append: [PilihBahasa::class]);
         $middleware->redirectGuestsTo('/masuk');
         $middleware->redirectUsersTo('/');
     })

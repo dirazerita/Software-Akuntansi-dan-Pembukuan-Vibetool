@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Support\Bahasa;
 use App\Support\Penerima;
 use App\Support\Totp;
 use Illuminate\Http\Request;
@@ -144,6 +145,15 @@ class AuthController extends Dasar
         }
 
         return redirect('/masuk')->with('pesan', 'Kata sandi sudah diganti. Silakan masuk.');
+    }
+
+    /** Ganti bahasa tampilan; berlaku juga sebelum masuk. */
+    public function bahasa(Request $r)
+    {
+        $r->validate(['bahasa' => 'required|in:'.implode(',', array_keys(Bahasa::PILIHAN))]);
+        $r->user()?->update(['bahasa' => $r->bahasa]);
+
+        return back()->withCookie(cookie()->forever('bahasa', $r->bahasa));
     }
 
     public function akunSaya(Request $r)

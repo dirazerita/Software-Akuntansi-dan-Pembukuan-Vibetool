@@ -5,7 +5,6 @@ namespace App\Support;
 use App\Akuntansi\Konteks;
 use App\Akuntansi\Uang;
 use App\Laporan\Tabel;
-use Barryvdh\DomPDF\Facade\Pdf;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
@@ -121,6 +120,6 @@ final class Ekspor
 
     public static function pdf(Tabel $t): string
     {
-        return Pdf::loadView('cetak.laporan', ['t' => $t, 'usaha' => Konteks::perusahaan()])->setPaper('a4', count($t->kolom) > 6 ? 'landscape' : 'portrait')->output();
+        return Cetak::pdf('cetak.laporan', ['t' => $t, 'usaha' => Konteks::perusahaan()])->setPaper('a4', count($t->kolom) > 6 ? 'landscape' : 'portrait')->output();
     }
 }
