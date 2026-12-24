@@ -80,7 +80,7 @@ final class Dagang
         $isi = [];
         if (in_array($menurut, ['produk', 'kategori'], true)) {
             $baris = DokumenBaris::with('dokumen', 'produk.kategori')->whereIn('dokumen_id', $this->dok([$faktur, $retur])->select('id'))->whereNotNull('produk_id')->get();
-            $hpp = $jual ? $this->hppBaris($baris) : [];
+            $hpp = $jual ? self::hppBaris($baris) : [];
             foreach ($baris as $b) {
                 $f = $b->dokumen->jenis === $retur ? -1 : 1;
                 $k = $menurut === 'produk' ? $b->produk->kode.' '.$b->produk->namaLengkap() : ($b->produk->kategori?->nama ?? 'Tanpa kategori');
@@ -121,7 +121,7 @@ final class Dagang
     }
 
     /** Harga pokok per baris faktur, dari mutasi stok atau surat jalan asalnya. */
-    private function hppBaris($baris): array
+    public static function hppBaris($baris): array
     {
         $hasil = StokMutasi::where('sumber_type', 'Dokumen')->whereIn('baris_id', $baris->pluck('id'))->groupBy('baris_id')->selectRaw('baris_id, -SUM(nilai) n')->pluck('n', 'baris_id')->map(fn ($x) => (int) $x)->all();
         foreach ($baris->filter(fn ($b) => $b->asal_baris_id && ! isset($hasil[$b->id])) as $b) {

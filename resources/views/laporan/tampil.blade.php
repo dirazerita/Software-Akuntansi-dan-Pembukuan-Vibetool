@@ -11,6 +11,7 @@
     @foreach (['xlsx' => 'Excel', 'csv' => 'CSV', 'pdf' => 'PDF'] as $u => $l)<a class="tbl" href="/laporan/{{ $k }}?{{ http_build_query($q + ['unduh' => $u]) }}" @if ($u === 'pdf') target="_blank" @endif><x-ikon n="download" />{{ $l }}</a>@endforeach
     <button type="button" class="tbl tbl-ikon" onclick="print()" aria-label="Cetak"><x-ikon n="printer" /></button>
 </x-kepala>
+@if ($k === 'rakitan')@include('laporan.rakit')@else
 <form class="lembar tanpa-cetak mb-4 p-3" x-data>
     <div class="flex flex-wrap items-end gap-3">
         @if ($pakaiAwal)<label class="label mb-0">Dari<input type="date" name="dari" value="{{ $s->dari->toDateString() }}" class="isian"></label>@endif
@@ -26,6 +27,7 @@
     </div>
     <div class="mt-3 flex flex-wrap gap-2">@foreach ($cepat as $l => [$a, $b])<a class="tbl tbl-kecil" href="?{{ http_build_query(['dari' => $a->toDateString(), 'sampai' => $b->toDateString()] + $q) }}">{{ $l }}</a>@endforeach</div>
 </form>
+@endif
 @if ($t->grafik)<div class="lembar mb-4 p-4"><x-grafik :g="$t->grafik" :judul="$t->judul" /></div>@endif
 <div class="lembar">
     @if ($t->kosong())<x-kosong ikon="chart-column" judul="Belum ada data">Tidak ada transaksi yang cocok dengan saringan ini.</x-kosong>
@@ -38,5 +40,5 @@
     </tbody></table></div>@endif
 </div>
 @foreach ($t->catatan as $c)<p class="mt-3 max-w-[75ch] text-sm whitespace-pre-line text-tinta2">{{ $c }}</p>@endforeach
-@if (\App\Akuntansi\Konteks::boleh('laporan.lihat'))<details class="lembar tanpa-cetak mt-4"><summary class="cursor-pointer px-4 py-3 font-semibold">Simpan atau jadwalkan laporan ini</summary><form method="post" action="/laporan/{{ $k }}/simpan" class="flex flex-wrap items-end gap-3 border-t border-garis2 p-4">@csrf<input type="hidden" name="saringan" value="{{ json_encode($q) }}"><x-isian nama="nama" label="Nama" :nilai="$t->judul" wajib /><x-pilihan nama="jadwal" label="Kirim lewat email" :dari="['harian' => 'Setiap hari', 'mingguan' => 'Setiap minggu', 'bulanan' => 'Setiap bulan']" kosong="Tidak dikirim" /><x-isian nama="penerima" label="Email penerima" petunjuk="{{ \App\Support\Penerima::surelSiap() ? 'Pisahkan dengan koma' : 'Belum aktif: SMTP belum diatur di server' }}" /><button class="tbl">Simpan laporan</button></form></details>@endif
+@if (\App\Akuntansi\Konteks::boleh('laporan.lihat'))<details class="lembar tanpa-cetak mt-4"><summary class="cursor-pointer px-4 py-3 font-semibold">Simpan atau jadwalkan laporan ini</summary><form method="post" action="/laporan/{{ $k }}/simpan" class="flex flex-wrap items-end gap-3 border-t border-garis2 p-4">@csrf<input type="hidden" name="saringan" value="{{ json_encode($q) }}"><x-isian nama="nama" label="Nama" :nilai="$tersimpan?->nama ?? $t->judul" wajib /><x-pilihan nama="jadwal" label="Kirim lewat email" :nilai="$tersimpan?->jadwal" :dari="['harian' => 'Setiap hari', 'mingguan' => 'Setiap minggu', 'bulanan' => 'Setiap bulan']" kosong="Tidak dikirim" /><x-isian nama="penerima" label="Email penerima" :nilai="$tersimpan?->penerima" petunjuk="{{ \App\Support\Penerima::surelSiap() ? 'Pisahkan dengan koma' : 'Belum aktif: SMTP belum diatur di server' }}" />@if ($tersimpan && \App\Akuntansi\Konteks::boleh('laporan.buat'))<button class="tbl tbl-utama" name="timpa" value="{{ $tersimpan->id }}">Perbarui "{{ $tersimpan->nama }}"</button><button class="tbl">Simpan sebagai baru</button>@else<button class="tbl">Simpan laporan</button>@endif</form></details>@endif
 @endsection

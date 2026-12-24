@@ -29,11 +29,11 @@ Route::middleware('throttle:90,1')->group(function () {
     Route::get('/f/{token}', [Publik::class, 'faktur']);
     Route::get('/f/{token}/pdf', [Publik::class, 'pdf']);
     Route::get('/f/{token}/gambar/{jenis}', [Publik::class, 'gambar'])->whereIn('jenis', ['logo', 'qris']);
-    Route::post('/f/{token}/bayar', [Publik::class, 'bayar'])->middleware('throttle:10,1');
-    Route::post('/f/{token}/jawab', [Publik::class, 'jawab'])->middleware('throttle:10,1');
-    Route::post('/f/{token}/pemasok', [Publik::class, 'jawabPemasok'])->middleware('throttle:10,1');
+    Route::post('/f/{token}/bayar', [Publik::class, 'bayar'])->middleware('throttle:20,1');
+    Route::post('/f/{token}/jawab', [Publik::class, 'jawab'])->middleware('throttle:20,1');
+    Route::post('/f/{token}/pemasok', [Publik::class, 'jawabPemasok'])->middleware('throttle:20,1');
     Route::get('/p/{token}', [Publik::class, 'portal']);
-    Route::post('/p/{token}/tagihan', [Publik::class, 'kirimTagihan'])->middleware('throttle:6,1');
+    Route::post('/p/{token}/tagihan', [Publik::class, 'kirimTagihan'])->middleware('throttle:20,1');
 });
 
 Route::middleware('guest')->group(function () {

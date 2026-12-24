@@ -14,6 +14,9 @@ final class Laporan
         $p = fn (string $m, ...$a) => fn (Saringan $s) => (new Pajakan($s))->$m(...$a);
 
         return [
+            'Buatan sendiri' => [
+                'rakitan' => ['Susun laporan sendiri', 'Pilih kolom, kelompok, saringan, dan hitungan', ['rakitan'], fn (Saringan $s) => Rakitan::buat(Rakitan::rapikan($s->get('rakit')), $s)],
+            ],
             'Keuangan' => [
                 'neraca' => ['Neraca', 'Aset, kewajiban, dan ekuitas pada satu tanggal', ['banding', 'dimensi'], $k('neraca')],
                 'laba_rugi' => ['Laba rugi', 'Pendapatan dan beban dalam satu periode', ['banding', 'dimensi', 'basis'], $k('labaRugi')],
@@ -86,7 +89,7 @@ final class Laporan
         ];
     }
 
-    private const IZIN = ['Keuangan' => 'laporan', 'Buku' => 'akuntansi', 'Penjualan' => 'penjualan', 'Piutang dan utang' => 'laporan', 'Pembelian' => 'pembelian', 'Persediaan' => 'persediaan', 'Pajak' => 'pajak', 'Aset, gaji, dan proyek' => 'laporan'];
+    private const IZIN = ['Buatan sendiri' => 'laporan', 'Keuangan' => 'laporan', 'Buku' => 'akuntansi', 'Penjualan' => 'penjualan', 'Piutang dan utang' => 'laporan', 'Pembelian' => 'pembelian', 'Persediaan' => 'persediaan', 'Pajak' => 'pajak', 'Aset, gaji, dan proyek' => 'laporan'];
 
     public static function info(string $kunci): array
     {

@@ -4,6 +4,7 @@ import dokumen from './dokumen';
 import pilih from './pilih';
 import jurnal from './jurnal';
 import kasir from './kasir';
+import rakitan from './rakitan';
 
 window.Angka = { baca, tulis, tulisQty };
 
@@ -49,6 +50,7 @@ Alpine.data('dokumen', dokumen);
 Alpine.data('pilih', pilih);
 Alpine.data('jurnal', jurnal);
 Alpine.data('kasir', kasir);
+Alpine.data('rakitan', rakitan);
 
 Alpine.store('tema', {
     gelap: document.documentElement.classList.contains('gelap'),
