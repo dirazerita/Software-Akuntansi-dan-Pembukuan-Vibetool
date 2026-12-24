@@ -51,7 +51,7 @@ class BerandaController extends Dasar
         $kas = $b('kas') ? Akun::kas()->whereDoesntHave('anak')->where('aktif', true)->orderBy('kode')->get()->map(fn ($a) => [$a, (int) JurnalBaris::where('akun_id', $a->id)->where('posting', true)->where('tanggal', '<=', $hari)->sum(DB::raw('debit - kredit'))]) : null;
         $u = Konteks::perusahaan();
         $adaFaktur = Dokumen::where('jenis', 'faktur_jual')->exists();
-        $langkah = $u->contoh || $u->setelan('panduan_selesai') ? [] : [
+        $langkah = $u->contoh || $u->setelan('panduan_selesai') || ! Konteks::boleh('pengaturan.buat') ? [] : [
             ['Lengkapi identitas dan logo perusahaan', '/pengaturan/perusahaan', (bool) $u->alamat], ['Isi saldo awal', '/saldo-awal', \App\Models\Jurnal::where('jenis', 'saldo_awal')->exists()],
             ['Tambah pelanggan dan pemasok', '/data/kontak', \App\Models\Kontak::count() > 1], ['Tambah produk atau jasa', '/produk', Produk::exists()], ['Buat faktur pertama', '/dokumen/baru/faktur_jual', $adaFaktur],
         ];
@@ -69,7 +69,7 @@ class BerandaController extends Dasar
 
     public function pemberitahuan()
     {
-        $q = Pemberitahuan::where(fn ($x) => $x->whereNull('user_id')->orWhere('user_id', auth()->id()));
+        $q = Pemberitahuan::untukSaya();
         $data = (clone $q)->latest('id')->paginate(40);
         $q->whereNull('dibaca_pada')->update(['dibaca_pada' => now()]);
 

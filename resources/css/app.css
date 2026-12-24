@@ -94,6 +94,7 @@
     h1, h2, h3 { text-wrap: balance; letter-spacing: -0.01em; }
     :focus-visible { outline: 2px solid var(--aksen); outline-offset: 2px; }
     main .grid > * { min-width: 0; }
+    main form.grid > .tbl { align-self: end; }
     [x-cloak] { display: none !important; }
     ::placeholder { color: var(--tinta-3); opacity: 1; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

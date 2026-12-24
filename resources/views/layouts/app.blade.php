@@ -9,6 +9,7 @@
         [null, 'house', array_filter([
             ['/', 'Beranda', 'house', $di('/')],
             $b('kas.buat') ? ['/catat', 'Catat cepat', 'hand-coins', $di('catat*')] : null,
+            $b('klaim.buat') ? ['/klaim', 'Klaim biaya', 'wallet', $di('klaim')] : null,
             $b('penjualan.buat') ? ['/kasir', 'Kasir', 'scan-barcode', $di('kasir')] : null,
         ])],
         $b('penjualan.lihat') ? ['Penjualan', 'receipt-text', array_filter([$dok('faktur_jual'), $dok('penawaran'), ...($sederhana ? [] : [$dok('pesanan_jual'), $dok('surat_jalan')]), $dok('retur_jual'), $sederhana ? null : ['/data/target', 'Target penjualan', null, $di('data/target*')]])] : null,
@@ -23,7 +24,7 @@
         $b('pajak.lihat') ? ['Pajak', 'percent', [['/pajak', 'Kewajiban pajak', null, $di('pajak')], ['/data/pajak', 'Jenis pajak', null, $di('data/pajak*')], ['/pajak/hitung', 'Kalkulator pajak', null, $di('pajak/hitung')]]] : null,
     ]);
     $bawah = array_filter([['/laporan', 'Laporan', 'chart-column', $di('laporan*')], ['/asisten', 'Asisten', 'bot', $di('asisten*')], $b('pengaturan.lihat') ? ['/pengaturan', 'Pengaturan', 'settings', $di('pengaturan*', 'data/cabang*', 'data/departemen*', 'data/kolom-kustom*', 'data/persetujuan*')] : null, ['/panduan', 'Panduan', 'circle-help', $di('panduan')], ['/tentang', 'Tentang', 'info', $di('tentang')]]);
-    $kabar = \App\Models\Pemberitahuan::whereNull('dibaca_pada')->where(fn ($q) => $q->whereNull('user_id')->orWhere('user_id', auth()->id()))->count();
+    $kabar = \App\Models\Pemberitahuan::whereNull('dibaca_pada')->untukSaya()->count();
 @endphp
 @section('badan')
 <div x-data="{ menu: false }" class="lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)]">

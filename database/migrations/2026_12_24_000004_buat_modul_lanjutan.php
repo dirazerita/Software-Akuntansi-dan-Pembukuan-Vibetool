@@ -291,6 +291,7 @@ return new class extends Migration
             $t->string('isi', 500)->nullable();
             $t->string('tautan')->nullable();
             $t->string('kunci', 100)->nullable();
+            $t->string('izin', 40)->nullable();
             $t->timestamp('dibaca_pada')->nullable();
             $t->index(['perusahaan_id', 'kunci']);
         });

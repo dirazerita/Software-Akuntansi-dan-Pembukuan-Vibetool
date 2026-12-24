@@ -430,4 +430,30 @@ class HttpTest extends TestCase
         $this->assertStringContainsString('tu_1', $hasil);
         $this->assertStringContainsString('50.000', str_replace('50000', '50.000', $hasil));
     }
+
+    public function test_klaim_karyawan_sampai_diganti(): void
+    {
+        $this->buka();
+        $pemilik = User::first();
+        $k = $this->sebagai('Karyawan');
+        $akun = \App\Models\Akun::where('tipe', 'beban')->whereDoesntHave('anak')->value('id');
+        $this->actingAs($k)->get('/klaim')->assertOk();
+        $this->get('/')->assertOk();
+        $this->get('/pembayaran')->assertForbidden();
+        $this->get('/dokumen/daftar/biaya')->assertForbidden();
+        $this->post('/klaim', ['tanggal' => today()->toDateString(), 'akun_id' => $akun, 'jumlah' => '150.000', 'keterangan' => 'Bensin antar barang', 'nota' => \Illuminate\Http\UploadedFile::fake()->create('nota.pdf', 20, 'application/pdf')])->assertSessionHas('pesan');
+        $d = Dokumen::where('jenis', 'biaya')->latest('id')->first();
+        $this->assertSame(['draf', 15000000], [$d->status, $d->total]);
+        $this->get("/klaim/{$d->id}/nota")->assertOk();
+        $this->get("/dokumen/{$d->id}")->assertForbidden();
+        $this->post('/klaim', ['tanggal' => today()->toDateString(), 'akun_id' => \App\Akuntansi\Peta::id('kas'), 'jumlah' => '1.000', 'keterangan' => 'Salah akun'])->assertSessionHas('galat');
+        // Kabar pemeriksaan sampai ke pemilik, tetapi tidak ke karyawan.
+        $this->get('/pemberitahuan')->assertDontSee('perlu diperiksa');
+        $this->actingAs($this->sebagai('Kasir'))->get("/klaim/{$d->id}/nota")->assertForbidden();
+        $this->actingAs($pemilik->fresh())->get('/pemberitahuan')->assertSee('perlu diperiksa');
+        $this->get("/dokumen/{$d->id}")->assertOk()->assertSee('nota.pdf');
+        $this->post("/dokumen/{$d->id}/sahkan")->assertSessionHasNoErrors();
+        $this->assertSame('terbuka', $d->fresh()->status);
+        $this->actingAs($k->fresh())->get('/klaim')->assertSee('Disetujui, belum dibayar');
+    }
 }

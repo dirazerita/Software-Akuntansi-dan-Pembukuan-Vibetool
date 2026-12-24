@@ -1,0 +1,592 @@
+{
+ "coa_template": {
+  "status": "ada",
+  "di": "Dibuat otomatis saat menambah perusahaan, enam pilihan bidang",
+  "nama": "Bagan akun menurut bidang usaha"
+ },
+ "jurnal_umum": {
+  "status": "ada",
+  "di": "Akuntansi, Jurnal",
+  "nama": "Jurnal umum"
+ },
+ "jurnal_berulang": {
+  "status": "ada",
+  "di": "Akuntansi, Transaksi berulang",
+  "nama": "Jurnal dan transaksi berulang"
+ },
+ "jurnal_pembalik": {
+  "status": "ada",
+  "di": "Isian \"Balik otomatis pada\" di jurnal",
+  "nama": "Jurnal pembalik"
+ },
+ "tutup_buku": {
+  "status": "ada",
+  "di": "Akuntansi, Tutup buku",
+  "nama": "Tutup buku dan kunci periode"
+ },
+ "saldo_awal": {
+  "status": "ada",
+  "di": "Akuntansi, Saldo awal, termasuk piutang dan utang per faktur",
+  "nama": "Saldo awal"
+ },
+ "approval": {
+  "status": "ada",
+  "di": "Pengaturan, Persetujuan",
+  "nama": "Persetujuan bertingkat"
+ },
+ "audit_log": {
+  "status": "ada",
+  "di": "Pengaturan, Jejak perubahan",
+  "nama": "Jejak perubahan"
+ },
+ "lampiran": {
+  "status": "ada",
+  "di": "Di setiap transaksi",
+  "nama": "Lampiran dokumen"
+ },
+ "mode_sederhana": {
+  "status": "ada",
+  "di": "Catat cepat, dan pilihan mode sederhana di profil perusahaan",
+  "nama": "Mode sederhana"
+ },
+ "penawaran": {
+  "status": "ada",
+  "di": "Penjualan, Penawaran; bisa disetujui pelanggan lewat tautan",
+  "nama": "Penawaran"
+ },
+ "pesanan_jual": {
+  "status": "ada",
+  "di": "Penjualan, Pesanan penjualan",
+  "nama": "Pesanan penjualan"
+ },
+ "surat_jalan": {
+  "status": "ada",
+  "di": "Penjualan, Surat jalan",
+  "nama": "Surat jalan"
+ },
+ "faktur_jual": {
+  "status": "ada",
+  "di": "Penjualan, Faktur penjualan",
+  "nama": "Faktur penjualan"
+ },
+ "retur_jual": {
+  "status": "ada",
+  "di": "Penjualan, Retur penjualan",
+  "nama": "Retur penjualan"
+ },
+ "uang_muka_jual": {
+  "status": "ada",
+  "di": "Faktur uang muka dan pembayaran di muka",
+  "nama": "Uang muka pelanggan"
+ },
+ "faktur_berulang": {
+  "status": "ada",
+  "di": "Tombol di faktur, dan Transaksi berulang",
+  "nama": "Faktur berulang"
+ },
+ "termin": {
+  "status": "ada",
+  "di": "Satu pesanan ditagih beberapa kali dengan potongan uang muka",
+  "nama": "Penagihan bertahap"
+ },
+ "level_harga": {
+  "status": "ada",
+  "di": "Produk dan stok, Level harga; harga grosir dan promo per produk",
+  "nama": "Level dan daftar harga"
+ },
+ "batas_kredit": {
+  "status": "ada",
+  "di": "Data kontak",
+  "nama": "Batas kredit pelanggan"
+ },
+ "komisi_sales": {
+  "status": "ada",
+  "di": "Laporan Komisi dan target",
+  "nama": "Komisi tenaga penjual"
+ },
+ "template_faktur": {
+  "status": "ada",
+  "di": "Tiga bentuk, warna, logo, tanda tangan, dan catatan kaki. Belum ada perancang bebas",
+  "nama": "Bentuk cetakan faktur"
+ },
+ "tautan_faktur": {
+  "status": "ada",
+  "di": "Tombol Salin tautan di faktur",
+  "nama": "Tautan faktur"
+ },
+ "portal_pelanggan": {
+  "status": "ada",
+  "di": "Tombol di halaman kontak",
+  "nama": "Halaman tagihan pelanggan"
+ },
+ "pengingat_tagihan": {
+  "status": "ada",
+  "di": "Dikirim otomatis sesuai hari yang diatur",
+  "nama": "Pengingat tagihan"
+ },
+ "konsinyasi": {
+  "status": "ada",
+  "di": "Gudang jenis konsinyasi dan laporannya",
+  "nama": "Barang titipan"
+ },
+ "pos": {
+  "status": "ada",
+  "di": "Menu Kasir, dengan barcode dan struk",
+  "nama": "Kasir"
+ },
+ "titip_utang": {
+  "status": "ada",
+  "di": "Catat cepat, Catatan utang",
+  "nama": "Catatan utang"
+ },
+ "permintaan_beli": {
+  "status": "ada",
+  "di": "Pembelian, Permintaan pembelian",
+  "nama": "Permintaan pembelian"
+ },
+ "pesanan_beli": {
+  "status": "ada",
+  "di": "Pembelian, Pesanan pembelian",
+  "nama": "Pesanan pembelian"
+ },
+ "penerimaan_barang": {
+  "status": "ada",
+  "di": "Pembelian, Penerimaan barang",
+  "nama": "Penerimaan barang"
+ },
+ "faktur_beli": {
+  "status": "ada",
+  "di": "Pembelian, Faktur pembelian",
+  "nama": "Faktur pembelian"
+ },
+ "retur_beli": {
+  "status": "ada",
+  "di": "Pembelian, Retur pembelian",
+  "nama": "Retur pembelian"
+ },
+ "uang_muka_beli": {
+  "status": "ada",
+  "di": "Faktur uang muka dan pembayaran di muka",
+  "nama": "Uang muka ke pemasok"
+ },
+ "biaya": {
+  "status": "ada",
+  "di": "Pembelian, Biaya",
+  "nama": "Biaya"
+ },
+ "klaim_biaya": {
+  "status": "ada",
+  "di": "Menu Klaim biaya, dengan peran Karyawan",
+  "nama": "Klaim biaya karyawan"
+ },
+ "biaya_impor": {
+  "status": "ada",
+  "di": "Produk dan stok, Gerak stok, Ubah nilai",
+  "nama": "Biaya tambahan barang masuk"
+ },
+ "bayar_massal": {
+  "status": "ada",
+  "di": "Kas dan bank, Bayar massal",
+  "nama": "Bayar banyak faktur"
+ },
+ "multi_gudang": {
+  "status": "ada",
+  "di": "Produk dan stok, Gudang",
+  "nama": "Banyak gudang"
+ },
+ "transfer_gudang": {
+  "status": "ada",
+  "di": "Gerak stok, Pindah gudang",
+  "nama": "Pindah gudang"
+ },
+ "stok_opname": {
+  "status": "ada",
+  "di": "Gerak stok, Opname",
+  "nama": "Stok opname"
+ },
+ "penyesuaian_stok": {
+  "status": "ada",
+  "di": "Gerak stok, Penyesuaian",
+  "nama": "Penyesuaian stok"
+ },
+ "hpp_rata": {
+  "status": "ada",
+  "di": "Pilihan saat menambah perusahaan",
+  "nama": "Harga pokok rata-rata"
+ },
+ "hpp_fifo": {
+  "status": "ada",
+  "di": "Pilihan saat menambah perusahaan",
+  "nama": "Harga pokok FIFO"
+ },
+ "batch_kedaluwarsa": {
+  "status": "ada",
+  "di": "Cara melacak di produk, dan laporannya",
+  "nama": "Batch dan kedaluwarsa"
+ },
+ "nomor_seri": {
+  "status": "ada",
+  "di": "Cara melacak di produk",
+  "nama": "Nomor seri"
+ },
+ "multi_satuan": {
+  "status": "ada",
+  "di": "Satuan lain di produk",
+  "nama": "Banyak satuan"
+ },
+ "varian": {
+  "status": "ada",
+  "di": "Isian Varian di produk",
+  "nama": "Varian"
+ },
+ "bundel": {
+  "status": "ada",
+  "di": "Jenis produk Paket",
+  "nama": "Paket barang"
+ },
+ "barcode": {
+  "status": "ada",
+  "di": "Kasir, dan cetak label di produk",
+  "nama": "Barcode dan label"
+ },
+ "stok_minimum": {
+  "status": "ada",
+  "di": "Data produk dan laporannya",
+  "nama": "Batas stok minimum"
+ },
+ "produksi": {
+  "status": "ada",
+  "di": "Resep di produk, lalu Gerak stok, Produksi. Belum ada BOM bertingkat dan perintah kerja per tahap",
+  "nama": "Produksi dengan resep"
+ },
+ "reorder_otomatis": {
+  "status": "ada",
+  "di": "Menu Barang perlu dipesan, langsung menjadi pesanan",
+  "nama": "Saran pesan ulang"
+ },
+ "transfer_bank": {
+  "status": "ada",
+  "di": "Kas dan bank",
+  "nama": "Pindah kas"
+ },
+ "rekonsiliasi": {
+  "status": "ada",
+  "di": "Kas dan bank, Rekonsiliasi",
+  "nama": "Rekonsiliasi bank"
+ },
+ "impor_mutasi": {
+  "status": "ada",
+  "di": "CSV atau Excel dari internet banking",
+  "nama": "Impor mutasi bank"
+ },
+ "aturan_bank": {
+  "status": "ada",
+  "di": "Kas dan bank, Aturan mutasi",
+  "nama": "Aturan mutasi otomatis"
+ },
+ "giro": {
+  "status": "ada",
+  "di": "Kas dan bank, Giro",
+  "nama": "Giro mundur"
+ },
+ "kas_kecil": {
+  "status": "ada",
+  "di": "Akun kas sebanyak yang diperlukan",
+  "nama": "Kas kecil"
+ },
+ "pinjaman": {
+  "status": "ada",
+  "di": "Aset dan pinjaman, Pinjaman",
+  "nama": "Pinjaman dan angsuran"
+ },
+ "aset_tetap": {
+  "status": "ada",
+  "di": "Aset dan pinjaman",
+  "nama": "Aset tetap"
+ },
+ "penyusutan_otomatis": {
+  "status": "ada",
+  "di": "Aset dan pinjaman, Susutkan",
+  "nama": "Penyusutan otomatis"
+ },
+ "pelepasan_aset": {
+  "status": "ada",
+  "di": "Halaman aset",
+  "nama": "Pelepasan aset"
+ },
+ "penyusutan_fiskal": {
+  "status": "ada",
+  "di": "Laporan Penyusutan fiskal",
+  "nama": "Penyusutan fiskal"
+ },
+ "ppn": {
+  "status": "ada",
+  "di": "Tarif 12% dengan DPP 11/12, di semua transaksi",
+  "nama": "PPN"
+ },
+ "pph_potput": {
+  "status": "ada",
+  "di": "PPh 23, 4 ayat 2, dan 22 di transaksi",
+  "nama": "Pemotongan PPh"
+ },
+ "efaktur": {
+  "status": "ada",
+  "di": "Pajak, unduh XML faktur keluaran, bukti potong, dan PPh 21. Belum diuji di situs DJP",
+  "nama": "Berkas untuk Coretax"
+ },
+ "pph21": {
+  "status": "ada",
+  "di": "Penggajian, metode TER dan hitung ulang akhir tahun",
+  "nama": "PPh 21"
+ },
+ "bukti_potong": {
+  "status": "ada",
+  "di": "XML untuk Coretax; terbitnya tetap dari Coretax",
+  "nama": "Bukti potong"
+ },
+ "pajak_badan": {
+  "status": "ada",
+  "di": "Laporan Rekonsiliasi fiskal",
+  "nama": "PPh badan"
+ },
+ "rekonsiliasi_fiskal": {
+  "status": "ada",
+  "di": "Laporan Rekonsiliasi fiskal",
+  "nama": "Rekonsiliasi fiskal"
+ },
+ "karyawan": {
+  "status": "ada",
+  "di": "Gaji, Karyawan",
+  "nama": "Data karyawan"
+ },
+ "penggajian": {
+  "status": "ada",
+  "di": "Gaji, Penggajian, termasuk THR",
+  "nama": "Penggajian"
+ },
+ "slip_gaji": {
+  "status": "ada",
+  "di": "PDF per karyawan",
+  "nama": "Slip gaji"
+ },
+ "bpjs": {
+  "status": "ada",
+  "di": "Dihitung di penggajian",
+  "nama": "BPJS"
+ },
+ "absensi": {
+  "status": "ada",
+  "di": "Gaji, Absensi",
+  "nama": "Absensi"
+ },
+ "kasbon": {
+  "status": "ada",
+  "di": "Gaji, Kasbon",
+  "nama": "Kasbon"
+ },
+ "anggaran": {
+  "status": "ada",
+  "di": "Akuntansi, Anggaran",
+  "nama": "Anggaran"
+ },
+ "proyek": {
+  "status": "ada",
+  "di": "Menu Proyek dan laporan labanya",
+  "nama": "Proyek"
+ },
+ "departemen": {
+  "status": "ada",
+  "di": "Pengaturan, dan saringan laporan",
+  "nama": "Departemen"
+ },
+ "timesheet": {
+  "status": "ada",
+  "di": "Halaman proyek",
+  "nama": "Catatan waktu"
+ },
+ "multi_mata_uang": {
+  "status": "ada",
+  "di": "Transaksi, kurs, dan revaluasi",
+  "nama": "Mata uang asing"
+ },
+ "multi_cabang": {
+  "status": "ada",
+  "di": "Pengaturan, Cabang",
+  "nama": "Cabang"
+ },
+ "multi_perusahaan": {
+  "status": "ada",
+  "di": "Pilihan di kiri atas",
+  "nama": "Banyak perusahaan"
+ },
+ "konsolidasi": {
+  "status": "ada",
+  "di": "Neraca dan laba rugi grup",
+  "nama": "Laporan konsolidasi"
+ },
+ "multi_user": {
+  "status": "ada",
+  "di": "Pengaturan, Pengguna",
+  "nama": "Banyak pengguna"
+ },
+ "hak_akses": {
+  "status": "ada",
+  "di": "Pengaturan, Peran",
+  "nama": "Hak akses per peran"
+ },
+ "lap_keuangan": {
+  "status": "ada",
+  "di": "Neraca, laba rugi, arus kas, perubahan ekuitas, dan catatan",
+  "nama": "Laporan keuangan"
+ },
+ "perbandingan_periode": {
+  "status": "ada",
+  "di": "Pilihan di laporan keuangan",
+  "nama": "Perbandingan periode"
+ },
+ "umur_piutang": {
+  "status": "ada",
+  "di": "Laporan",
+  "nama": "Umur piutang dan utang"
+ },
+ "lap_penjualan": {
+  "status": "ada",
+  "di": "Sembilan laporan",
+  "nama": "Laporan penjualan"
+ },
+ "lap_stok": {
+  "status": "ada",
+  "di": "Tujuh laporan",
+  "nama": "Laporan stok"
+ },
+ "rasio": {
+  "status": "ada",
+  "di": "Laporan Rasio keuangan",
+  "nama": "Rasio keuangan"
+ },
+ "jadwal_laporan": {
+  "status": "ada",
+  "di": "Simpan laporan dengan jadwal; butuh email server",
+  "nama": "Laporan terjadwal"
+ },
+ "ekspor_excel_pdf": {
+  "status": "ada",
+  "di": "Semua laporan",
+  "nama": "Unduh Excel, CSV, dan PDF"
+ },
+ "dasbor": {
+  "status": "ada",
+  "di": "Beranda",
+  "nama": "Ringkasan usaha"
+ },
+ "proyeksi_kas": {
+  "status": "ada",
+  "di": "Laporan Proyeksi kas 12 minggu",
+  "nama": "Proyeksi kas"
+ },
+ "web": {
+  "status": "ada",
+  "di": "Pasang di hosting PHP",
+  "nama": "Dipakai lewat peramban"
+ },
+ "desktop_offline": {
+  "status": "ada",
+  "di": "Berkas Setup dari GitHub Actions",
+  "nama": "Aplikasi Windows tanpa internet"
+ },
+ "impor_data": {
+  "status": "ada",
+  "di": "Pengaturan, Impor data, sembilan jenis",
+  "nama": "Impor data"
+ },
+ "api": {
+  "status": "ada",
+  "di": "Pengaturan, Integrasi dan API",
+  "nama": "API"
+ },
+ "webhook": {
+  "status": "ada",
+  "di": "Pengaturan, Integrasi dan API",
+  "nama": "Webhook"
+ },
+ "kolom_kustom": {
+  "status": "ada",
+  "di": "Pengaturan, Kolom tambahan",
+  "nama": "Kolom tambahan"
+ },
+ "backup": {
+  "status": "ada",
+  "di": "Pengaturan, Cadangan data; otomatis tiap hari di Windows",
+  "nama": "Cadangan"
+ },
+ "crm": {
+  "status": "ada",
+  "di": "Kontak, Peluang",
+  "nama": "Peluang dan tindak lanjut"
+ },
+ "notifikasi": {
+  "status": "ada",
+  "di": "Lonceng di kanan atas",
+  "nama": "Pemberitahuan"
+ },
+ "bayar_online": {
+  "status": "kunci",
+  "di": "Midtrans atau Xendit dengan akun Anda",
+  "nama": "Bayar daring di faktur"
+ },
+ "kirim_wa": {
+  "status": "ada",
+  "di": "Tombol WhatsApp langsung jalan; kirim otomatis butuh token Fonnte atau WhatsApp Cloud",
+  "nama": "Kirim lewat WhatsApp"
+ },
+ "kirim_email": {
+  "status": "kunci",
+  "di": "Butuh alamat server email di pengaturan pemasangan",
+  "nama": "Kirim lewat email"
+ },
+ "ocr": {
+  "status": "kunci",
+  "di": "Asisten, Baca struk; butuh kunci API Anda",
+  "nama": "Baca struk dari foto"
+ },
+ "asisten_ai": {
+  "status": "kunci",
+  "di": "Menu Asisten; butuh kunci API Anda",
+  "nama": "Asisten tanya jawab"
+ },
+ "laporan_kustom": {
+  "status": "sebagian",
+  "di": "Saringan laporan bisa disimpan. Belum ada penyusun kolom bebas",
+  "nama": "Laporan buatan sendiri"
+ },
+ "marketplace": {
+  "status": "sebagian",
+  "di": "Penjualan marketplace masuk lewat impor Excel. Belum tersambung ke akun toko",
+  "nama": "Sambungan marketplace"
+ },
+ "android_ios": {
+  "status": "sebagian",
+  "di": "Tampilan HP dan bisa dipasang ke layar utama. Belum ada aplikasi di Play Store atau App Store",
+  "nama": "Aplikasi Android dan iOS"
+ },
+ "bank_feed": {
+  "status": "belum",
+  "di": "Butuh kerja sama dengan bank atau penyedia data. Penggantinya impor mutasi",
+  "nama": "Mutasi bank otomatis"
+ },
+ "lapor_pajak": {
+  "status": "belum",
+  "di": "Butuh izin sebagai penyedia jasa aplikasi pajak. Penggantinya unggah XML ke Coretax",
+  "nama": "Lapor pajak langsung"
+ },
+ "portal_pemasok": {
+  "status": "belum",
+  "di": "",
+  "nama": "Portal pemasok"
+ },
+ "multi_bahasa": {
+  "status": "belum",
+  "di": "Seluruh aplikasi berbahasa Indonesia",
+  "nama": "Pilihan bahasa"
+ }
+}

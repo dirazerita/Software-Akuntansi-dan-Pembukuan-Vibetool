@@ -7,6 +7,7 @@ use App\Http\Controllers\BerandaController as Beranda;
 use App\Http\Controllers\CariController as Cari;
 use App\Http\Controllers\DokumenController as Dokumen;
 use App\Http\Controllers\GajiController as Gaji;
+use App\Http\Controllers\KlaimController as Klaim;
 use App\Http\Controllers\ImporController as Impor;
 use App\Http\Controllers\KasController as Kas;
 use App\Http\Controllers\KasirController as Kasir;
@@ -193,6 +194,12 @@ Route::middleware(['auth', 'usaha'])->group(function () {
         Route::post('/pinjaman/{id}/bayar/{angsuran}', [Aset::class, 'bayarAngsuran'])->whereNumber('angsuran');
     });
     Route::delete('/aset/{id}', [Aset::class, 'hapus'])->middleware('izin:aset.hapus');
+
+    Route::middleware('izin:klaim.buat')->group(function () {
+        Route::get('/klaim', [Klaim::class, 'index']);
+        Route::post('/klaim', [Klaim::class, 'simpan'])->middleware('throttle:30,1');
+        Route::get('/klaim/{id}/nota', [Klaim::class, 'nota']);
+    });
 
     Route::middleware('izin:gaji.lihat')->group(function () {
         Route::get('/gaji', [Gaji::class, 'index']);
