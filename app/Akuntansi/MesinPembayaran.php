@@ -25,6 +25,7 @@ final class MesinPembayaran
     public static function simpan(array $data): Pembayaran
     {
         return DB::transaction(function () use ($data) {
+            Konteks::kunci();
             $p = Konteks::perusahaan();
             $terima = $data['arah'] === 'terima';
             $tanggal = Carbon::parse($data['tanggal'] ?? today())->toDateString();
@@ -175,6 +176,7 @@ final class MesinPembayaran
     public static function batal(Pembayaran $b, bool $dariGiro = false): void
     {
         DB::transaction(function () use ($b, $dariGiro) {
+            Konteks::kunci($b);
             if ($b->status === 'batal') {
                 return;
             }
@@ -205,6 +207,7 @@ final class MesinPembayaran
     public static function cairkanGiro(Giro $g, int $akunKasId, string $tanggal): void
     {
         DB::transaction(function () use ($g, $akunKasId, $tanggal) {
+            Konteks::kunci($g);
             if ($g->status !== 'dipegang') {
                 throw new GalatAkuntansi('Giro ini sudah diproses.');
             }
@@ -222,6 +225,7 @@ final class MesinPembayaran
     public static function tolakGiro(Giro $g, string $tanggal): void
     {
         DB::transaction(function () use ($g, $tanggal) {
+            Konteks::kunci($g);
             if ($g->status !== 'dipegang') {
                 throw new GalatAkuntansi('Giro ini sudah diproses.');
             }
@@ -233,6 +237,7 @@ final class MesinPembayaran
     public static function batalCair(Giro $g): void
     {
         DB::transaction(function () use ($g) {
+            Konteks::kunci($g);
             if ($g->status === 'cair') {
                 MesinJurnal::batalkanSumber($g);
                 $g->update(['status' => 'dipegang', 'tanggal_status' => null]);

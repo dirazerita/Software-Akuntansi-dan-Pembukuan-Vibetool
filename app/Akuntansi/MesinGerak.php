@@ -17,6 +17,7 @@ final class MesinGerak
     public static function simpan(array $data): GerakStok
     {
         return DB::transaction(function () use ($data) {
+            Konteks::kunci();
             $jenis = $data['jenis'];
             $tanggal = Carbon::parse($data['tanggal'] ?? today())->toDateString();
             MesinJurnal::cekKunci($tanggal);
@@ -146,6 +147,7 @@ final class MesinGerak
     public static function batal(GerakStok $g): void
     {
         DB::transaction(function () use ($g) {
+            Konteks::kunci($g);
             if ($g->status === 'batal') {
                 return;
             }

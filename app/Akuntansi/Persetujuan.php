@@ -48,6 +48,7 @@ final class Persetujuan
     public static function putuskan(Dokumen $d, bool $setuju, ?string $catatan = null): void
     {
         DB::transaction(function () use ($d, $setuju, $catatan) {
+            Konteks::kunci($d);
             if ($d->status !== 'menunggu' || ! self::bolehPutuskan($d)) {
                 throw new GalatAkuntansi('Giliran persetujuan ini bukan milik peran Anda.');
             }

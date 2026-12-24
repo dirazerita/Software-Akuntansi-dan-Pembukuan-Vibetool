@@ -18,6 +18,7 @@ final class MesinGaji
     public static function buat(int $tahun, int $bulan, string $jenis = 'gaji', ?string $tanggal = null): Penggajian
     {
         return DB::transaction(function () use ($tahun, $bulan, $jenis, $tanggal) {
+            Konteks::kunci();
             $akhir = Carbon::create($tahun, $bulan, 1)->endOfMonth()->toDateString();
             if ($jenis === 'gaji' && Penggajian::where(compact('tahun', 'bulan', 'jenis'))->where('status', '!=', 'batal')->exists()) {
                 throw new GalatAkuntansi('Gaji bulan ini sudah dibuat.');
@@ -212,6 +213,7 @@ final class MesinGaji
     public static function posting(Penggajian $p): void
     {
         DB::transaction(function () use ($p) {
+            Konteks::kunci($p);
             if ($p->status !== 'draf') {
                 throw new GalatAkuntansi('Penggajian ini sudah diposting.');
             }
@@ -253,6 +255,7 @@ final class MesinGaji
     public static function bayar(Penggajian $p, int $akunKas, string $tanggal): void
     {
         DB::transaction(function () use ($p, $akunKas, $tanggal) {
+            Konteks::kunci($p);
             if ($p->status !== 'posting' || $p->dibayar_pada) {
                 throw new GalatAkuntansi('Penggajian ini belum diposting atau sudah dibayar.');
             }
@@ -266,6 +269,7 @@ final class MesinGaji
     public static function kasbon(array $d): Kasbon
     {
         return DB::transaction(function () use ($d) {
+            Konteks::kunci();
             $k = Karyawan::findOrFail($d['karyawan_id']);
             if ($d['jumlah'] <= 0) {
                 throw new GalatAkuntansi('Isi jumlah kasbon.');
@@ -283,6 +287,7 @@ final class MesinGaji
     public static function batal(Penggajian $p): void
     {
         DB::transaction(function () use ($p) {
+            Konteks::kunci($p);
             if ($p->status === 'posting') {
                 if (SlipGaji::where('penggajian_id', $p->id)->where('kasbon', '>', 0)->exists()) {
                     foreach ($p->slip as $s) {

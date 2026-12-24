@@ -24,9 +24,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(KepalaAman::class);
         $middleware->redirectGuestsTo('/masuk');
         $middleware->redirectUsersTo('/');
-        if ($p = env('TRUSTED_PROXIES')) {
-            $middleware->trustProxies(at: $p === '*' ? '*' : explode(',', $p));
-        }
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(fn (Request $request) => $request->is('api/*') || $request->expectsJson());

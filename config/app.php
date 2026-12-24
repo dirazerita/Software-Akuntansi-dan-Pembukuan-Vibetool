@@ -32,6 +32,9 @@ return [
     /* true di aplikasi Windows: data tersimpan di komputer itu sendiri. */
     'versi' => '1.0.0',
 
+    // Alamat proksi yang dipercaya, dipisah koma, atau * bila semua permintaan lewat proksi.
+    'proksi' => env('TRUSTED_PROXIES'),
+
     'desktop' => (bool) env('APP_DESKTOP', false),
 
     'env' => env('APP_ENV', 'production'),

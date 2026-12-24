@@ -4,6 +4,8 @@ namespace App\Akuntansi;
 
 use App\Models\Anggota;
 use App\Models\Perusahaan;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use LogicException;
 
 /** Perusahaan yang sedang dibuka. Semua kueri data usaha otomatis dibatasi ke sini. */
@@ -45,6 +47,21 @@ final class Konteks
     public static function dilepas(): bool
     {
         return self::$lepas;
+    }
+
+    /**
+     * Antrekan pencatatan satu perusahaan sampai transaksi basis data selesai, supaya dua orang yang menyimpan
+     * bersamaan tidak memakai stok atau sisa tagihan yang sama. Dipanggil di awal DB::transaction.
+     */
+    public static function kunci(?Model $m = null): void
+    {
+        DB::table('perusahaan')->where('id', self::id())->lockForUpdate()->value('id');
+        if ($m?->exists && array_key_exists('status', $m->getAttributes())) {
+            $kini = DB::table($m->getTable())->where('id', $m->getKey())->value('status');
+            if ($kini !== $m->getRawOriginal('status')) {
+                throw new GalatAkuntansi('Data ini baru saja diubah. Muat ulang halamannya, lalu coba lagi.');
+            }
+        }
     }
 
     /** Jalankan kode tanpa pembatas perusahaan. Hanya untuk proses sistem. */

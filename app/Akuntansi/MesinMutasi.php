@@ -23,6 +23,7 @@ final class MesinMutasi
         }
 
         return DB::transaction(function () use ($a, $baris) {
+            Konteks::kunci();
             $baru = $ganda = $otomatis = 0;
             $urutan = [];
             foreach ($baris as $b) {
@@ -136,6 +137,7 @@ final class MesinMutasi
     public static function catat(MutasiBank $m, int $akunId, ?int $kontakId = null, ?int $aturanId = null): void
     {
         DB::transaction(function () use ($m, $akunId, $kontakId, $aturanId) {
+            Konteks::kunci($m);
             if ($m->status !== 'baru') {
                 throw new GalatAkuntansi('Mutasi ini sudah diproses.');
             }
@@ -150,6 +152,7 @@ final class MesinMutasi
     public static function bayarFaktur(MutasiBank $m, Dokumen $d): void
     {
         DB::transaction(function () use ($m, $d) {
+            Konteks::kunci($m);
             if ($m->status !== 'baru') {
                 throw new GalatAkuntansi('Mutasi ini sudah diproses.');
             }
@@ -161,6 +164,7 @@ final class MesinMutasi
     public static function lepas(MutasiBank $m): void
     {
         DB::transaction(function () use ($m) {
+            Konteks::kunci($m);
             MesinJurnal::hapusSumber($m);
             $m->update(['status' => 'baru', 'jurnal_baris_id' => null, 'aturan_id' => null]);
         });

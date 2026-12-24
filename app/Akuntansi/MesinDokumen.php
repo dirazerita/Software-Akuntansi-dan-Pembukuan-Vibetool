@@ -28,6 +28,7 @@ final class MesinDokumen
     public static function simpan(array $data, bool $posting = true, ?Dokumen $lama = null): Dokumen
     {
         return DB::transaction(function () use ($data, $posting, $lama) {
+            Konteks::kunci($lama);
             if ($lama && ! in_array($lama->status, ['draf', 'menunggu', 'ditolak'], true)) {
                 self::urungkan($lama);
             }
@@ -159,6 +160,7 @@ final class MesinDokumen
     public static function sahkan(Dokumen $d): Dokumen
     {
         return DB::transaction(function () use ($d) {
+            Konteks::kunci($d);
             $d->load('baris.produk.kategori', 'baris.produk.komponen.komponen', 'baris.pajakRef', 'baris.potongRef', 'kontak', 'baris.asalBaris.dokumen');
             if (! in_array($d->status, ['draf', 'menunggu', 'ditolak'], true)) {
                 throw new GalatAkuntansi('Dokumen ini sudah diproses.');
@@ -635,6 +637,7 @@ final class MesinDokumen
     public static function batal(Dokumen $d, ?string $alasan = null): void
     {
         DB::transaction(function () use ($d, $alasan) {
+            Konteks::kunci($d);
             JejakAudit::$alasan = $alasan;
             try {
                 self::urungkan($d, true);

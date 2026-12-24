@@ -16,6 +16,7 @@ final class MesinAset
     public static function simpan(array $data): Aset
     {
         return DB::transaction(function () use ($data) {
+            Konteks::kunci();
             $lawan = $data['akun_lawan_id'] ?? null;
             unset($data['akun_lawan_id']);
             $data['kode'] = ($data['kode'] ?? null) ?: Nomor::berikut('aset');
@@ -77,6 +78,7 @@ final class MesinAset
     public static function susutkan(string $periode, ?Aset $hanya = null): int
     {
         return DB::transaction(function () use ($periode, $hanya) {
+            Konteks::kunci($hanya);
             $akhir = Carbon::parse($periode.'-01')->endOfMonth()->toDateString();
             $jumlah = 0;
             foreach ($hanya ? [$hanya] : Aset::where('status', 'aktif')->where('mulai_susut', '<=', $akhir)->get() as $a) {
@@ -139,6 +141,7 @@ final class MesinAset
     public static function lepas(Aset $a, string $tanggal, int $harga, ?int $akunTerima): void
     {
         DB::transaction(function () use ($a, $tanggal, $harga, $akunTerima) {
+            Konteks::kunci($a);
             if ($a->status !== 'aktif') {
                 throw new GalatAkuntansi('Aset ini sudah dilepas.');
             }
@@ -162,6 +165,7 @@ final class MesinAset
     public static function revaluasi(Aset $a, string $tanggal, int $nilaiBaru, int $sisaBulan): void
     {
         DB::transaction(function () use ($a, $tanggal, $nilaiBaru, $sisaBulan) {
+            Konteks::kunci($a);
             self::susutkan(Carbon::parse($tanggal)->startOfMonth()->subMonth()->format('Y-m'), $a);
             $a->refresh();
             $beda = $nilaiBaru - $a->nilaiBuku();

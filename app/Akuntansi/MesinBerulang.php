@@ -29,6 +29,7 @@ final class MesinBerulang
             for ($i = 0; $i < 60 && $b->aktif && $b->berikutnya->lte($batas); $i++) {
                 try {
                     DB::transaction(function () use ($b) {
+                        Konteks::kunci();
                         $tgl = $b->berikutnya->toDateString();
                         $isi = $b->isi;
                         if ($b->jenis === 'jurnal') {

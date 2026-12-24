@@ -21,6 +21,7 @@ final class MesinKas
     public static function transfer(array $d): TransferKas
     {
         return DB::transaction(function () use ($d) {
+            Konteks::kunci();
             $dari = Akun::kas()->findOrFail($d['dari_akun_id']);
             $ke = Akun::kas()->findOrFail($d['ke_akun_id']);
             if ($dari->id === $ke->id) {
@@ -58,6 +59,7 @@ final class MesinKas
     public static function hapusTransfer(TransferKas $t): void
     {
         DB::transaction(function () use ($t) {
+            Konteks::kunci();
             MesinJurnal::hapusSumber($t);
             $t->delete();
         });
@@ -83,6 +85,7 @@ final class MesinKas
     public static function pinjaman(array $d, bool $catatPencairan = true): Pinjaman
     {
         return DB::transaction(function () use ($d, $catatPencairan) {
+            Konteks::kunci();
             if ($d['pokok'] <= 0 || $d['tenor'] < 1) {
                 throw new GalatAkuntansi('Isi pokok dan lama pinjaman.');
             }
@@ -105,6 +108,7 @@ final class MesinKas
     public static function bayarAngsuran(PinjamanAngsuran $a, string $tanggal): void
     {
         DB::transaction(function () use ($a, $tanggal) {
+            Konteks::kunci($a);
             if ($a->dibayar_pada) {
                 throw new GalatAkuntansi('Angsuran ini sudah dibayar.');
             }
@@ -126,6 +130,7 @@ final class MesinKas
     public static function amortisasi(string $periode, ?Amortisasi $hanya = null): int
     {
         return DB::transaction(function () use ($periode, $hanya) {
+            Konteks::kunci();
             $n = 0;
             foreach ($hanya ? [$hanya] : Amortisasi::where('status', 'berjalan')->get() as $a) {
                 while ($a->sudah < $a->bulan) {
@@ -152,6 +157,7 @@ final class MesinKas
     public static function revaluasiKurs(string $tanggal): ?Jurnal
     {
         return DB::transaction(function () use ($tanggal) {
+            Konteks::kunci();
             $p = Konteks::perusahaan();
             $baris = [];
             $total = 0;
@@ -196,6 +202,7 @@ final class MesinKas
     public static function tutupTahun(Perusahaan $p, string $akhirTahun): Jurnal
     {
         return DB::transaction(function () use ($p, $akhirTahun) {
+            Konteks::kunci();
             $akhir = Carbon::parse($akhirTahun);
             $awal = $p->awalTahunBuku($akhir);
             if ($akhir->toDateString() !== $awal->copy()->addYear()->subDay()->toDateString()) {

@@ -67,6 +67,7 @@ final class MesinJurnal
         }
 
         return DB::transaction(function () use ($kepala, $rapi, $sumber, $tanggal, $totalDebit) {
+            Konteks::kunci();
             $status = $kepala['status'] ?? 'posting';
             $j = Jurnal::create([
                 'nomor' => $kepala['nomor'] ?? Nomor::berikut($sumber ? 'sistem' : 'jurnal', $tanggal),
