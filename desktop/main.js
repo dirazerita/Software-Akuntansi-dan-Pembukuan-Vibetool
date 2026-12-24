@@ -203,7 +203,12 @@ async function ujiLanjut() {
     hasil.cadanganSebelum = fs.readdirSync(simpanan).length;
     const surel = (await artisan('akuntansi:pengguna')).trim().split(/\s+/).find((x) => x.includes('@'));
     const sandi = (await artisan('akuntansi:sandi', surel)).match(/baru: (\S+)/)[1];
+    // Yang sudah masuk di versi lama tidak perlu masuk lagi; setelah dicatat, kukinya dihapus supaya akun lamanya juga diuji.
+    hasil.halamanPertama = new URL(w.getURL()).pathname;
+    await w.session.clearStorageData({ storages: ['cookies'] });
     let s = siap(); w.loadURL(alamat + '/masuk'); await s;
+    hasil.halamanMasuk = new URL(w.getURL()).pathname;
+    if (hasil.halamanMasuk !== '/masuk') return { ...hasil, lolos: false };
     s = siap(); await js(`document.querySelector('[name=email]').value=${JSON.stringify(surel)}; document.querySelector('[name=password]').value=${JSON.stringify(sandi)}; document.querySelector('[name=password]').form.submit()`); await s;
     hasil.setelahMasuk = new URL(w.getURL()).pathname;
     for (const u of ['/', '/laporan/neraca', '/dokumen/daftar/faktur_jual', '/sambungan', '/toko', '/pajak/kirim', '/laporan/rakitan']) hasil[u] = await js(`fetch(${JSON.stringify(u)}).then(r=>r.status+' '+new URL(r.url).pathname)`);
