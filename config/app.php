@@ -26,6 +26,12 @@ return [
     |
     */
 
+    /* Pendaftaran mandiri. Bila false, akun baru hanya dibuat oleh pemilik perusahaan. */
+    'izinkan_daftar' => (bool) env('IZINKAN_DAFTAR', true),
+
+    /* true di aplikasi Windows: data tersimpan di komputer itu sendiri. */
+    'desktop' => (bool) env('APP_DESKTOP', false),
+
     'env' => env('APP_ENV', 'production'),
 
     /*

@@ -2,12 +2,26 @@
 
 namespace App\Support;
 
+use App\Models\Akun;
 use App\Models\Dokumen;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
 
 final class Cetak
 {
+    /** Rekening yang ditampilkan di faktur: akun kas dan bank yang diisi nomor rekeningnya. */
+    public static function rekening()
+    {
+        return Akun::kas()->where('aktif', true)->whereNotNull('nomor_rekening')->where('nomor_rekening', '!=', '')->orderBy('kode')->get();
+    }
+
+    /** Gambar dari penyimpanan pribadi sebagai data URI, karena PDF dibuat di server. */
+    public static function gambar(?string $f): ?string
+    {
+        return $f && Storage::exists($f) ? 'data:'.Storage::mimeType($f).';base64,'.base64_encode(Storage::get($f)) : null;
+    }
+
     public static function dokumen(Dokumen $d, string $ukuran = 'a4', bool $unduh = false)
     {
         $d->load('baris.produk', 'baris.pajakRef', 'baris.potongRef', 'kontak', 'perusahaan', 'gudang', 'sales');
