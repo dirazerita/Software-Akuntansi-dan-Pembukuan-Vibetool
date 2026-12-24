@@ -39,7 +39,7 @@
                     @endif
                     <div class="absolute inset-0 flex">
                         @foreach ($g['label'] as $i => $l)
-                            <div class="relative flex h-full flex-1 justify-center gap-0.5 px-[8%] outline-none" tabindex="0" @mouseenter="i = {{ $i }}" @focus="i = {{ $i }}" @blur="i = null" :class="i === {{ $i }} && 'bg-garis2/50'" aria-label="{{ $l }}: {{ collect($g['seri'])->map(fn ($s, $k) => $k.' '.\App\Akuntansi\Uang::rp((int) $s[$i]))->join(', ') }}">
+                            <div class="relative flex h-full min-w-0 flex-1 justify-center gap-0.5 px-1 outline-none" tabindex="0" @mouseenter="i = {{ $i }}" @focus="i = {{ $i }}" @blur="i = null" :class="i === {{ $i }} && 'bg-garis2/50'" aria-label="{{ $l }}: {{ collect($g['seri'])->map(fn ($s, $k) => $k.' '.\App\Akuntansi\Uang::rp((int) $s[$i]))->join(', ') }}">
                                 @foreach (array_values($g['seri']) as $k => $s)
                                     @php $v = $s[$i] ?? 0; @endphp
                                     @if ($g['jenis'] === 'garis')<span class="absolute h-2 w-2 -translate-x-1/2 translate-y-1/2 rounded-full ring-2 ring-lembar" style="left:50%;bottom:{{ $y($v) }}%;background:var(--seri-{{ $k + 1 }})"></span>

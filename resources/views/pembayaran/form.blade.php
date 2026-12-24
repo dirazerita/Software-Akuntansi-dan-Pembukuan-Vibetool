@@ -43,7 +43,7 @@
     <div class="lembar mt-4 grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4">
         <x-isian nama="tanggal" label="Tanggal" tipe="date" :nilai="today()->toDateString()" wajib />
         <x-pilihan nama="metode" label="Cara bayar" :dari="collect(Pembayaran::METODE)->except('daring')->when(! $uangMuka, fn ($c) => $c->except('uang_muka'))" wajib x-model="metode" />
-        <div x-show="!['uang_muka', 'giro'].includes(metode)"><x-pilihan nama="akun_kas_id" :label="$terima ? 'Masuk ke' : 'Keluar dari'" :dari="$kas" wajib :nilai="$kas->keys()->first()" /></div>
+        <div x-show="!['uang_muka', 'giro'].includes(metode)"><x-pilihan nama="akun_kas_id" :label="$terima ? 'Masuk ke' : 'Keluar dari'" :dari="$kas" wajib :nilai="App\Akuntansi\Peta::id('bank')" /></div>
         <x-isian nama="referensi" label="Referensi" maxlength="100" petunjuk="Nomor transfer atau bukti" />
         <template x-if="metode === 'giro'"><div class="contents"><x-isian nama="giro_nomor" label="Nomor cek atau giro" /><x-isian nama="giro_bank" label="Bank penerbit" /><x-isian nama="giro_jatuh_tempo" label="Jatuh tempo giro" tipe="date" /></div></template>
         @if ($mata !== $usaha->mata_uang)<x-isian nama="kurs" :label="'Kurs '.$mata" tipe="qty" petunjuk="Kosongkan untuk memakai kurs tersimpan" />@endif

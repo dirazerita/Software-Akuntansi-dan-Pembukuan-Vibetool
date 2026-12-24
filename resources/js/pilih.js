@@ -1,5 +1,6 @@
 /** Kotak pilihan yang bisa dicari, dari daftar tetap atau pencarian server. */
 export default (o) => ({
+    awal: '',
     buka: false,
     teks: o.label || '',
     nilai: o.nilai ?? '',

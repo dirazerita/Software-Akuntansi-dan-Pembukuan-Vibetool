@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Akuntansi\Konteks;
-use App\Laporan\Laporan;
+use App\Models\Dokumen;
 use App\Models\Perusahaan;
 use App\Models\User;
 use App\Support\DataContoh;
@@ -68,6 +68,72 @@ class HalamanTest extends TestCase
         }
         $this->assertSame([], $rusak, json_encode($rusak, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
         $this->assertGreaterThan(200, count($pola));
-        fwrite(STDERR, count($pola)." jenis halaman, ".count($sudah)." tautan\n");
+    }
+
+    /** Setiap formulir dikirim dengan isian seadanya; server tidak boleh galat dan nama isiannya harus dikenal. */
+    public function test_semua_formulir_diterima_server(): void
+    {
+        $halaman = ['/catat', '/kas', '/bayar/massal', '/giro', '/produk/baru', '/produk/1', '/produk/1/ubah', '/anggaran', '/anggaran/1', '/berulang?dokumen=9', '/amortisasi', '/tutup-buku', '/saldo-awal', '/stok/hitung-ulang', '/aset/baru', '/aset/1', '/pinjaman', '/gaji', '/gaji/1', '/karyawan/1', '/absensi', '/kasbon',
+            '/pajak', '/peluang', '/kontak/2', '/proyek/1', '/laporan/neraca', '/pengaturan/perusahaan', '/pengaturan/pengguna', '/pengaturan/peran/baru', '/pengaturan/akun-bawaan', '/pengaturan/nomor', '/pengaturan/tarif', '/pengaturan/integrasi', '/akun-saya', '/perusahaan/baru',
+            '/gerak-stok/baru/penyesuaian', '/gerak-stok/baru/opname?gudang=1', '/gerak-stok/baru/pindah', '/gerak-stok/baru/nilai', '/gerak-stok/baru/produksi?produk=1&qty=1', '/dokumen/9', '/dokumen/baru/biaya', '/kas/3/mutasi', '/kas/3/rekonsiliasi'];
+        foreach (['kontak', 'gudang', 'kategori', 'level-harga', 'akun', 'pajak', 'kurs', 'cabang', 'departemen', 'proyek', 'karyawan', 'komponen-gaji', 'kolom-kustom', 'persetujuan', 'aturan-bank', 'target'] as $k) {
+            $halaman[] = "/data/{$k}/baru";
+        }
+        foreach (Dokumen::where('jenis', 'faktur_jual')->where('status', 'terbuka')->limit(1)->pluck('id') as $id) {
+            $halaman[] = "/bayar/terima?dokumen={$id}";
+        }
+        $salah = $isian = [];
+        $kirim = 0;
+        foreach ($halaman as $url) {
+            $r = $this->actingAs($this->u->fresh())->get($url);
+            $this->assertSame(200, $r->getStatusCode(), $url);
+            $d = new \DOMDocument;
+            @$d->loadHTML('<?xml encoding="UTF-8">'.$r->getContent());
+            $x = new \DOMXPath($d);
+            foreach ($x->query('//main//form[translate(@method,"POST","post")="post"]') as $f) {
+                $aksi = $f->getAttribute('action');
+                $isi = [];
+                foreach ($x->query('.//input|.//select|.//textarea', $f) as $i) {
+                    $n = $i->getAttribute('name');
+                    $t = $i->getAttribute('type');
+                    if ($n === '' || $i->hasAttribute('disabled') || $t === 'file' || in_array($t, ['checkbox', 'radio'], true) && ! $i->hasAttribute('checked')) {
+                        continue;
+                    }
+                    $v = $i->nodeName === 'textarea' ? $i->textContent : $i->getAttribute('value');
+                    if ($i->nodeName === 'select') {
+                        $o = $x->query('.//option[@selected]', $i)->item(0) ?? $x->query('.//option[@value!=""]', $i)->item(0);
+                        $v = $o && ($i->hasAttribute('required') || $o->hasAttribute('selected')) ? $o->getAttribute('value') : '';
+                    } elseif ($v === '' && ($i->hasAttribute('required') || str_contains($n, 'jumlah') || str_contains($n, 'harga'))) {
+                        $v = ['date' => today()->toDateString(), 'email' => 'baru@contoh.test', 'number' => '3', 'url' => 'https://93.184.216.34/x', 'password' => 'rahasia-123'][$t] ?? ($i->hasAttribute('x-angka') || $i->hasAttribute('x-angka.qty') ? '1.000' : 'Isian uji');
+                    }
+                    $isi[$n] = $v;
+                }
+                // Pilihan yang bisa dicari diisi lewat JavaScript.
+                foreach (['kontak_id' => 2, 'akun_id' => 40, 'akun_lawan_id' => 3, 'akun_aset_id' => 20] as $k => $v) {
+                    if (array_key_exists($k, $isi) && $isi[$k] === '') {
+                        $isi[$k] = $v;
+                    }
+                }
+                parse_str(http_build_query($isi), $isi);
+                \DB::beginTransaction();
+                $r = $this->actingAs($this->u->fresh())->from($url)->post($aksi, $isi);
+                $kirim++;
+                if ($r->getStatusCode() >= 500 || in_array($r->getStatusCode(), [404, 405, 419], true)) {
+                    $salah[] = "{$url} -> {$aksi}: {$r->getStatusCode()} {$r->exception?->getMessage()} ".($r->exception ? basename($r->exception->getFile()).':'.$r->exception->getLine() : '');
+                } elseif ($e = session('errors')) {
+                    $isian[] = "{$url} -> {$aksi}: ".implode(' ', is_array($e) ? array_merge(...array_values($e['default']['messages'] ?? $e)) : $e->all());
+                } elseif ($g = session('galat')) {
+                    $isian[] = "{$url} -> {$aksi}: {$g}";
+                }
+                \DB::rollBack();
+                session()->flush();
+                Konteks::pakai(Perusahaan::first());
+            }
+        }
+        if (getenv('RINCI')) {
+            fwrite(STDERR, implode("\n", $isian)."\n");
+        }
+        $this->assertSame([], $salah, implode("\n", $salah));
+        $this->assertGreaterThan(80, $kirim);
     }
 }

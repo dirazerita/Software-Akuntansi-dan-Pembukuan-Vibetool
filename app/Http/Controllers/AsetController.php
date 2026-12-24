@@ -56,6 +56,9 @@ class AsetController extends Dasar
     {
         $a = Aset::findOrFail($id);
         $r->validate(['tanggal' => 'nullable|date']);
+        if ($aksi === 'lepas' && Uang::urai($r->harga) > 0 && ! $r->akun_kas_id) {
+            throw new GalatAkuntansi('Pilih akun tempat uang hasil penjualan aset masuk.');
+        }
         match ($aksi) {
             'lepas' => MesinAset::lepas($a, $r->tanggal, Uang::urai($r->harga), $r->akun_kas_id ? (int) $r->akun_kas_id : null), 'revaluasi' => MesinAset::revaluasi($a, $r->tanggal, Uang::urai($r->harga), (int) $r->sisa_bulan),
             'unit' => MesinAset::pakaiUnit($a, substr($r->periode, 0, 7), (int) $r->unit), 'susut' => MesinAset::susutkan(today()->subMonthNoOverflow()->format('Y-m'), $a),
