@@ -40,7 +40,7 @@ final class DataContoh
     public static function buat(User $u): Perusahaan
     {
         self::$acak = 20261224;
-        $p = PembuatPerusahaan::buat(['nama' => 'Toko Kopi Contoh', 'bentuk_usaha' => 'pt', 'bidang' => 'dagang', 'pkp' => true, 'alamat' => 'Jl. Contoh No. 1', 'kota' => 'Surabaya', 'telepon' => '031-5550000', 'contoh' => true, 'tanggal_terdaftar' => '2024-01-02'], $u);
+        $p = PembuatPerusahaan::buat(['nama' => 'Toko Kopi Contoh', 'bentuk_usaha' => 'pt', 'bidang' => 'dagang', 'pkp' => true, 'alamat' => 'Jl. Contoh No. 1', 'kota' => 'Surabaya', 'telepon' => '031-5550000', 'npwp' => '0000000000000009', 'contoh' => true, 'tanggal_terdaftar' => '2024-01-02'], $u);
         Konteks::untuk($p, fn () => self::isi($p));
 
         return $p;
@@ -76,7 +76,7 @@ final class DataContoh
         $sales = Kontak::create(['kode' => 'S-001', 'nama' => 'Rani Contoh', 'sales' => true, 'komisi_persen' => 20000]);
         $pelanggan = $pemasok = [];
         foreach (['Kedai Senja', 'Kafe Titik Temu', 'Hotel Melati Contoh', 'Warung Pagi', 'Roastery Lereng', 'Kantin Kampus Timur'] as $i => $n) {
-            $pelanggan[] = Kontak::create(['kode' => 'K-'.str_pad((string) ($i + 1), 3, '0', STR_PAD_LEFT), 'nama' => $n, 'pelanggan' => true, 'termin_hari' => [14, 30, 30, 7, 14, 30][$i], 'telepon' => '08120000000'.$i, 'kota' => 'Surabaya', 'alamat' => 'Jl. Contoh '.(10 + $i), 'sales_id' => $i % 2 ? $sales->id : null]);
+            $pelanggan[] = Kontak::create(['kode' => 'K-'.str_pad((string) ($i + 1), 3, '0', STR_PAD_LEFT), 'nama' => $n, 'pelanggan' => true, 'termin_hari' => [14, 30, 30, 7, 14, 30][$i], 'telepon' => '08120000000'.$i, 'kota' => 'Surabaya', 'alamat' => 'Jl. Contoh '.(10 + $i), 'npwp' => $i < 3 ? '000000000000001'.$i : null, 'sales_id' => $i % 2 ? $sales->id : null]);
         }
         foreach (['Koperasi Tani Gayo Contoh', 'CV Sumber Biji', 'PT Alat Seduh Contoh'] as $i => $n) {
             $pemasok[] = Kontak::create(['kode' => 'P-'.str_pad((string) ($i + 1), 3, '0', STR_PAD_LEFT), 'nama' => $n, 'pemasok' => true, 'termin_hari' => 30, 'telepon' => '08130000000'.$i]);

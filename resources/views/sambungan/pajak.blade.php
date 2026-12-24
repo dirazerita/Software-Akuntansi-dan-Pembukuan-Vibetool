@@ -1,0 +1,2 @@
+@unless ($k::SIMULASI)<x-centang nama="percobaan" label="Pakai server percobaan" :nilai="$m['percobaan'] ?? true" petunjuk="Selama dicentang, tidak ada yang sampai ke DJP. Hapus centangnya setelah PJAP memberi akun produksi dan hasil percobaannya benar." />@endunless
+<p class="petunjuk">Yang mengirim, melaporkan, dan menandatangani tetap Anda, di halaman <a class="tautan" href="/pajak/kirim">Kirim lewat PJAP</a>. Tidak ada yang terkirim otomatis.</p>

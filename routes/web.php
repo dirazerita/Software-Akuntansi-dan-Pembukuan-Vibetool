@@ -237,6 +237,11 @@ Route::middleware(['auth', 'usaha'])->group(function () {
         Route::get('/pajak', [Pajak::class, 'index']);
         Route::get('/pajak/hitung', [Pajak::class, 'hitung']);
         Route::get('/pajak/ekspor/{jenis}', [Pajak::class, 'ekspor']);
+        Route::get('/pajak/kirim', [Pajak::class, 'kirim']);
+    });
+    Route::middleware(['izin:pajak.buat', 'throttle:30,1'])->group(function () {
+        Route::post('/pajak/kirim', [Pajak::class, 'kirimkan']);
+        Route::post('/pajak/kiriman/{id}/{aksi}', [Pajak::class, 'aksiKiriman']);
     });
     Route::post('/pajak/setor', [Pajak::class, 'setor'])->middleware('izin:pajak.buat');
 

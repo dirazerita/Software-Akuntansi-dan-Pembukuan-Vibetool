@@ -19,7 +19,7 @@ final class Coretax
 {
     private const SATUAN = ['ton' => '01', 'kg' => '03', 'kilogram' => '03', 'gram' => '04', 'gr' => '04', 'kiloliter' => '06', 'liter' => '07', 'ltr' => '07', 'm2' => '12', 'meter' => '13', 'm' => '13', 'cm' => '15', 'yard' => '16', 'lusin' => '17', 'unit' => '18', 'set' => '19', 'lembar' => '20', 'pcs' => '21', 'buah' => '21', 'biji' => '21', 'box' => '22', 'boks' => '22', 'dus' => '22', 'tahun' => '23', 'bulan' => '24', 'minggu' => '25', 'hari' => '26', 'jam' => '27', 'menit' => '28', 'kegiatan' => '30', 'laporan' => '31', 'm3' => '34', 'drum' => '36', 'karton' => '37', 'roll' => '39', 'rol' => '39'];
 
-    private static function npwp(?string $n): string
+    public static function npwp(?string $n): string
     {
         $n = preg_replace('/\D/', '', (string) $n);
 
@@ -65,6 +65,20 @@ final class Coretax
         }
     }
 
+    public static function satuan($b): string
+    {
+        return 'UM.00'.(self::SATUAN[mb_strtolower((string) $b->satuan)] ?? ($b->produk?->jenis === 'jasa' ? '30' : '33'));
+    }
+
+    /** Harga dan diskon tanpa PPN, serta DPP nilai lain. DPP sendiri adalah angka yang dipakai jurnal. @return array{0:int,1:int,2:int} */
+    public static function hargaBaris(Dokumen $d, $b): array
+    {
+        $r = $b->pajakRef;
+        $diskon = $d->termasuk_pajak ? $r->dasarDari($b->diskon + $b->diskon_global) : $b->diskon + $b->diskon_global;
+
+        return [Uang::kaliBagi($b->dpp + $diskon, 10000, $b->qty), $diskon, Uang::kaliBagi($b->dpp, $r->dpp_pembilang, $r->dpp_penyebut)];
+    }
+
     /** Faktur dengan masalah yang membuatnya ditolak Coretax. */
     public static function masalah(Dokumen $d): ?string
     {
@@ -107,13 +121,11 @@ final class Coretax
                     continue;
                 }
                 $r = $b->pajakRef;
-                // Harga dan diskon ditulis tanpa PPN; DPP adalah angka yang dipakai jurnal.
-                $diskon = $d->termasuk_pajak ? $r->dasarDari($b->diskon + $b->diskon_global) : $b->diskon + $b->diskon_global;
-                $harga = Uang::kaliBagi($b->dpp + $diskon, 10000, $b->qty);
+                [$harga, $diskon, $lain] = self::hargaBaris($d, $b);
                 $x->startElement('GoodService');
                 self::isi($x, [
-                    'Opt' => $b->produk?->jenis === 'jasa' || ! $b->produk ? 'B' : 'A', 'Code' => '000000', 'Name' => mb_substr($b->deskripsi ?: 'Barang', 0, 255), 'Unit' => 'UM.00'.(self::SATUAN[mb_strtolower((string) $b->satuan)] ?? ($b->produk?->jenis === 'jasa' ? '30' : '33')),
-                    'Price' => Uang::polos($harga), 'Qty' => str_replace(',', '.', str_replace('.', '', Uang::tulisQty($b->qty))), 'TotalDiscount' => Uang::polos($diskon), 'TaxBase' => Uang::polos($b->dpp), 'OtherTaxBase' => Uang::polos(Uang::kaliBagi($b->dpp, $r->dpp_pembilang, $r->dpp_penyebut)),
+                    'Opt' => $b->produk?->jenis === 'jasa' || ! $b->produk ? 'B' : 'A', 'Code' => '000000', 'Name' => mb_substr($b->deskripsi ?: 'Barang', 0, 255), 'Unit' => self::satuan($b),
+                    'Price' => Uang::polos($harga), 'Qty' => str_replace(',', '.', str_replace('.', '', Uang::tulisQty($b->qty))), 'TotalDiscount' => Uang::polos($diskon), 'TaxBase' => Uang::polos($b->dpp), 'OtherTaxBase' => Uang::polos($lain),
                     'VATRate' => rtrim(rtrim(number_format($r->tarif / 10000, 2, '.', ''), '0'), '.'), 'VAT' => Uang::polos($b->pajak), 'STLGRate' => '0', 'STLG' => '0',
                 ]);
                 $x->endElement();

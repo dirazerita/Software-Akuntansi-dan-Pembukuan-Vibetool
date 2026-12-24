@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Akuntansi\GalatAkuntansi;
 use App\Akuntansi\Konteks;
 use App\Akuntansi\MesinJurnal;
 use App\Akuntansi\Peta;
@@ -11,6 +12,8 @@ use App\Laporan\Laporan;
 use App\Laporan\Pajakan;
 use App\Models\Akun;
 use App\Models\Dokumen;
+use App\Models\KirimanPajak;
+use App\Sambungan\Pajak\Pengirim;
 use App\Support\Coretax;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -53,6 +56,99 @@ class PajakController extends Dasar
         }
 
         return response($isi, 200, ['Content-Type' => 'application/xml', 'Content-Disposition' => "attachment; filename=\"coretax-{$jenis}-{$r->bulan}.xml\""]);
+    }
+
+    // ---------- Kirim lewat PJAP ----------
+
+    /** Kode akun pajak dan jenis setoran untuk kode billing. */
+    private const BILLING = ['411211-100' => 'PPN dalam negeri', '411121-100' => 'PPh 21', '411124-100' => 'PPh 23', '411122-100' => 'PPh 22', '411128-420' => 'PPh final UMKM', '411128-402' => 'PPh final sewa tanah atau bangunan', '411128-409' => 'PPh final jasa konstruksi', '411126-100' => 'Angsuran PPh 25 badan', '411125-100' => 'Angsuran PPh 25 orang pribadi', '411618-100' => 'Deposit pajak'];
+
+    public function kirim(Request $r)
+    {
+        $bulan = Carbon::parse(($r->bulan ?: today()->subMonthNoOverflow()->format('Y-m')).'-01');
+        [$d, $s] = [$bulan->toDateString(), $bulan->copy()->endOfMonth()->toDateString()];
+        $sambung = Pengirim::sambungan();
+        $coba = $sambung ? $sambung->penyedia()->percobaan() : true;
+        $kirim = KirimanPajak::where('percobaan', $coba)->whereIn('status', KirimanPajak::BERLAKU)->get()->keyBy(fn ($k) => "{$k->jenis}|{$k->kunci}");
+        $faktur = Dokumen::with('kontak', 'baris.pajakRef', 'baris.produk')->where('jenis', 'faktur_jual')->whereIn('status', Dokumen::SAH)->where('pajak', '>', 0)->whereBetween('tanggal', [$d, $s])->orderBy('tanggal')->get();
+
+        return view('pajak.kirim', ['bulan' => $bulan, 'sambung' => $sambung, 'coba' => $coba, 'kiriman' => $kirim, 'faktur' => $faktur->map(fn ($f) => [$f, Coretax::masalah($f)]), 'potong' => self::potong($d, $s), 'billing' => self::BILLING,
+            'riwayat' => KirimanPajak::with('user', 'dokumen')->latest('id')->limit(100)->get()]);
+    }
+
+    /** @return array<string,array> kunci tetap untuk tiap pemotongan */
+    private static function potong(string $d, string $s): array
+    {
+        $h = $urut = [];
+        foreach (Pajakan::pemotongan('beli', $d, $s) as $p) {
+            $k = $p['url'].'|'.$p['pajak']->id;
+            $urut[$k] = ($urut[$k] ?? 0) + 1;
+            $h[mb_substr($k.'|'.$urut[$k], 0, 80)] = $p;
+        }
+
+        return $h;
+    }
+
+    public function kirimkan(Request $r)
+    {
+        $r->validate(['jenis' => 'required|in:'.implode(',', array_keys(KirimanPajak::JENIS)), 'bulan' => 'required|date_format:Y-m', 'pilih' => 'nullable|array|max:50', 'pilih.*' => 'string|max:80', 'passphrase' => 'required_unless:jenis,billing|nullable|string|max:200', 'kode' => 'required_if:jenis,billing|nullable|regex:/^\\d{6}-\\d{3}$/', 'jumlah' => 'required_if:jenis,billing', 'uraian' => 'nullable|string|max:100'],
+            ['passphrase.required_unless' => 'Isi passphrase penanda tangan.', 'kode.regex' => 'Kode pajak ditulis seperti 411211-100.']);
+        $b = Carbon::parse($r->bulan.'-01');
+        [$d, $s] = [$b->toDateString(), $b->copy()->endOfMonth()->toDateString()];
+        $sandi = (string) $r->passphrase;
+        set_time_limit(300);
+        $hasil = [];
+        if ($r->jenis === 'faktur') {
+            foreach (Dokumen::with('kontak', 'baris.pajakRef', 'baris.produk')->where('jenis', 'faktur_jual')->whereIn('status', Dokumen::SAH)->where('pajak', '>', 0)->whereBetween('tanggal', [$d, $s])->whereIn('id', array_map('intval', (array) $r->pilih))->orderBy('tanggal')->get() as $f) {
+                $hasil[] = Pengirim::kirim('faktur', (string) $f->id, ['dokumen' => $f], $sandi, $f->pajak, $r->bulan, $f);
+            }
+        } elseif ($r->jenis === 'bupot') {
+            foreach (array_intersect_key(self::potong($d, $s), array_flip((array) $r->pilih)) as $k => $p) {
+                $hasil[] = Pengirim::kirim('bupot', $k, ['potong' => $p], $sandi, $p['nilai'], $r->bulan);
+            }
+        } elseif ($r->jenis === 'billing') {
+            $n = Uang::urai($r->jumlah);
+            if ($n < 100 || $n % 100) {
+                throw new GalatAkuntansi('Jumlah kode billing harus rupiah bulat.');
+            }
+            [$kap, $kjs] = explode('-', $r->kode);
+            $hasil[] = Pengirim::kirim('billing', "{$r->kode}|{$r->bulan}|{$n}", ['kap' => $kap, 'kjs' => $kjs, 'masa' => $r->bulan, 'jumlah' => $n, 'uraian' => $r->uraian ?: (self::BILLING[$r->kode] ?? 'Pajak').' '.$b->translatedFormat('F Y')], '', $n, $r->bulan);
+        } else {
+            if ($b->copy()->endOfMonth()->gte(today())) {
+                throw new GalatAkuntansi('Masa pajak itu belum selesai.');
+            }
+            $hasil[] = Pengirim::kirim('spt', $r->bulan, ['masa' => $r->bulan], $sandi, 0, $r->bulan);
+        }
+        if (! $hasil) {
+            throw new GalatAkuntansi('Pilih dulu yang mau dikirim.');
+        }
+        $n = collect($hasil)->countBy('status');
+        $ringkas = $n->map(fn ($x, $k) => $x.' '.lcfirst(KirimanPajak::STATUS[$k]))->join(', ').'.';
+        $gagal = collect($hasil)->first(fn ($k) => in_array($k->status, ['ditolak', 'tanya'], true));
+
+        return back()->with($gagal ? 'galat' : 'pesan', $ringkas.($gagal ? ' '.$gagal->galat : ''));
+    }
+
+    public function aksiKiriman(Request $r, int $id, string $aksi)
+    {
+        $k = KirimanPajak::findOrFail($id);
+        switch ($aksi) {
+            case 'cek':
+                Pengirim::cek($k);
+                break;
+            case 'batal':
+                $r->validate(['passphrase' => 'required|string|max:200'], ['passphrase.required' => 'Isi passphrase penanda tangan.']);
+                Pengirim::batalkan($k, $r->passphrase);
+                break;
+            case 'tandai':
+                $r->validate(['status' => 'required|in:disetujui,ditolak,batal', 'nomor' => 'nullable|string|max:60']);
+                Pengirim::tandai($k, $r->status, $r->nomor);
+                break;
+            default:
+                abort(404);
+        }
+
+        return back()->with($k->galat ? 'galat' : 'pesan', KirimanPajak::JENIS[$k->jenis].': '.lcfirst(KirimanPajak::STATUS[$k->status]).'.'.($k->galat ? ' '.$k->galat : ''));
     }
 
     /** Catat setoran pajak. PPN: keluaran dipertemukan dengan masukan, lalu selisihnya disetor. */

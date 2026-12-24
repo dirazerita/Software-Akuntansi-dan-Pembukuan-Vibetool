@@ -26,11 +26,14 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo('/');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Isian rahasia tidak pernah disimpan di sesi saat formulir ditolak.
+        $rahasia = ['password', 'password_confirmation', 'current_password', 'passphrase', 'sandi', 'token', 'kunci', 'rahasia', 'rahasia_kabar', 'client_secret', 'kunci_pribadi', 'partner_key', 'app_secret', 'server_key', 'secret_key', 'token_webhook'];
+        $exceptions->dontFlash($rahasia);
         $exceptions->shouldRenderJsonWhen(fn (Request $request) => $request->is('api/*') || $request->expectsJson());
         $exceptions->dontReport([GalatAkuntansi::class]);
         $exceptions->render(fn (GalatAkuntansi $e, Request $r) => $r->expectsJson() || $r->is('api/*')
             ? response()->json(['pesan' => $e->getMessage()], 422)
-            : back()->withInput($r->except('password'))->with('galat', $e->getMessage()));
+            : back()->withInput($r->except($rahasia))->with('galat', $e->getMessage()));
         $exceptions->render(fn (NotFoundHttpException $e, Request $r) => $e->getPrevious() instanceof ModelNotFoundException && ($r->expectsJson() || $r->is('api/*'))
             ? response()->json(['pesan' => 'Data tidak ditemukan.'], 404) : null);
     })->create();

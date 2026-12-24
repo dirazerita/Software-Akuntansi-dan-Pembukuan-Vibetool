@@ -11,11 +11,13 @@ final class Daftar
     public const GOLONGAN = [
         'bank' => ['Mutasi bank', 'Mutasi rekening masuk sendiri, lalu dicocokkan dengan catatan Anda.', 'landmark'],
         'toko' => ['Toko daring', 'Pesanan masuk jadi faktur, dan uang yang cair dicatat beserta biaya marketplace-nya.', 'store'],
+        'pajak' => ['Pajak lewat PJAP', 'Faktur pajak, bukti potong, kode billing, dan SPT dikirim ke DJP lewat penyedia yang ditunjuk DJP.', 'percent'],
     ];
 
     private const KELAS = [
         'bank' => ['moota' => Bank\Moota::class, 'mutasibank' => Bank\Mutasibank::class, 'snap' => Bank\Snap::class, 'simulasi' => Bank\Simulasi::class],
         'toko' => ['woocommerce' => Toko\Woocommerce::class, 'shopee' => Toko\Shopee::class, 'tiktok' => Toko\Tiktok::class, 'lazada' => Toko\Lazada::class, 'simulasi' => Toko\Simulasi::class],
+        'pajak' => ['sipajak' => Pajak\Sipajak::class, 'simulasi' => Pajak\Simulasi::class],
     ];
 
     /** @return array<string,class-string<Penyedia>> Simulasi hanya ada di perusahaan contoh. */
