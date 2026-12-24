@@ -28,7 +28,7 @@ final class Cadangan
         'cabang', 'departemen', 'akun', 'kurs', 'level_harga', 'peran', 'kontak', 'proyek', 'pajak', 'nomor_urut', 'gudang', 'kategori_produk', 'produk', 'produk_satuan', 'produk_harga', 'produk_komponen',
         'jurnal', 'jurnal_baris', 'dokumen', 'dokumen_baris', 'pembayaran', 'pembayaran_alokasi', 'giro', 'transfer_kas', 'rekonsiliasi', 'aturan_bank', 'mutasi_bank', 'gerak_stok', 'gerak_stok_baris', 'stok_lapis', 'stok_mutasi',
         'aset', 'aset_riwayat', 'pinjaman', 'pinjaman_angsuran', 'amortisasi', 'berulang', 'anggaran', 'anggaran_baris', 'catatan_waktu', 'karyawan', 'komponen_gaji', 'karyawan_komponen', 'penggajian', 'slip_gaji', 'absensi', 'kasbon',
-        'aturan_persetujuan', 'persetujuan', 'jejak_audit', 'lampiran', 'peluang', 'aktivitas', 'kolom_kustom', 'laporan_tersimpan', 'target_penjualan', 'catatan_utang',
+        'aturan_persetujuan', 'persetujuan', 'jejak_audit', 'lampiran', 'peluang', 'aktivitas', 'kolom_kustom', 'laporan_tersimpan', 'target_penjualan', 'catatan_utang', 'sku_toko', 'pesanan_toko', 'kiriman_pajak',
     ];
 
     /** Kolom rujukan yang tidak punya kunci asing di basis data. */
@@ -235,7 +235,7 @@ final class Cadangan
             }
         : fn (callable $f) => Schema::withoutForeignKeyConstraints($f);
         $jalan(function () use ($p, $anak) {
-            foreach (['tautan_bayar', 'pemberitahuan', 'kunci_api', 'webhook', 'integrasi'] as $t) {
+            foreach (['tautan_bayar', 'pemberitahuan', 'kunci_api', 'webhook', 'integrasi', 'sambungan'] as $t) {
                 DB::table($t)->where('perusahaan_id', $p->id)->delete();
             }
             foreach (array_keys($anak) as $t) {

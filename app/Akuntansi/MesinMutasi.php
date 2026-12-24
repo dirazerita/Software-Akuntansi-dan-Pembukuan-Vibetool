@@ -22,22 +22,54 @@ final class MesinMutasi
             throw new GalatAkuntansi('Kolom tanggal dan jumlah tidak dikenali. Pastikan ada judul kolom seperti Tanggal, Keterangan, Debit, Kredit.');
         }
 
-        return DB::transaction(function () use ($a, $baris) {
+        return self::masukkan($a, $baris);
+    }
+
+    /**
+     * Simpan mutasi dari berkas atau dari sambungan bank, tanpa menggandakan yang sudah ada.
+     *
+     * @param  array<int,array{id?:?string,tanggal:string,keterangan:string,jumlah:int,saldo:?int}>  $baris
+     * @param  ?string  $sumber  null berarti berkas
+     * @return array{0:int,1:int,2:int} baru, ganda, dicatat otomatis
+     */
+    public static function masukkan(Akun $a, array $baris, ?string $sumber = null, bool $cocokkan = false): array
+    {
+        return DB::transaction(function () use ($a, $baris, $sumber, $cocokkan) {
             Konteks::kunci();
             $baru = $ganda = $otomatis = 0;
             $urutan = [];
             foreach ($baris as $b) {
-                $k = "{$b['tanggal']}|{$b['keterangan']}|{$b['jumlah']}|".($b['saldo'] ?? '');
-                // Dua mutasi kembar di berkas yang sama tetap dihitung dua.
+                $id = $b['id'] ?? null;
+                unset($b['id']);
+                // Saldo dari sambungan bisa berubah saat bank menyusun ulang, jadi hanya dipakai untuk membedakan baris di berkas.
+                $k = $id !== null ? "id|{$sumber}|{$id}" : ($sumber ? "{$sumber}|" : '')."{$b['tanggal']}|{$b['keterangan']}|{$b['jumlah']}|".($sumber ? '' : ($b['saldo'] ?? ''));
+                // Dua mutasi kembar di pengambilan yang sama tetap dihitung dua.
                 $urutan[$k] = ($urutan[$k] ?? 0) + 1;
+                if ($id !== null && $urutan[$k] > 1) {
+                    continue;
+                }
                 $sidik = hash('sha256', $k.'|'.$urutan[$k]);
-                if (MutasiBank::where('akun_id', $a->id)->where('sidik', $sidik)->exists()) {
+                if (MutasiBank::where('akun_id', $a->id)->where(fn ($q) => $q->where('sidik', $sidik)->orWhere('sidik_lain', $sidik))->exists()) {
                     $ganda++;
 
                     continue;
                 }
-                $m = MutasiBank::create(['akun_id' => $a->id, 'sidik' => $sidik] + $b);
+                // Baris yang sama bisa datang dari berkas dan dari sambungan dengan keterangan berbeda.
+                $kembar = MutasiBank::where('akun_id', $a->id)->where('tanggal', $b['tanggal'])->where('jumlah', $b['jumlah'])->whereNull('sidik_lain')
+                    ->where(fn ($q) => $sumber === null ? $q->whereNotNull('sumber') : $q->whereNull('sumber')->orWhere('sumber', '!=', $sumber))->orderBy('id')->first();
+                if ($kembar) {
+                    $kembar->update(['sidik_lain' => $sidik]);
+                    $ganda++;
+
+                    continue;
+                }
+                $m = MutasiBank::create(['akun_id' => $a->id, 'sidik' => $sidik, 'sumber' => $sumber] + $b);
                 $baru++;
+                if ($cocokkan && self::cocokPasti($m)) {
+                    $otomatis++;
+
+                    continue;
+                }
                 $r = self::aturan($m);
                 if ($r?->otomatis) {
                     self::catat($m, $r->akun_id, $r->kontak_id, $r->id);
@@ -47,6 +79,24 @@ final class MesinMutasi
 
             return [$baru, $ganda, $otomatis];
         });
+    }
+
+    /** Lunasi faktur hanya bila nomornya tertulis di keterangan dan jumlahnya persis sama dengan sisanya. */
+    private static function cocokPasti(MutasiBank $m): bool
+    {
+        $teks = preg_replace('/[^A-Z0-9]/', '', mb_strtoupper($m->keterangan));
+        $faktur = Dokumen::whereIn('jenis', $m->jumlah > 0 ? ['faktur_jual'] : ['faktur_beli', 'biaya'])->whereIn('status', Dokumen::TERBUKA)->where('mata_uang', Konteks::perusahaan()->mata_uang)->whereRaw('total - terbayar = ?', [abs($m->jumlah)])->limit(200)->get()
+            ->filter(fn ($d) => strlen($n = preg_replace('/[^A-Z0-9]/', '', mb_strtoupper((string) $d->nomor))) >= 5 && preg_match('/'.$n.'(?![0-9])/', $teks));
+        if ($faktur->count() !== 1) {
+            return false;
+        }
+        // Bila pembayarannya sudah dicatat di buku, mutasi ini milik catatan itu dan dipasangkan oleh pengguna.
+        if (self::calon($m)['buku']->isNotEmpty()) {
+            return false;
+        }
+        self::bayarFaktur($m, $faktur->first());
+
+        return true;
     }
 
     /** Kenali kolom dari judulnya. Mendukung satu kolom jumlah dengan tanda DB/CR, atau kolom debit dan kredit terpisah. */

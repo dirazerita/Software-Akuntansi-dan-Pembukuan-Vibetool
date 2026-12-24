@@ -1,0 +1,2 @@
+<div class="grid gap-4 sm:grid-cols-2"><x-isian nama="mulai" label="Ambil pesanan mulai" tipe="date" :nilai="$m['mulai'] ?? today()->toDateString()" /><x-pilihan nama="jeda" label="Seberapa sering" :dari="\App\Http\Controllers\SambunganController::JEDA" :nilai="$m['jeda'] ?? 60" wajib /></div>
+<p class="petunjuk">Akun, pajak, dan kapan pesanan jadi faktur diatur di <a class="tautan" href="/toko/atur/{{ $k::KANAL }}">pengaturan {{ $k::LABEL }}</a>.</p>

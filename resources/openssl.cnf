@@ -1,0 +1,4 @@
+# Cukup untuk membuat pasangan kunci di Windows, yang tidak membawa openssl.cnf sendiri.
+[req]
+distinguished_name = req_dn
+[req_dn]

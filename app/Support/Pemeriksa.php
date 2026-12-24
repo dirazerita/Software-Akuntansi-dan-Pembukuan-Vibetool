@@ -30,7 +30,7 @@ final class Pemeriksa
             $h[] = ["{$nama} sama dengan tagihan terbuka", $rinci === $buku, $rinci === $buku ? Uang::rp($buku).'.' : 'Buku besar '.Uang::rp($buku).', tagihan terbuka '.Uang::rp($rinci).'. Biasanya karena ada jurnal umum yang langsung memakai akun ini.', '/laporan/'.($k === 'piutang' ? 'umur_piutang' : 'umur_utang')];
         }
         $stok = (int) StokMutasi::sum('nilai');
-        $akun = Produk::with('kategori')->where('jenis', 'barang')->get()->map(fn ($p) => $p->akunId('persediaan'))->push(Peta::id('persediaan'))->unique();
+        $akun = Produk::with('kategori')->where('jenis', 'barang')->get()->toBase()->map(fn ($p) => $p->akunId('persediaan'))->push(Peta::id('persediaan'))->unique();
         $buku = $akun->sum(fn ($a) => MesinJurnal::saldo($a));
         $h[] = ['Nilai stok sama dengan akun persediaan', $stok === $buku, $stok === $buku ? Uang::rp($stok).'.' : 'Buku besar '.Uang::rp($buku).', kartu stok '.Uang::rp($stok).'.', '/laporan/nilai_stok'];
         $beda = 0;

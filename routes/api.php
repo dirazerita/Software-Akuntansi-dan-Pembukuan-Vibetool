@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Route;
 // Pemberitahuan dari penyedia pembayaran; keasliannya diperiksa dari tanda tangan masing-masing.
 Route::post('/bayar/{penyedia}', [PublikController::class, 'terimaBayar'])->whereIn('penyedia', ['midtrans', 'xendit'])->middleware('throttle:120,1');
 
+Route::post('/sambungan/{kode}', [\App\Http\Controllers\SambunganController::class, 'kabar'])->where('kode', '[A-Za-z0-9]{40}')->middleware('throttle:120,1');
+
 Route::prefix('v1')->middleware(['throttle:120,1', 'kunci'])->group(function () {
     Route::get('/saya', [A::class, 'saya']);
     Route::get('/kontak', [A::class, 'kontak']);

@@ -12,7 +12,7 @@
             $b('klaim.buat') ? ['/klaim', 'Klaim biaya', 'wallet', $di('klaim')] : null,
             $b('penjualan.buat') ? ['/kasir', 'Kasir', 'scan-barcode', $di('kasir')] : null,
         ])],
-        $b('penjualan.lihat') ? ['Penjualan', 'receipt-text', array_filter([$dok('faktur_jual'), $dok('penawaran'), ...($sederhana ? [] : [$dok('pesanan_jual'), $dok('surat_jalan')]), $dok('retur_jual'), $sederhana ? null : ['/data/target', 'Target penjualan', null, $di('data/target*')]])] : null,
+        $b('penjualan.lihat') ? ['Penjualan', 'receipt-text', array_filter([$dok('faktur_jual'), $dok('penawaran'), ...($sederhana ? [] : [$dok('pesanan_jual'), $dok('surat_jalan')]), $dok('retur_jual'), ['/toko', 'Pesanan toko daring', null, $di('toko*')], $sederhana ? null : ['/data/target', 'Target penjualan', null, $di('data/target*')]])] : null,
         $b('pembelian.lihat') ? ['Pembelian', 'shopping-cart', array_filter([$dok('biaya'), $dok('faktur_beli'), ...($sederhana ? [] : [$dok('permintaan_beli'), $dok('permintaan_harga'), $dok('pesanan_beli'), $dok('penerimaan')]), $dok('retur_beli')])] : null,
         $b('kas.lihat') ? ['Kas dan bank', 'landmark', array_filter([['/kas', 'Saldo dan mutasi', null, $di('kas', 'kas/*')], ['/pembayaran', 'Pembayaran', null, $di('pembayaran*', 'bayar/*')], $dok('kas_masuk'), $sederhana ? null : ['/giro', 'Giro', null, $di('giro')], $sederhana ? null : ['/data/aturan-bank', 'Aturan mutasi', null, $di('data/aturan-bank*')]])] : null,
         $b('persediaan.lihat') ? ['Produk dan stok', 'package', array_filter([['/produk', 'Produk dan jasa', null, $di('produk*')], ['/gerak-stok', 'Gerak stok', null, $di('gerak-stok*')], ['/data/gudang', 'Gudang', null, $di('data/gudang*')], ['/data/kategori', 'Kategori', null, $di('data/kategori*')], ['/data/level-harga', 'Level harga', null, $di('data/level-harga*')]])] : null,
@@ -23,7 +23,7 @@
         $b('gaji.lihat') ? ['Gaji', 'users', [['/gaji', 'Penggajian', null, $di('gaji*')], ['/data/karyawan', 'Karyawan', null, $di('data/karyawan*', 'karyawan/*')], ['/absensi', 'Absensi', null, $di('absensi')], ['/kasbon', 'Kasbon', null, $di('kasbon')], ['/data/komponen-gaji', 'Komponen gaji', null, $di('data/komponen-gaji*')]]] : null,
         $b('pajak.lihat') ? ['Pajak', 'percent', [['/pajak', 'Kewajiban pajak', null, $di('pajak')], ['/data/pajak', 'Jenis pajak', null, $di('data/pajak*')], ['/pajak/hitung', 'Kalkulator pajak', null, $di('pajak/hitung')]]] : null,
     ]);
-    $bawah = array_filter([['/laporan', 'Laporan', 'chart-column', $di('laporan*')], ['/asisten', 'Asisten', 'bot', $di('asisten*')], $b('pengaturan.lihat') ? ['/pengaturan', 'Pengaturan', 'settings', $di('pengaturan*', 'data/cabang*', 'data/departemen*', 'data/kolom-kustom*', 'data/persetujuan*')] : null, ['/panduan', 'Panduan', 'circle-help', $di('panduan')], ['/tentang', 'Tentang', 'info', $di('tentang')]]);
+    $bawah = array_filter([['/laporan', 'Laporan', 'chart-column', $di('laporan*')], ['/asisten', 'Asisten', 'bot', $di('asisten*')], $b('pengaturan.lihat') ? ['/pengaturan', 'Pengaturan', 'settings', $di('pengaturan*', 'sambungan*', 'data/cabang*', 'data/departemen*', 'data/kolom-kustom*', 'data/persetujuan*')] : null, ['/panduan', 'Panduan', 'circle-help', $di('panduan')], ['/tentang', 'Tentang', 'info', $di('tentang')]]);
     $kabar = \App\Models\Pemberitahuan::whereNull('dibaca_pada')->untukSaya()->count();
 @endphp
 @section('badan')

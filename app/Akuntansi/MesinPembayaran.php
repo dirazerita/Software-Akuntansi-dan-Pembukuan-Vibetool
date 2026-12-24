@@ -20,6 +20,7 @@ final class MesinPembayaran
 {
     /**
      * alokasi: dokumen_id, jumlah (yang dilunasi), diskon, potong_id, potongan
+     * akun_biaya_id: akun biaya selain biaya bank, misalnya komisi marketplace; di sini biaya_admin boleh minus bila uang yang cair lebih besar
      * uang_muka: kelebihan bayar yang disimpan sebagai uang muka kontak
      */
     public static function simpan(array $data): Pembayaran
@@ -34,7 +35,8 @@ final class MesinPembayaran
             $metode = $data['metode'] ?? 'transfer';
             $mataUang = $data['mata_uang'] ?? $p->mata_uang;
             $kurs = $mataUang === $p->mata_uang ? 10000 : (int) (($data['kurs'] ?? 0) ?: Kurs::pada($mataUang, $tanggal));
-            $admin = max(0, (int) ($data['biaya_admin'] ?? 0));
+            $akunBiaya = ($data['akun_biaya_id'] ?? null) ? Akun::findOrFail($data['akun_biaya_id'])->id : null;
+            $admin = $akunBiaya ? (int) ($data['biaya_admin'] ?? 0) : max(0, (int) ($data['biaya_admin'] ?? 0));
             $uangMuka = max(0, (int) ($data['uang_muka'] ?? 0));
 
             $tagihan = $terima ? ['faktur_jual'] : ['faktur_beli', 'biaya'];
@@ -136,7 +138,7 @@ final class MesinPembayaran
                 $isi($akun, $f * $r($n));
             }
             if ($admin) {
-                $isi(Peta::id('biaya_bank'), $r($admin));
+                $isi($akunBiaya ?? Peta::id('biaya_bank'), $r($admin));
             }
             if ($uangMuka) {
                 $isi(Peta::id($terima ? 'uang_muka_jual' : 'uang_muka_beli'), -$f * $r($uangMuka), -$f * $uangMuka);

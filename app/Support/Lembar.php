@@ -32,23 +32,39 @@ final class Lembar
 
             return $hasil;
         }
+
+        return self::buka($jalur, $akhiran, $maks, false)[0];
+    }
+
+    /** Semua lembar di berkas Excel; CSV dianggap satu lembar. @return array<int,array<int,array<int,mixed>>> */
+    public static function semua(string $jalur, string $akhiran, int $maks = 20000): array
+    {
+        return in_array(strtolower($akhiran), ['csv', 'txt'], true) ? [self::baca($jalur, $akhiran, $maks)] : self::buka($jalur, strtolower($akhiran), $maks, true);
+    }
+
+    private static function buka(string $jalur, string $akhiran, int $maks, bool $semua): array
+    {
         try {
             $p = IOFactory::createReader(ucfirst($akhiran === 'xls' ? 'xls' : 'xlsx'));
             $p->setReadDataOnly(false);
-            $s = $p->load($jalur)->getActiveSheet();
-            $hasil = [];
-            foreach ($s->getRowIterator(1, min($s->getHighestDataRow(), $maks)) as $b) {
-                $x = [];
-                $it = $b->getCellIterator('A', $s->getHighestDataColumn());
-                $it->setIterateOnlyExistingCells(false);
-                foreach ($it as $c) {
-                    $v = $c->getCalculatedValue();
-                    $x[] = is_numeric($v) && Date::isDateTime($c) ? Date::excelToDateTimeObject($v)->format('Y-m-d') : (is_string($v) ? trim($v) : $v);
+            $buku = $p->load($jalur);
+            $lembar = [];
+            foreach ($semua ? $buku->getAllSheets() : [$buku->getActiveSheet()] as $s) {
+                $hasil = [];
+                foreach ($s->getRowIterator(1, max(1, min($s->getHighestDataRow(), $maks))) as $b) {
+                    $x = [];
+                    $it = $b->getCellIterator('A', $s->getHighestDataColumn());
+                    $it->setIterateOnlyExistingCells(false);
+                    foreach ($it as $c) {
+                        $v = $c->getCalculatedValue();
+                        $x[] = is_numeric($v) && Date::isDateTime($c) ? Date::excelToDateTimeObject($v)->format('Y-m-d') : (is_string($v) ? trim($v) : $v);
+                    }
+                    $hasil[] = $x;
                 }
-                $hasil[] = $x;
+                $lembar[] = $hasil;
             }
 
-            return $hasil;
+            return $lembar;
         } catch (Throwable $e) {
             throw new GalatAkuntansi('Berkas Excel tidak bisa dibaca. Simpan ulang sebagai .xlsx atau CSV.');
         }

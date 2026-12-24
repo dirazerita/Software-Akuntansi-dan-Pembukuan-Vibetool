@@ -217,7 +217,8 @@ async function mulai() {
     if (ujian) return;
     const rutin = (x) => () => artisan(x).catch((e) => catat(`${x}: ${e.message}`));
     setTimeout(rutin('akuntansi:harian'), 8000);
-    jadwal.push(setInterval(rutin('akuntansi:harian'), 3 * 3600e3), setInterval(rutin('akuntansi:antrean'), 5 * 60e3));
+    setTimeout(rutin('akuntansi:sambungan'), 20000);
+    jadwal.push(setInterval(rutin('akuntansi:harian'), 3 * 3600e3), setInterval(rutin('akuntansi:antrean'), 5 * 60e3), setInterval(rutin('akuntansi:sambungan'), 5 * 60e3));
 }
 
 if (!ujian && !app.requestSingleInstanceLock()) app.quit();

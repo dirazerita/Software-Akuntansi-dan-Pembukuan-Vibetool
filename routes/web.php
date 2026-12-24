@@ -18,7 +18,9 @@ use App\Http\Controllers\PengaturanController as Pengaturan;
 use App\Http\Controllers\PerusahaanController as Perusahaan;
 use App\Http\Controllers\PublikController as Publik;
 use App\Http\Controllers\RelasiController as Relasi;
+use App\Http\Controllers\SambunganController as Sambungan;
 use App\Http\Controllers\StokController as Stok;
+use App\Http\Controllers\TokoController as Toko;
 use App\Http\Controllers\UmumController as Umum;
 use Illuminate\Support\Facades\Route;
 
@@ -92,6 +94,16 @@ Route::middleware(['auth', 'usaha'])->group(function () {
     Route::get('/dokumen/{id}/cetak', [Dokumen::class, 'cetak']);
     Route::post('/dokumen/{id}/{aksi}', [Dokumen::class, 'aksi']);
 
+    Route::get('/toko', [Toko::class, 'index'])->middleware('izin:penjualan.lihat');
+    Route::middleware('izin:penjualan.buat')->group(function () {
+        Route::post('/toko/berkas', [Toko::class, 'berkas']);
+        Route::post('/toko/catat', [Toko::class, 'catat']);
+        Route::post('/toko/{id}/{aksi}', [Toko::class, 'aksi']);
+        Route::get('/toko/sku', [Toko::class, 'sku']);
+        Route::post('/toko/sku', [Toko::class, 'simpanSku']);
+        Route::get('/toko/atur/{kanal}', [Toko::class, 'atur']);
+        Route::post('/toko/atur/{kanal}', [Toko::class, 'simpanAtur']);
+    });
     Route::middleware('izin:penjualan.buat')->group(function () {
         Route::get('/kasir', [Kasir::class, 'index']);
         Route::post('/kasir', [Kasir::class, 'bayar']);
@@ -257,6 +269,20 @@ Route::middleware(['auth', 'usaha'])->group(function () {
     Route::get('/asisten', [Umum::class, 'asisten']);
     Route::post('/asisten', [Umum::class, 'tanya'])->middleware('throttle:20,1');
     Route::post('/asisten/struk', [Umum::class, 'bacaStruk'])->middleware('throttle:20,1');
+
+    Route::middleware('izin:pengaturan.lihat')->group(function () {
+        Route::get('/sambungan', [Sambungan::class, 'index']);
+        Route::get('/sambungan/{id}', fn (int $id) => app(Sambungan::class)->form(request(), id: $id));
+    });
+    Route::middleware('izin:pengaturan.buat')->group(function () {
+        Route::get('/sambungan/baru/{golongan}/{penyedia}', [Sambungan::class, 'form']);
+        Route::post('/sambungan/baru/{golongan}/{penyedia}', [Sambungan::class, 'simpan']);
+        Route::get('/sambungan/{id}/masuk', [Sambungan::class, 'masuk']);
+        Route::match(['get', 'post'], '/sambungan/{id}/kembali', [Sambungan::class, 'kembali'])->middleware('throttle:20,1');
+        Route::post('/sambungan/{id}', fn (int $id) => app(Sambungan::class)->simpan(request(), id: $id));
+        Route::post('/sambungan/{id}/{aksi}', [Sambungan::class, 'aksi'])->whereIn('aksi', ['uji', 'daftar', 'kunci', 'hapus'])->middleware('throttle:30,1');
+    });
+    Route::post('/sambungan/{id}/tarik', [Sambungan::class, 'tarik'])->middleware('throttle:20,1');
 
     Route::middleware('izin:pengaturan.lihat')->prefix('pengaturan')->group(function () {
         Route::get('/', [Pengaturan::class, 'index']);

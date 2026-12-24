@@ -1,0 +1,3 @@
+<x-pilihan nama="akun_id" label="Mutasi dicatat ke akun" :dari="$kas" :nilai="$s->akun_id ?? \App\Models\Akun::where('peran_sistem', 'bank')->value('id')" wajib />
+<div class="grid gap-4 sm:grid-cols-2"><x-isian nama="mulai" label="Ambil mutasi mulai" tipe="date" :nilai="$m['mulai'] ?? today()->toDateString()" petunjuk="Paling lama 90 hari ke belakang." /><x-pilihan nama="jeda" label="Seberapa sering" :dari="\App\Http\Controllers\SambunganController::JEDA" :nilai="$m['jeda'] ?? 60" wajib petunjuk="Beberapa bank menagih tiap pengambilan." /></div>
+<x-centang nama="cocokkan" label="Lunasi faktur yang pasti cocok" :nilai="$m['cocokkan'] ?? false" petunjuk="Hanya bila nomor faktur tertulis di keterangan mutasi dan jumlahnya sama persis dengan sisa tagihan." />
