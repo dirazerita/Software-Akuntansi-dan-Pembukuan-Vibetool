@@ -30,7 +30,7 @@ class KirimWebhook implements ShouldQueue
             $teks = json_encode($this->isi, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
             try {
                 AlamatAman::cek($w->url);
-                $r = Http::timeout(8)->withoutRedirecting()->withHeaders(['X-Tanda-Tangan' => hash_hmac('sha256', $teks, $w->rahasia)])->withBody($teks, 'application/json')->post($w->url);
+                $r = Http::timeout(8)->withoutRedirecting()->withMiddleware(AlamatAman::kunci(...))->withHeaders(['X-Tanda-Tangan' => hash_hmac('sha256', $teks, $w->rahasia)])->withBody($teks, 'application/json')->post($w->url);
                 $status = 'HTTP '.$r->status();
             } catch (Throwable $e) {
                 $status = 'Gagal: '.mb_substr($e->getMessage(), 0, 80);

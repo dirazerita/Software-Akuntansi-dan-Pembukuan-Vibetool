@@ -118,6 +118,30 @@ class AplikasiTest {
         lagi.close()
     }
 
+    /** Server mati saat dibuka tidak boleh menggantikan layar kunci. */
+    @Test
+    fun kunciTetapMenutupSaatTidakTersambung() {
+        hp.executeShellCommand("locksettings set-pin 2468")
+        try {
+            Setelan(c).apply {
+                alamat = "http://10.0.2.2:9"
+                kunci = true
+            }
+            val s = ActivityScenario.launch<UtamaActivity>(Intent(c, UtamaActivity::class.java))
+            SystemClock.sleep(3000)
+            s.onActivity {
+                it.putus()
+                assertEquals(android.view.View.VISIBLE, it.gembok.visibility)
+                val akar = it.gembok.parent as android.view.ViewGroup
+                assertEquals(it.gembok, akar.getChildAt(akar.childCount - 1))
+            }
+            s.close()
+        } finally {
+            hp.pressBack()
+            hp.executeShellCommand("locksettings clear --old 2468")
+        }
+    }
+
     private fun buka(s: ActivityScenario<UtamaActivity>, jalur: String) = s.onActivity { it.web.loadUrl(server + jalur) }
 
     private fun jalankan(s: ActivityScenario<UtamaActivity>, js: String): String? {

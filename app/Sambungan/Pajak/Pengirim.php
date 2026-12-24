@@ -25,7 +25,7 @@ final class Pengirim
     /** Kiriman yang masih berlaku untuk satu barang. */
     public static function berlaku(string $jenis, string $kunci, bool $percobaan): ?KirimanPajak
     {
-        return KirimanPajak::where('jenis', $jenis)->where('kunci', $kunci)->where('percobaan', $percobaan)->whereIn('status', KirimanPajak::BERLAKU)->latest('id')->first();
+        return KirimanPajak::where('jenis', $jenis)->where('kunci', $kunci)->where('percobaan', $percobaan)->whereIn('status', KirimanPajak::BERLAKU)->latest('id')->get()->first(fn ($k) => ! $k->kedaluwarsa());
     }
 
     public static function kirim(string $jenis, string $kunci, array $data, string $sandiTtd, int $nilai, ?string $masa = null, ?Dokumen $d = null): KirimanPajak

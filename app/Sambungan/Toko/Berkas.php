@@ -24,9 +24,15 @@ final class Berkas
     private const KEADAAN = [
         'batal' => ['batal', 'dibatalkan', 'cancel', 'canceled', 'cancelled', 'returned', 'failed', 'package returned', 'pengembalian'],
         'tunggu' => ['belum bayar', 'unpaid', 'on hold', 'pending'],
-        'siap' => ['perlu dikirim', 'to ship', 'awaiting shipment', 'awaiting collection', 'ready_to_ship', 'ready to ship', 'packed', 'topack', 'toship', 'sedang diproses'],
+        'siap' => ['perlu dikirim', 'belum dikirim', 'to ship', 'awaiting shipment', 'awaiting collection', 'ready_to_ship', 'ready to ship', 'packed', 'topack', 'toship', 'sedang diproses'],
         'dikirim' => ['sedang dikirim', 'dikirim', 'shipped', 'in transit', 'telah dikirim', 'shipping'],
         'selesai' => ['selesai', 'completed', 'delivered', 'confirmed', 'pesanan diterima', 'diterima'],
+    ];
+
+    /** Dipakai bila statusnya tidak persis sama; urutannya menentukan. */
+    private const SEPOTONG = [
+        'batal' => ['batal', 'dibatalkan', 'cancel'], 'tunggu' => ['belum bayar', 'belum dibayar', 'unpaid', 'on hold', 'pending'], 'siap' => ['perlu dikirim', 'belum dikirim', 'to ship', 'awaiting', 'ready to ship', 'packed', 'sedang diproses'],
+        'selesai' => ['selesai', 'completed', 'delivered', 'confirmed', 'diterima'], 'dikirim' => ['dikirim', 'shipped', 'shipping', 'in transit', 'dalam pengiriman'],
     ];
 
     /** @return array{0:string,1:string,2:array} jenis berkas (pesanan atau cair), kanal, isinya */
@@ -101,11 +107,10 @@ final class Berkas
                 return $k;
             }
         }
-        foreach (self::KEADAAN as $k => $kata) {
-            foreach ($kata as $x) {
-                if (str_contains($s, $x)) {
-                    return $k;
-                }
+        // Kalimat panjang: "Pesanan diterima, namun Pembeli masih dapat mengajukan pengembalian" sudah selesai, bukan batal.
+        foreach (self::SEPOTONG as $k => $kata) {
+            if (preg_match('/\b('.implode('|', $kata).')/', $s)) {
+                return $k;
             }
         }
 
@@ -185,9 +190,12 @@ final class Berkas
                 continue;
             }
             // Satu pesanan bisa punya beberapa baris: pendapatan, biaya, lalu penyesuaian.
-            $h[$nomor] ??= ['nomor' => $nomor, 'cair' => 0, 'cair_pada' => null];
-            $h[$nomor]['cair'] += self::uang($b[$l['cair']] ?? 0);
-            $h[$nomor]['cair_pada'] = max($h[$nomor]['cair_pada'], isset($l['tanggal']) ? Lembar::tanggal($b[$l['tanggal']] ?? null) : null);
+            $h[$nomor] ??= ['nomor' => $nomor, 'cair' => 0, 'cair_pada' => null, 'cair_baris' => []];
+            $n = self::uang($b[$l['cair']] ?? 0);
+            $t = isset($l['tanggal']) ? Lembar::tanggal($b[$l['tanggal']] ?? null) : null;
+            $h[$nomor]['cair'] += $n;
+            $h[$nomor]['cair_pada'] = max($h[$nomor]['cair_pada'], $t);
+            $h[$nomor]['cair_baris'][$t ?? '-'] = ($h[$nomor]['cair_baris'][$t ?? '-'] ?? 0) + $n;
         }
 
         return array_values($h) ?: throw new GalatAkuntansi('Tidak ada pencairan di berkas itu.');

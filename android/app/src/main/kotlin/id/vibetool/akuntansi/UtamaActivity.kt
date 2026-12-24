@@ -54,6 +54,10 @@ class UtamaActivity : ComponentActivity() {
     private lateinit var maju: ProgressBar
     private lateinit var tirai: FrameLayout
 
+    /** Terpisah dari [tirai] dan selalu di atasnya, supaya halaman tidak tersambung tidak pernah menggantikan kunci. */
+    lateinit var gembok: FrameLayout
+        private set
+
     private var pilihBerkas: ValueCallback<Array<Uri>>? = null
     private var foto: Uri? = null
     private var berkasDiminta: Pair<Array<String>, Boolean>? = null
@@ -90,7 +94,7 @@ class UtamaActivity : ComponentActivity() {
         mintaKunci = false
         if (r.resultCode == RESULT_OK) {
             terkunci = false
-            tirai.visibility = View.GONE
+            gembok.visibility = View.GONE
         }
     }
 
@@ -101,11 +105,16 @@ class UtamaActivity : ComponentActivity() {
         web = WebView(this).apply { id = R.id.web }
         maju = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { visibility = View.GONE }
         tirai = FrameLayout(this).apply { visibility = View.GONE }
+        gembok = FrameLayout(this).apply {
+            visibility = View.GONE
+            isClickable = true
+        }
         val akar = FrameLayout(this).apply {
             setBackgroundColor(getColor(R.color.latar))
             addView(web, MATCH_PARENT, MATCH_PARENT)
             addView(maju, MATCH_PARENT, dp(3))
             addView(tirai, MATCH_PARENT, MATCH_PARENT)
+            addView(gembok, MATCH_PARENT, MATCH_PARENT)
         }
         setContentView(akar)
         jagaTepi(akar)
@@ -199,12 +208,12 @@ class UtamaActivity : ComponentActivity() {
 
     private fun kunci() {
         terkunci = true
-        tirai.removeAllViews()
+        gembok.removeAllViews()
         val l = Lajur(this)
         l.teks(getString(R.string.nama_aplikasi), 24f, tebal = true)
         l.tombol(getString(R.string.buka_kunci)) { mintaBuka() }
-        tirai.addView(l.akar, MATCH_PARENT, MATCH_PARENT)
-        tirai.visibility = View.VISIBLE
+        gembok.addView(l.akar, MATCH_PARENT, MATCH_PARENT)
+        gembok.visibility = View.VISIBLE
         mintaBuka()
     }
 
@@ -215,14 +224,14 @@ class UtamaActivity : ComponentActivity() {
             // Kunci layar HP sudah dihapus pemiliknya, jadi tidak ada yang bisa diminta lagi.
             setelan.kunci = false
             terkunci = false
-            tirai.visibility = View.GONE
+            gembok.visibility = View.GONE
         } else if (!mintaKunci) {
             mintaKunci = true
             hasilKunci.launch(i)
         }
     }
 
-    private fun putus() {
+    fun putus() {
         tirai.removeAllViews()
         val l = Lajur(this)
         l.teks(getString(R.string.tidak_tersambung), 24f, tebal = true)

@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Akuntansi\MesinDokumen;
 use App\Models\Dokumen;
+use App\Models\Kontak;
 use App\Models\Lampiran;
 use App\Models\Pemberitahuan;
 use App\Models\User;
@@ -21,11 +23,11 @@ class PemasokTest extends TestCase
         $this->buka();
         $p = $this->barang();
         $pr = $this->dok('permintaan_beli', [[$p, 10, 0]]);
-        $lain = \App\Models\Kontak::create(['nama' => 'CV Lain', 'pemasok' => true]);
+        $lain = Kontak::create(['nama' => 'CV Lain', 'pemasok' => true]);
         $rfq = [];
         foreach ([$this->toko, $lain] as $k) {
-            $isi = \App\Akuntansi\MesinDokumen::salinUntuk($pr, 'permintaan_harga');
-            $rfq[] = \App\Akuntansi\MesinDokumen::simpan(['kontak_id' => $k->id, 'tanggal' => today()->toDateString()] + $isi);
+            $isi = MesinDokumen::salinUntuk($pr, 'permintaan_harga');
+            $rfq[] = MesinDokumen::simpan(['kontak_id' => $k->id, 'tanggal' => today()->toDateString()] + $isi);
         }
         [$a, $b] = $rfq;
         $this->get("/f/{$a->token}")->assertOk()->assertSee('Kirim harga')->assertDontSee('CV Lain');
@@ -40,7 +42,7 @@ class PemasokTest extends TestCase
         $b = $b->fresh('baris');
         $this->assertSame(1100000, $b->baris[0]->harga);
         $this->assertSame([$b->baris[0]->id => 1100000], $b->meta['tawaran']['harga']);
-        $po = \App\Akuntansi\MesinDokumen::simpan(['tanggal' => today()->toDateString()] + \App\Akuntansi\MesinDokumen::salinUntuk($b, 'pesanan_beli'));
+        $po = MesinDokumen::simpan(['tanggal' => today()->toDateString()] + MesinDokumen::salinUntuk($b, 'pesanan_beli'));
         auth()->logout();
         $this->post("/f/{$po->token}/pemasok", ['nama' => 'Sari', 'jawab' => 'setuju', 'kirim_pada' => today()->addDays(3)->toDateString()])->assertSessionHas('pesan');
         $this->post("/f/{$po->token}/pemasok", ['nama' => 'Sari', 'jawab' => 'tolak'])->assertSessionHas('galat');
@@ -66,6 +68,13 @@ class PemasokTest extends TestCase
         $this->assertSame(1, Lampiran::where('sumber_id', $d->id)->count());
         $this->assertSame('pembelian.lihat', Pemberitahuan::latest('id')->value('izin'));
         $this->get($url)->assertSee('Sedang diperiksa');
+        // Draf buatan staf tidak terlihat pemasok, dan utang dihitung dari semua tagihan, bukan 100 yang tampil.
+        MesinDokumen::simpan(['jenis' => 'faktur_beli', 'kontak_id' => $this->toko->id, 'tanggal' => today()->toDateString(), 'referensi' => 'DRAF-DALAM', 'baris' => [['produk_id' => $this->barang('C')->id, 'qty' => 10000, 'harga' => 100000]]], false);
+        $b = $this->barang('D');
+        for ($i = 0; $i < 101; $i++) {
+            $this->dok('faktur_beli', [[$b, 1, 1000]]);
+        }
+        $this->get($url)->assertDontSee('DRAF-DALAM')->assertSee('101.000');
         // Pelanggan biasa tidak bisa mengirim tagihan.
         $this->budi->update(['token' => str_repeat('b', 40)]);
         $this->post('/p/'.str_repeat('b', 40).'/tagihan', $isi)->assertNotFound();

@@ -8,7 +8,6 @@ use App\Akuntansi\MesinDokumen;
 use App\Akuntansi\Peta;
 use App\Akuntansi\Uang;
 use App\Models\Dokumen;
-use App\Models\Integrasi;
 use App\Models\Kontak;
 use App\Models\Lampiran;
 use App\Models\Pemberitahuan;
@@ -16,6 +15,8 @@ use App\Support\Bahasa;
 use App\Support\Cetak;
 use App\Support\Gerbang;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 /** Halaman yang dibuka pelanggan dan pemasok lewat tautan, tanpa masuk. */
@@ -145,11 +146,13 @@ class PublikController extends Dasar
         $k = $this->pemilikPortal($token);
         $ambil = fn (array $jenis, array $status = Dokumen::SAH) => Dokumen::where('kontak_id', $k->id)->whereIn('jenis', $jenis)->whereIn('status', $status)->latest('tanggal')->latest('id')->limit(100)->get();
 
-        $tagihan = $k->pemasok ? $ambil(['faktur_beli', 'retur_beli'], [...Dokumen::SAH, 'draf', 'menunggu', 'ditolak']) : collect();
+        $milik = fn () => Dokumen::where('kontak_id', $k->id)->whereIn('jenis', ['faktur_beli', 'retur_beli']);
+        // Yang belum disetujui hanya tampil bila pemasok sendiri yang mengirimnya; draf buatan staf urusan dalam.
+        $tagihan = $k->pemasok ? $milik()->where(fn ($q) => $q->whereIn('status', Dokumen::SAH)->orWhere(fn ($x) => $x->whereIn('status', ['draf', 'menunggu', 'ditolak'])->where('meta', 'like', '%"dari_portal":true%')))->latest('tanggal')->latest('id')->limit(100)->get() : collect();
 
         return response()->view('publik.portal', [
             'k' => $k, 'u' => $k->perusahaan, 'piutang' => $k->sisa('jual'), 'data' => $k->pelanggan || ! $k->pemasok ? $ambil(['faktur_jual', 'penawaran', 'retur_jual']) : collect(),
-            'utang' => $tagihan->whereIn('status', Dokumen::TERBUKA)->sum(fn ($d) => $d->jenis === 'faktur_beli' ? $d->total_dasar - $d->terbayar_dasar : $d->terbayar_dasar - $d->total_dasar), 'pesanan' => $k->pemasok ? $ambil(self::UNTUK_PEMASOK) : collect(),
+            'utang' => $k->pemasok ? (int) $milik()->whereIn('status', Dokumen::TERBUKA)->sum(DB::raw("CASE WHEN jenis = 'faktur_beli' THEN total_dasar - terbayar_dasar ELSE terbayar_dasar - total_dasar END")) : 0, 'pesanan' => $k->pemasok ? $ambil(self::UNTUK_PEMASOK) : collect(),
             // Biaya dan catatan internal tidak ikut tampil; hanya faktur atas nama pemasok ini.
             'tagihan' => $tagihan,
         ])->header('X-Robots-Tag', 'noindex');
@@ -178,7 +181,7 @@ class PublikController extends Dasar
         if (! ($isi['baris'] ?? null)) {
             $isi = ['jenis' => 'faktur_beli', 'kontak_id' => $k->id, 'baris' => [['akun_id' => Peta::id('beban_lain_lain'), 'deskripsi' => 'Tagihan '.$v['nomor'], 'qty' => 10000, 'harga' => $jumlah]]];
         }
-        $d = MesinDokumen::simpan(['tanggal' => $v['tanggal'], 'jatuh_tempo' => $v['jatuh_tempo'] ?? \Illuminate\Support\Carbon::parse($v['tanggal'])->addDays($k->termin_hari)->toDateString(), 'referensi' => $v['nomor'], 'catatan' => 'Dikirim pemasok lewat portal, sebesar '.Uang::rp($jumlah).'.', 'meta' => ['dari_portal' => true, 'jumlah_pemasok' => $jumlah]] + $isi, false);
+        $d = MesinDokumen::simpan(['tanggal' => $v['tanggal'], 'jatuh_tempo' => $v['jatuh_tempo'] ?? Carbon::parse($v['tanggal'])->addDays($k->termin_hari)->toDateString(), 'referensi' => $v['nomor'], 'catatan' => 'Dikirim pemasok lewat portal, sebesar '.Uang::rp($jumlah).'.', 'meta' => ['dari_portal' => true, 'jumlah_pemasok' => $jumlah]] + $isi, false);
         $f = $r->file('berkas');
         Lampiran::create(['sumber_type' => 'Dokumen', 'sumber_id' => $d->id, 'nama' => mb_substr($f->getClientOriginalName(), 0, 200), 'berkas' => $f->store('lampiran/'.Konteks::id()), 'mime' => $f->getMimeType(), 'ukuran' => $f->getSize()]);
         Pemberitahuan::create(['jenis' => 'jawaban', 'judul' => "Tagihan {$v['nomor']} dari {$k->nama}", 'isi' => 'Perlu diperiksa, '.Uang::rp($jumlah), 'tautan' => "/dokumen/{$d->id}"]);

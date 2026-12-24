@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
+use Throwable;
 
 /** Satu pengiriman ke DJP lewat PJAP: faktur, bukti potong, kode billing, atau SPT. */
 class KirimanPajak extends Dasar
@@ -21,6 +23,19 @@ class KirimanPajak extends Dasar
 
     /** Kiriman yang masih berlaku; barang yang sama tidak boleh dikirim lagi. */
     public const BERLAKU = ['dikirim', 'tanya', 'menunggu', 'disetujui'];
+
+    /** Kode billing yang lewat masa berlakunya tidak bisa dibayar lagi, jadi boleh dibuat ulang. */
+    public function kedaluwarsa(): bool
+    {
+        if ($this->jenis !== 'billing' || ! $s = $this->hasil['berlaku_sampai'] ?? null) {
+            return false;
+        }
+        try {
+            return Carbon::parse($s)->endOfDay()->isPast();
+        } catch (Throwable) {
+            return false;
+        }
+    }
 
     public function dokumen(): BelongsTo
     {

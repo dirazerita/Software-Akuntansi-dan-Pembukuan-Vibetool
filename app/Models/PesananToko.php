@@ -20,6 +20,22 @@ class PesananToko extends Dasar
 
     public const STATUS = ['baru' => 'Belum dicatat', 'dicatat' => 'Sudah dicatat', 'batal' => 'Batal', 'abaikan' => 'Diabaikan'];
 
+    /** Uang dari toko tidak lagi sama dengan yang sudah dicatat. */
+    public function cairBerubah(): bool
+    {
+        return $this->cair !== null && $this->pembayaran && $this->pembayaran->status !== 'batal' && (int) $this->cair !== (int) ($this->isi['cair_diakui'] ?? $this->pembayaran->jumlah);
+    }
+
+    public function perluDibetulkan(): bool
+    {
+        return $this->status === 'dicatat' && (isset($this->isi['berubah']) || $this->cairBerubah());
+    }
+
+    public function bisaUlang(): bool
+    {
+        return $this->status === 'dicatat' && $this->keadaan !== 'batal' && (! $this->dokumen || $this->dokumen->status === 'batal' || $this->pembayaran?->status === 'batal');
+    }
+
     public function dokumen(): BelongsTo
     {
         return $this->belongsTo(Dokumen::class);

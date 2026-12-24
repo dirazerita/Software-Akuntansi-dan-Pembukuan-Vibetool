@@ -116,4 +116,10 @@ class AlamatActivity : ComponentActivity() {
         setResult(RESULT_OK)
         finish()
     }
+
+    /** Setelan kunci tidak boleh tertinggal terbuka saat HP berpindah tangan. */
+    override fun onStop() {
+        super.onStop()
+        if (setelan.kunci && setelan.alamat != null && !isChangingConfigurations && !isFinishing) finish()
+    }
 }

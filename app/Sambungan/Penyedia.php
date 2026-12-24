@@ -54,7 +54,7 @@ abstract class Penyedia
     protected function http(int $detik = 25): PendingRequest
     {
         // Alamat tujuan tidak boleh dialihkan ke tempat lain.
-        return Http::timeout($detik)->connectTimeout(10)->acceptJson()->withOptions(['allow_redirects' => false]);
+        return Http::timeout($detik)->connectTimeout(10)->acceptJson()->withOptions(['allow_redirects' => false])->withMiddleware(AlamatAman::kunci(...));
     }
 
     /** Jalankan panggilan; kesalahan jaringan dan jawaban gagal jadi pesan yang bisa dibaca, tanpa isi rahasia. */

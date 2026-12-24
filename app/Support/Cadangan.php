@@ -219,6 +219,28 @@ final class Cadangan
         foreach (DB::table('berulang')->where('perusahaan_id', $pid)->get() as $b) {
             DB::table('berulang')->where('id', $b->id)->update(['isi' => json_encode($ganti(json_decode($b->isi, true)))]);
         }
+        // Tanda "sudah dikirim ke DJP" ikut menunjuk ke faktur dan pembayaran di buku pulihan.
+        foreach (DB::table('kiriman_pajak')->where('perusahaan_id', $pid)->whereIn('jenis', ['faktur', 'bupot'])->get(['id', 'jenis', 'kunci']) as $k) {
+            $x = explode('|', $k->kunci);
+            if ($k->jenis === 'faktur') {
+                $x[0] = $peta['dokumen'][(int) $x[0]] ?? 0;
+            } elseif (preg_match('#^/(dokumen|pembayaran)/(\d+)$#', $x[0], $m)) {
+                $x[0] = "/{$m[1]}/".($peta[$m[1]][(int) $m[2]] ?? 0);
+                isset($x[1]) && $x[1] = $peta['pajak'][(int) $x[1]] ?? 0;
+            }
+            DB::table('kiriman_pajak')->where('id', $k->id)->update(['kunci' => implode('|', $x)]);
+        }
+        $u = json_decode((string) DB::table('perusahaan')->where('id', $pid)->value('setelan'), true) ?: [];
+        foreach ($u['toko'] ?? [] as $kanal => $a) {
+            foreach (['akun_id' => 'akun', 'biaya_id' => 'akun', 'gudang_id' => 'gudang', 'pajak_id' => 'pajak'] as $k => $t) {
+                if (is_int($a[$k] ?? null)) {
+                    $u['toko'][$kanal][$k] = $peta[$t][$a[$k]] ?? null;
+                }
+            }
+        }
+        if (isset($u['toko'])) {
+            DB::table('perusahaan')->where('id', $pid)->update(['setelan' => json_encode($u)]);
+        }
     }
 
     /** Hapus semua data satu perusahaan, dari anak ke induk. */

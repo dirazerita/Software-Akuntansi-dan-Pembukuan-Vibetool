@@ -52,7 +52,9 @@ class PajakController extends Dasar
             $r->filled('id') ? $q->whereIn('id', array_map('intval', (array) $r->id)) : $q->whereNull('nomor_faktur_pajak');
             $isi = Coretax::faktur($q->orderBy('tanggal')->get());
         } else {
-            $isi = match ($jenis) { 'bupot' => Coretax::buktiPotong($d, $s), 'pph21' => Coretax::pph21($b->year, $b->month), default => abort(404) };
+            $isi = match ($jenis) {
+                'bupot' => Coretax::buktiPotong($d, $s), 'pph21' => Coretax::pph21($b->year, $b->month), default => abort(404)
+            };
         }
 
         return response($isi, 200, ['Content-Type' => 'application/xml', 'Content-Disposition' => "attachment; filename=\"coretax-{$jenis}-{$r->bulan}.xml\""]);
@@ -112,7 +114,9 @@ class PajakController extends Dasar
                 throw new GalatAkuntansi('Jumlah kode billing harus rupiah bulat.');
             }
             [$kap, $kjs] = explode('-', $r->kode);
-            $hasil[] = Pengirim::kirim('billing', "{$r->kode}|{$r->bulan}|{$n}", ['kap' => $kap, 'kjs' => $kjs, 'masa' => $r->bulan, 'jumlah' => $n, 'uraian' => $r->uraian ?: (self::BILLING[$r->kode] ?? 'Pajak').' '.$b->translatedFormat('F Y')], '', $n, $r->bulan);
+            // Dua setoran yang sama persis memang mungkin, tetapi harus disengaja.
+            $lagi = $r->boolean('lagi') ? '|'.now()->format('ymdHi') : '';
+            $hasil[] = Pengirim::kirim('billing', "{$r->kode}|{$r->bulan}|{$n}{$lagi}", ['kap' => $kap, 'kjs' => $kjs, 'masa' => $r->bulan, 'jumlah' => $n, 'uraian' => $r->uraian ?: (self::BILLING[$r->kode] ?? 'Pajak').' '.$b->translatedFormat('F Y')], '', $n, $r->bulan);
         } else {
             if ($b->copy()->endOfMonth()->gte(today())) {
                 throw new GalatAkuntansi('Masa pajak itu belum selesai.');

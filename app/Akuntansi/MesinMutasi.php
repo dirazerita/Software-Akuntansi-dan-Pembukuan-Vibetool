@@ -65,20 +65,32 @@ final class MesinMutasi
                 }
                 $m = MutasiBank::create(['akun_id' => $a->id, 'sidik' => $sidik, 'sumber' => $sumber] + $b);
                 $baru++;
-                if ($cocokkan && self::cocokPasti($m)) {
-                    $otomatis++;
-
-                    continue;
-                }
-                $r = self::aturan($m);
-                if ($r?->otomatis) {
-                    self::catat($m, $r->akun_id, $r->kontak_id, $r->id);
-                    $otomatis++;
-                }
+                $otomatis += (int) self::langsung($m, $cocokkan);
             }
 
             return [$baru, $ganda, $otomatis];
         });
+    }
+
+    /** Langkah otomatis yang ditolak, misalnya karena bukunya sudah ditutup, membiarkan mutasinya menunggu dilihat pengguna. */
+    private static function langsung(MutasiBank $m, bool $cocokkan): bool
+    {
+        try {
+            return DB::transaction(function () use ($m, $cocokkan) {
+                if ($cocokkan && self::cocokPasti($m)) {
+                    return true;
+                }
+                $r = self::aturan($m);
+                if (! $r?->otomatis) {
+                    return false;
+                }
+                self::catat($m, $r->akun_id, $r->kontak_id, $r->id);
+
+                return true;
+            });
+        } catch (GalatAkuntansi) {
+            return false;
+        }
     }
 
     /** Lunasi faktur hanya bila nomornya tertulis di keterangan dan jumlahnya persis sama dengan sisanya. */

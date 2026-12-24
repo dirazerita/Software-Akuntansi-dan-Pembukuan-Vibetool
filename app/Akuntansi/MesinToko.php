@@ -4,13 +4,11 @@ namespace App\Akuntansi;
 
 use App\Models\Akun;
 use App\Models\Dokumen;
-use App\Models\Gudang;
 use App\Models\Kontak;
 use App\Models\Pajak;
 use App\Models\Pemberitahuan;
 use App\Models\PesananToko;
 use App\Models\Produk;
-use App\Models\ProdukSatuan;
 use App\Models\Sambungan;
 use App\Models\SkuToko;
 use Illuminate\Support\Facades\DB;
@@ -57,13 +55,40 @@ final class MesinToko
             $o = DB::transaction(function () use ($kanal, $x, $s, &$n) {
                 Konteks::kunci();
                 $o = PesananToko::where('kanal', $kanal)->where('nomor', (string) $x['nomor'])->first();
+                $hidup = ($x['keadaan'] ?? 'batal') !== 'batal';
+                // Sambungan langsung selalu memberi keadaan terbaru, jadi pesanan yang batal lalu dibayar bisa hidup lagi.
+                if ($s && $o && $hidup && $o->status === 'batal' && (! $o->dokumen_id || $o->dokumen?->status === 'batal')) {
+                    $o->fill(['status' => 'baru', 'dokumen_id' => null, 'galat' => null]);
+                }
+                $rinci = $o?->isi ?? [];
                 $isi = array_filter(['tanggal' => $x['tanggal'] ?? null, 'pembeli' => $x['pembeli'] ?? null, 'status_toko' => $x['status_toko'] ?? null, 'keadaan' => $x['keadaan'] ?? null, 'cair' => $x['cair'] ?? null, 'cair_pada' => $x['cair_pada'] ?? null], fn ($v) => $v !== null);
                 if ($s) {
                     $isi['sambungan_id'] = $s->id;
                 }
                 // Isi yang sudah jadi faktur tidak diubah diam-diam.
                 if (! $o || $o->status === 'baru') {
-                    $isi += array_filter(['total' => $x['total'] ?? null, 'isi' => isset($x['item']) ? ['item' => $x['item'], 'ongkir' => $x['ongkir'] ?? 0, 'lain' => $x['lain'] ?? 0, 'mata_uang' => $x['mata_uang'] ?? 'IDR'] : null], fn ($v) => $v !== null);
+                    $isi += array_filter(['total' => $x['total'] ?? null], fn ($v) => $v !== null);
+                    if (isset($x['item'])) {
+                        $rinci = self::rinci($x) + array_intersect_key($rinci, ['cair_baris' => 1]);
+                    }
+                } elseif ($o->status === 'dicatat' && $hidup && isset($x['item'], $x['total']) && ($s !== null) === ($o->sambungan_id !== null)) {
+                    // Retur sebagian atau perubahan pesanan: ditandai supaya dibetulkan pengguna, dan uangnya tidak dianggap biaya.
+                    if ((int) $x['total'] === (int) ($rinci['diakui'] ?? $o->total)) {
+                        if (isset($rinci['berubah'])) {
+                            unset($rinci['berubah']);
+                            $isi['galat'] = null;
+                        }
+                    } else {
+                        $rinci['berubah'] = ['total' => (int) $x['total'], 'isi' => self::rinci($x)];
+                    }
+                }
+                if (isset($x['cair_baris'])) {
+                    // Pencairan susulan di tanggal lain ditambahkan; berkas yang sama diunggah lagi tidak.
+                    $rinci['cair_baris'] = $x['cair_baris'] + ($rinci['cair_baris'] ?? []);
+                    $isi['cair'] = array_sum($rinci['cair_baris']);
+                }
+                if ($rinci !== ($o?->isi ?? [])) {
+                    $isi['isi'] = $rinci;
                 }
                 if (! $o) {
                     if (! isset($x['item'])) {
@@ -76,7 +101,7 @@ final class MesinToko
                     return PesananToko::create(['kanal' => $kanal, 'nomor' => (string) $x['nomor']] + $isi);
                 }
                 // Berkas lama tidak memundurkan keadaan yang sudah lebih baru.
-                if (($isi['keadaan'] ?? 'batal') !== 'batal' && (self::URUT[$isi['keadaan']] ?? 0) < (self::URUT[$o->keadaan] ?? 9)) {
+                if (($isi['keadaan'] ?? 'batal') !== 'batal' && (self::URUT[$isi['keadaan']] ?? 0) < (self::URUT[$o->keadaan] ?? ($s ? -1 : 9))) {
                     unset($isi['keadaan'], $isi['status_toko']);
                 }
                 $o->fill($isi);
@@ -98,6 +123,63 @@ final class MesinToko
         }
 
         return $n;
+    }
+
+    private static function rinci(array $x): array
+    {
+        return ['item' => $x['item'], 'ongkir' => $x['ongkir'] ?? 0, 'lain' => $x['lain'] ?? 0, 'mata_uang' => $x['mata_uang'] ?? 'IDR'];
+    }
+
+    /** Catat lagi pesanan yang faktur atau penerimaannya sudah dibatalkan pengguna. */
+    public static function ulang(PesananToko $o): ?string
+    {
+        DB::transaction(function () use ($o) {
+            Konteks::kunci($o);
+            $o->refresh();
+            if (! $o->bisaUlang()) {
+                throw new GalatAkuntansi('Faktur pesanan ini masih berlaku. Batalkan dulu bila mau dicatat lagi.');
+            }
+            $isi = $o->isi ?? [];
+            $ubah = ['pembayaran_id' => null, 'galat' => null];
+            if (! $o->dokumen || $o->dokumen->status === 'batal') {
+                // Isi terbaru dari toko dipakai, bila sempat berubah.
+                $ubah += ['status' => 'baru', 'dokumen_id' => null, 'total' => $isi['berubah']['total'] ?? $o->total];
+                $isi = ($isi['berubah']['isi'] ?? []) + $isi;
+                unset($isi['berubah'], $isi['diakui']);
+            }
+            unset($isi['cair_diakui']);
+            $o->update($ubah + ['isi' => $isi]);
+        });
+        $a = ['sejak' => 'tunggu'] + self::atur($o->kanal);
+        $h = self::proses($o->refresh(), $a);
+
+        return $h === 'dicatat' ? (self::proses($o->refresh(), $a) ?? $h) : $h;
+    }
+
+    /** Pengguna sudah membetulkan sendiri akibat perubahan di toko. */
+    public static function betulkan(PesananToko $o): void
+    {
+        DB::transaction(function () use ($o) {
+            Konteks::kunci($o);
+            $o->refresh();
+            $isi = $o->isi ?? [];
+            if (isset($isi['berubah'])) {
+                $isi['diakui'] = $isi['berubah']['total'];
+                unset($isi['berubah']);
+            } elseif ($o->pembayaran_id && $o->cair !== null) {
+                $isi['cair_diakui'] = $o->cair;
+            }
+            $o->update(['isi' => $isi, 'galat' => null]);
+        });
+        self::proses($o->refresh());
+    }
+
+    private static function tahan(PesananToko $o, string $judul, string $pesan): never
+    {
+        if ($o->galat !== $pesan) {
+            Pemberitahuan::create(['jenis' => 'galat', 'judul' => $judul, 'isi' => mb_substr($pesan, 0, 250), 'tautan' => '/toko?status=perlu']);
+        }
+        throw new GalatAkuntansi($pesan);
     }
 
     /** Lanjutkan satu pesanan sesuai keadaannya. Kegagalan dicatat di pesanan itu, bukan menghentikan yang lain. */
@@ -192,7 +274,19 @@ final class MesinToko
     /** Uang yang dilepas marketplace melunasi faktur; selisihnya jadi biaya marketplace. */
     private static function cairkan(PesananToko $o, array $a): bool
     {
-        if ($o->pembayaran_id || ! $o->dokumen_id || ($o->cair === null && ! ($a['lunas'] && $o->keadaan !== 'tunggu'))) {
+        if ($u = $o->isi['berubah'] ?? null) {
+            self::tahan($o, "Pesanan {$o->nomor} berubah di toko", 'Isinya berubah setelah jadi faktur, dari '.Uang::rp($o->isi['diakui'] ?? $o->total).' menjadi '.Uang::rp($u['total']).'. Buat retur atau betulkan fakturnya, lalu tekan Sudah dibetulkan.');
+        }
+        if ($b = $o->pembayaran) {
+            if ($o->cairBerubah()) {
+                self::tahan($o, "Uang pesanan {$o->nomor} berubah di toko", 'Uang yang cair berubah setelah dicatat, dari '.Uang::rp($o->isi['cair_diakui'] ?? $b->jumlah).' menjadi '.Uang::rp($o->cair).'. Catat selisihnya, lalu tekan Sudah dibetulkan.');
+            }
+            // Penerimaan yang dibatalkan pengguna tidak dicatat lagi sendiri; ada tombolnya.
+            $o->galat && $o->update(['galat' => null]);
+
+            return false;
+        }
+        if (! $o->dokumen_id || ($o->cair === null && ! ($a['lunas'] && $o->keadaan !== 'tunggu'))) {
             return false;
         }
         $d = Dokumen::find($o->dokumen_id);

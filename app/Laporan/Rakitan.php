@@ -102,12 +102,14 @@ final class Rakitan
         // Tanpa pengelompokan tiap transaksi tampil sendiri; dengan pengelompokan kolom angka dijumlahkan.
         $kolom = $r['grup'] ? [...$r['grup'], ...array_filter($r['kolom'], fn ($k) => ! in_array($k, $r['grup'], true) && $jumlah($k))] : $r['kolom'];
         $perlu = array_unique([...$kolom, ...array_filter(array_merge(array_column($r['hitung'], 'a'), array_column($r['hitung'], 'b')), 'is_string')]);
+        // Perkalian dihitung per transaksi dulu: harga kali jumlah tidak sama dengan jumlah harga kali jumlah barang.
+        $kali = array_filter($r['hitung'], fn ($h) => $h['op'] === '*');
         if ($r['grup']) {
             $g = [];
             foreach ($baris as $b) {
                 $kunci = implode("\x1f", array_map(fn ($k) => (string) ($b[$k] ?? ''), $r['grup']));
                 if (! isset($g[$kunci])) {
-                    $g[$kunci] = array_fill_keys($perlu, 0);
+                    $g[$kunci] = array_fill_keys($perlu, 0) + array_fill_keys(array_map(fn ($i) => "h{$i}", array_keys($kali)), 0);
                     foreach ($r['grup'] as $k) {
                         $g[$kunci][$k] = $b[$k] ?? null;
                     }
@@ -117,13 +119,20 @@ final class Rakitan
                         $g[$kunci][$k] += (int) ($b[$k] ?? 0);
                     }
                 }
+                foreach ($kali as $i => $h) {
+                    $g[$kunci]["h{$i}"] += self::hitung($b, $h, $ada);
+                }
             }
             $baris = $g;
         }
         $baris = array_values($baris);
         foreach ($baris as &$b) {
             foreach ($r['hitung'] as $i => $h) {
-                $b["h{$i}"] = self::hitung($b, $h, $ada);
+                if (! $r['grup'] || $h['op'] !== '*') {
+                    $b["h{$i}"] = $r['grup'] && ! self::bisaDijumlah($h) ? null : self::hitung($b, $h, $ada);
+                } elseif (! self::bisaDijumlah($h)) {
+                    $b["h{$i}"] = null;
+                }
             }
         }
         unset($b);
@@ -167,9 +176,10 @@ final class Rakitan
             foreach ($kolom as $i => $k) {
                 $akhir[] = $jumlah($k) ? $j[$k] : ($i === 0 ? 'Jumlah' : null);
             }
-            foreach ($r['hitung'] as $h) {
-                // Perkalian per baris tidak sama dengan perkalian jumlahnya, jadi tidak ditotal.
-                $akhir[] = ($h['op'] === '*' && is_string($h['b'])) || (in_array($h['op'], ['+', '-'], true) && ! is_string($h['b'])) ? null : self::hitung($j, $h, $ada);
+            foreach ($r['hitung'] as $i => $h) {
+                $akhir[] = match (true) {
+                    ! self::bisaDijumlah($h), in_array($h['op'], ['+', '-'], true) && ! is_string($h['b']) => null, $h['op'] === '*' => array_sum(array_column($semua, "h{$i}")), default => self::hitung($j, $h, $ada),
+                };
             }
             $t->total($akhir);
         }
@@ -185,6 +195,14 @@ final class Rakitan
         }
 
         return $t;
+    }
+
+    /** Harga satuan hanya bermakna bila dikalikan jumlah barangnya di tiap transaksi. */
+    private static function bisaDijumlah(array $h): bool
+    {
+        $satuan = fn ($k) => in_array($k, self::TIDAK_DIJUMLAH, true);
+
+        return $h['op'] === '*' ? ! ($satuan($h['a']) && (! is_string($h['b']) || $satuan($h['b']))) : ! $satuan($h['a']) && ! $satuan($h['b']);
     }
 
     private static function tipeHitung(array $h, array $ada): string

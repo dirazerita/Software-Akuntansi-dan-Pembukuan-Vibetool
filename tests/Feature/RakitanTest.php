@@ -2,13 +2,16 @@
 
 namespace Tests\Feature;
 
+use App\Akuntansi\Konteks;
 use App\Laporan\Laporan;
 use App\Laporan\Rakitan;
+use App\Models\Anggota;
+use App\Models\Dokumen;
 use App\Models\LaporanTersimpan;
+use App\Models\Peran;
 use App\Models\Perusahaan;
 use App\Models\User;
 use App\Support\DataContoh;
-use App\Akuntansi\Konteks;
 use App\Support\Ekspor;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -46,7 +49,7 @@ class RakitanTest extends TestCase
         $this->assertSame(0, $akhir[3]);
 
         $faktur = $this->buat(['sumber' => 'faktur', 'kolom' => ['nomor', 'sisa'], 'saring' => [['k' => 'jenis', 'op' => 'sama', 'v' => 'faktur penjualan']]]);
-        $this->assertSame((int) \App\Models\Dokumen::where('jenis', 'faktur_jual')->whereIn('status', ['terbuka', 'sebagian'])->sum(\DB::raw('total_dasar - terbayar_dasar')), end($faktur->baris)['sel'][1]);
+        $this->assertSame((int) Dokumen::where('jenis', 'faktur_jual')->whereIn('status', ['terbuka', 'sebagian'])->sum(\DB::raw('total_dasar - terbayar_dasar')), end($faktur->baris)['sel'][1]);
         $beli = $this->buat(['sumber' => 'pembelian', 'grup' => ['bulan'], 'kolom' => ['nilai']]);
         $this->assertSame($this->jumlahDpp(['faktur_beli', 'biaya'], ['retur_beli']), end($beli->baris)['sel'][1]);
         foreach (array_keys(Rakitan::sumber()) as $x) {
@@ -58,7 +61,7 @@ class RakitanTest extends TestCase
 
     private function jumlahDpp(array $tambah, array $kurang): int
     {
-        $q = fn ($j) => (int) \DB::table('dokumen_baris as b')->join('dokumen as d', 'd.id', '=', 'b.dokumen_id')->whereIn('d.jenis', $j)->whereIn('d.status', \App\Models\Dokumen::SAH)->sum('b.dpp');
+        $q = fn ($j) => (int) \DB::table('dokumen_baris as b')->join('dokumen as d', 'd.id', '=', 'b.dokumen_id')->whereIn('d.jenis', $j)->whereIn('d.status', Dokumen::SAH)->sum('b.dpp');
 
         return $q($tambah) - $q($kurang);
     }
@@ -71,6 +74,15 @@ class RakitanTest extends TestCase
         $this->assertSame([(int) round($jual * 1.1), $jual - $beli, (int) round($jual / $beli * 10000)], [$naik, $untung, $kali]);
         $this->assertCount(2, array_filter($t->baris, fn ($b) => $b['jenis'] === 'rinci'));
         $this->assertStringContainsString('Menampilkan 2 dari', $t->catatan[0]);
+        // Harga kali jumlah dihitung per transaksi, lalu dijumlahkan; harga satuan sendiri tidak pernah dijumlahkan.
+        $h = [['nama' => 'Harga x jumlah', 'a' => 'harga', 'op' => '*', 'b' => 'qty'], ['nama' => 'Harga dibagi jumlah', 'a' => 'harga', 'op' => '/', 'b' => 'qty'], ['nama' => 'Nilai x 2', 'a' => 'nilai', 'op' => '*', 'b' => 2]];
+        $rinci = $this->buat(['sumber' => 'penjualan', 'kolom' => ['nomor', 'nilai'], 'hitung' => $h]);
+        $per = array_column(array_filter($rinci->baris, fn ($b) => $b['jenis'] === 'rinci'), 'sel');
+        foreach ([$rinci, $this->buat(['sumber' => 'penjualan', 'grup' => ['kontak'], 'kolom' => ['nilai'], 'hitung' => $h])] as $t) {
+            $j = end($t->baris)['sel'];
+            $this->assertSame([array_sum(array_column($per, 1)), array_sum(array_column($per, 2)), null, 2 * $j[1]], array_slice($j, 1));
+        }
+        $this->assertNull($t->baris[0]['sel'][3]);
         // Susunan rusak atau berisi nama kolom asing tidak pernah sampai ke basis data.
         $r = Rakitan::rapikan('{"sumber":"users","kolom":["password","nilai; DROP TABLE users"],"grup":[["x"]],"hitung":[{"a":{},"op":"**","b":1}],"saring":["x"],"urut":"id; --"}');
         $this->assertSame(['penjualan', [], [], [], null], [$r['sumber'], $r['grup'], $r['hitung'], $r['saring'], $r['urut']]);
@@ -94,8 +106,8 @@ class RakitanTest extends TestCase
         $this->assertSame(['Kota baru'], LaporanTersimpan::pluck('nama')->all());
         // Peran gudang hanya boleh menyusun dari data gudang.
         $g = User::create(['name' => 'G', 'email' => 'g@contoh.test', 'password' => 'rahasia-123']);
-        $peran = \App\Models\Peran::create(['nama' => 'Gudang', 'izin' => ['persediaan.lihat']]);
-        \App\Models\Anggota::create(['perusahaan_id' => Konteks::id(), 'user_id' => $g->id, 'peran_id' => $peran->id]);
+        $peran = Peran::create(['nama' => 'Gudang', 'izin' => ['persediaan.lihat']]);
+        Anggota::create(['perusahaan_id' => Konteks::id(), 'user_id' => $g->id, 'peran_id' => $peran->id]);
         $this->actingAs($g);
         $this->get('/laporan/rakitan?rakit='.urlencode($rakit))->assertForbidden();
         $this->get('/laporan/rakitan?rakit='.urlencode(json_encode(['sumber' => 'stok'])))->assertOk();

@@ -4,12 +4,15 @@ namespace Tests\Feature;
 
 use App\Akuntansi\Konteks;
 use App\Akuntansi\MesinDokumen;
+use App\Akuntansi\MesinToko;
 use App\Akuntansi\Peta;
 use App\Models\Dokumen;
 use App\Models\KirimanPajak;
 use App\Models\Pajak;
 use App\Models\Sambungan;
 use App\Models\User;
+use App\Support\Cadangan;
+use App\Support\Coretax;
 use App\Support\DataContoh;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
@@ -135,6 +138,14 @@ class SambunganPajakTest extends TestCase
         $this->post('/pajak/kirim', ['jenis' => 'billing', 'bulan' => '2026-11', 'kode' => '411124-104', 'jumlah' => '20.000'])->assertSessionHas('pesan', '1 disetujui.');
         $this->assertSame([20000, '11112026', '411124', '104'], [$isi['create']['billingAmount'], $isi['create']['detail'][0]['periode'], $isi['create']['detail'][0]['kdMAP'], $isi['create']['detail'][0]['kjs']]);
         $this->assertArrayNotHasKey('passphrasePenandatangan', $isi['create']);
+        // Kode yang sama ditolak selama masih berlaku, kecuali disengaja; setelah kedaluwarsa boleh dibuat lagi.
+        $lagi = ['jenis' => 'billing', 'bulan' => '2026-11', 'kode' => '411124-104', 'jumlah' => '20.000'];
+        $this->post('/pajak/kirim', $lagi)->assertSessionHas('galat');
+        $this->post('/pajak/kirim', $lagi + ['lagi' => 1])->assertSessionHas('pesan', '1 disetujui.');
+        $this->post('/pajak/kirim', $lagi + ['lagi' => 1])->assertSessionHas('galat');
+        $this->travelTo('2027-01-24 10:00:00');
+        $this->post('/pajak/kirim', $lagi)->assertSessionHas('pesan', '1 disetujui.');
+        $this->travelTo('2026-12-24 10:00:00');
         $this->post('/pajak/kirim', ['jenis' => 'billing', 'bulan' => '2026-11', 'kode' => 'x', 'jumlah' => '1'])->assertSessionHasErrors('kode');
 
         $this->kirim('spt', ['bulan' => '2026-12'])->assertSessionHas('galat', 'Masa pajak itu belum selesai.');
@@ -146,6 +157,28 @@ class SambunganPajakTest extends TestCase
         $this->get('/pajak/kirim?bulan=2026-11')->assertSee('826112345678901')->assertSee('BPS-7');
     }
 
+    public function test_cadangan_yang_dipulihkan_tetap_tahu_yang_sudah_dikirim(): void
+    {
+        // Nomor faktur di basis data bergeser, supaya nomor lama dan baru tidak kebetulan sama.
+        $lain = $this->faktur();
+        $f = MesinDokumen::simpan(['jenis' => 'faktur_jual', 'kontak_id' => $this->budi->id, 'tanggal' => '2026-11-11', 'baris' => [['produk_id' => $lain->baris[0]->produk_id, 'qty' => 1_0000, 'harga' => 600000_00, 'pajak_id' => $this->ppn()->id]]], true);
+        $this->assertNotSame($lain->id, $f->id);
+        KirimanPajak::create(['jenis' => 'faktur', 'kunci' => (string) $f->id, 'dokumen_id' => $f->id, 'status' => 'disetujui', 'percobaan' => false, 'isi' => []]);
+        KirimanPajak::create(['jenis' => 'bupot', 'kunci' => "/dokumen/{$f->id}|{$this->ppn()->id}|1", 'status' => 'disetujui', 'percobaan' => false, 'isi' => []]);
+        MesinToko::simpanAtur('shopee', ['akun_id' => Peta::id('bank'), 'pajak_id' => $this->ppn()->id]);
+        $z = tempnam(sys_get_temp_dir(), 'cd');
+        Cadangan::buat($z);
+        $p = Cadangan::pulihkan($z, User::first());
+        Konteks::pakai($p);
+        $k = KirimanPajak::where('jenis', 'faktur')->first();
+        $this->assertNotSame($f->id, $k->dokumen_id);
+        $this->assertSame((string) $k->dokumen_id, $k->kunci);
+        $pajak = Pajak::where('nama', $this->ppn()->nama)->value('id');
+        $this->assertSame("/dokumen/{$k->dokumen_id}|{$pajak}|1", KirimanPajak::where('jenis', 'bupot')->value('kunci'));
+        $a = MesinToko::atur('shopee');
+        $this->assertSame([Peta::id('bank'), $pajak], [$a['akun_id'], $a['pajak_id']]);
+    }
+
     public function test_simulasi_hanya_di_contoh_dan_nomornya_tidak_masuk_faktur(): void
     {
         $this->get('/sambungan/baru/pajak/simulasi')->assertNotFound();
@@ -155,7 +188,7 @@ class SambunganPajakTest extends TestCase
         $this->actingAs($u->fresh());
         Konteks::pakai($p);
         $this->post('/sambungan/baru/pajak/simulasi', ['nama' => 'Coba', 'aktif' => 1])->assertSessionHas('pesan');
-        $f = Dokumen::with('kontak', 'baris.pajakRef')->where('jenis', 'faktur_jual')->where('pajak', '>', 0)->whereNull('nomor_faktur_pajak')->get()->first(fn ($d) => ! \App\Support\Coretax::masalah($d));
+        $f = Dokumen::with('kontak', 'baris.pajakRef')->where('jenis', 'faktur_jual')->where('pajak', '>', 0)->whereNull('nomor_faktur_pajak')->get()->first(fn ($d) => ! Coretax::masalah($d));
         $b = $f->tanggal->format('Y-m');
         $this->get("/pajak/kirim?bulan={$b}")->assertSee('Ini simulasi');
         $this->kirim('faktur', ['bulan' => $b, 'passphrase' => 'salah', 'pilih' => [(string) $f->id]])->assertSessionHas('galat');

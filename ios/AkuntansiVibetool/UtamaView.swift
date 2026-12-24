@@ -28,7 +28,7 @@ struct UtamaView: View {
         .onAppear { if setelan.kunci && setelan.alamat != nil { terkunci = true; buka() } }
         .onChange(of: fase) { _, f in
             if f == .background { keluarPada = Date() }
-            if f == .active, setelan.kunci, let k = keluarPada, Date().timeIntervalSince(k) > 60, !mintaKunci { terkunci = true; buka() }
+            if f == .active, setelan.kunci, let k = keluarPada, Date().timeIntervalSince(k) > 60, !mintaKunci { atur = false; terkunci = true; buka() }
             if f == .active { keluarPada = nil }
         }
     }

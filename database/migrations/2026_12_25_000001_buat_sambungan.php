@@ -81,7 +81,7 @@ return new class extends Migration
             $t->bigInteger('nilai')->default(0);
             $t->string('nomor', 60)->nullable();
             $t->string('acuan', 120)->nullable();
-            $t->text('isi')->nullable();
+            $t->mediumText('isi')->nullable();
             $t->text('hasil')->nullable();
             $t->string('galat', 500)->nullable();
             $t->timestamps();

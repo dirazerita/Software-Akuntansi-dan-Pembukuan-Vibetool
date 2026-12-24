@@ -76,7 +76,19 @@ class TokoController extends Dasar
 
             return back()->with('pesan', $aksi === 'abaikan' ? 'Pesanan diabaikan.' : 'Pesanan dikembalikan.');
         }
-        abort_unless($aksi === 'catat', 404);
+        if ($aksi === 'betulkan') {
+            MesinToko::betulkan($o);
+            $o->refresh();
+
+            return $o->galat ? back()->with('galat', $o->galat) : back()->with('pesan', 'Pesanan ditandai sudah dibetulkan.');
+        }
+        abort_unless(in_array($aksi, ['catat', 'ulang'], true), 404);
+        if ($aksi === 'ulang') {
+            $h = MesinToko::ulang($o);
+            $o->refresh();
+
+            return $o->galat ? back()->with('galat', $o->galat) : back()->with('pesan', $h ? "Pesanan {$o->nomor} diproses." : 'Tidak ada yang perlu dicatat untuk pesanan itu.');
+        }
         // Tombol di satu pesanan mencatatnya sekarang, walau belum sampai tahap yang diatur.
         $h = MesinToko::proses($o, ['sejak' => 'tunggu'] + MesinToko::atur($o->kanal));
         $o->refresh();

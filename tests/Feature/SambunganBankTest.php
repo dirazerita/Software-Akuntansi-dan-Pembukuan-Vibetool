@@ -5,10 +5,15 @@ namespace Tests\Feature;
 use App\Akuntansi\GalatAkuntansi;
 use App\Akuntansi\Konteks;
 use App\Akuntansi\MesinDokumen;
+use App\Akuntansi\MesinJurnal;
 use App\Akuntansi\MesinMutasi;
 use App\Akuntansi\Peta;
+use App\Models\Akun;
+use App\Models\Anggota;
+use App\Models\AturanBank;
 use App\Models\MutasiBank;
 use App\Models\Pemberitahuan;
+use App\Models\Peran;
 use App\Models\Sambungan;
 use App\Models\User;
 use App\Sambungan\Bank\Snap;
@@ -64,9 +69,20 @@ class SambunganBankTest extends TestCase
         }
         // Berkas dari internet banking untuk hari yang sama tidak menggandakan yang sudah diambil otomatis.
         $berkas = [['tanggal' => '2026-12-22', 'keterangan' => 'KR OTOMATIS TRSF', 'jumlah' => 150000_00, 'saldo' => 5], ['tanggal' => '2026-12-22', 'keterangan' => 'KR OTOMATIS TRSF', 'jumlah' => 150000_00, 'saldo' => 6]];
-        $akun = \App\Models\Akun::find(Peta::id('bank'));
+        $akun = Akun::find(Peta::id('bank'));
         $this->assertSame([1, 1, 0], MesinMutasi::masukkan($akun, $berkas));
         $this->assertSame([0, 2, 0], MesinMutasi::masukkan($akun, $berkas));
+    }
+
+    public function test_mutasi_di_bulan_yang_ditutup_tidak_menghentikan_yang_lain(): void
+    {
+        AturanBank::create(['nama' => 'Admin', 'arah' => 'keluar', 'mengandung' => 'BIAYA ADM', 'akun_id' => Peta::id('beban_lain_lain'), 'otomatis' => true, 'aktif' => true, 'urutan' => 1]);
+        Konteks::perusahaan()->update(['kunci_sampai' => '2026-11-30']);
+        $akun = Akun::find(Peta::id('bank'));
+        $h = MesinMutasi::masukkan($akun, [['id' => 'a', 'tanggal' => '2026-11-30', 'keterangan' => 'BIAYA ADM', 'jumlah' => -15000_00, 'saldo' => null], ['id' => 'b', 'tanggal' => '2026-12-02', 'keterangan' => 'BIAYA ADM', 'jumlah' => -15000_00, 'saldo' => null]], 'moota:1', true);
+        $this->assertSame([2, 0, 1], $h);
+        $this->assertSame(['baru', 'cocok'], MutasiBank::orderBy('id')->pluck('status')->all());
+        $this->assertSame(-15000_00, MesinJurnal::saldo($akun->id));
     }
 
     public function test_gagal_terlihat_dan_dikabarkan_sekali(): void
@@ -169,8 +185,8 @@ class SambunganBankTest extends TestCase
     {
         $s = $this->moota();
         $g = User::create(['name' => 'G', 'email' => 'g@contoh.test', 'password' => 'rahasia-123']);
-        $peran = \App\Models\Peran::create(['nama' => 'Kasir', 'izin' => ['penjualan.lihat', 'penjualan.buat']]);
-        \App\Models\Anggota::create(['perusahaan_id' => $this->usaha->id, 'user_id' => $g->id, 'peran_id' => $peran->id]);
+        $peran = Peran::create(['nama' => 'Kasir', 'izin' => ['penjualan.lihat', 'penjualan.buat']]);
+        Anggota::create(['perusahaan_id' => $this->usaha->id, 'user_id' => $g->id, 'peran_id' => $peran->id]);
         $this->actingAs($g);
         $this->get("/sambungan/{$s->id}")->assertForbidden();
         $this->post("/sambungan/{$s->id}/tarik")->assertForbidden();

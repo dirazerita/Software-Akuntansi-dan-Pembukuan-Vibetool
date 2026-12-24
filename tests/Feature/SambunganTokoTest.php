@@ -3,11 +3,15 @@
 namespace Tests\Feature;
 
 use App\Akuntansi\Konteks;
+use App\Akuntansi\MesinDokumen;
 use App\Akuntansi\MesinGerak;
 use App\Akuntansi\MesinJurnal;
+use App\Akuntansi\MesinPembayaran;
 use App\Akuntansi\MesinToko;
+use App\Akuntansi\Peta;
 use App\Models\Akun;
 use App\Models\Dokumen;
+use App\Models\Pemberitahuan;
 use App\Models\PesananToko;
 use App\Models\Produk;
 use App\Models\Sambungan;
@@ -18,7 +22,6 @@ use App\Sambungan\Toko\Berkas;
 use App\Sambungan\Toko\Lazada;
 use App\Sambungan\Toko\Tiktok;
 use App\Support\DataContoh;
-use App\Support\Ekspor;
 use App\Support\Pemeriksa;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request as Kirim;
@@ -122,7 +125,7 @@ class SambunganTokoTest extends TestCase
 
     public function test_woocommerce_langsung_lunas(): void
     {
-        $this->post('/toko/atur/woocommerce', ['otomatis' => 1, 'sejak' => 'siap', 'akun_id' => \App\Akuntansi\Peta::id('bank'), 'lunas' => 1])->assertSessionHas('pesan');
+        $this->post('/toko/atur/woocommerce', ['otomatis' => 1, 'sejak' => 'siap', 'akun_id' => Peta::id('bank'), 'lunas' => 1])->assertSessionHas('pesan');
         $this->post('/sambungan/baru/toko/woocommerce', ['nama' => 'Toko web', 'server' => 'https://93.184.216.34', 'kunci' => 'ck_1', 'rahasia' => 'cs_1', 'rahasia_kabar' => 'wk', 'mulai' => '2026-12-20', 'aktif' => 1])->assertSessionHas('pesan');
         $s = Sambungan::first();
         $o = fn (int $n, string $st) => ['id' => $n, 'number' => (string) $n, 'status' => $st, 'currency' => 'IDR', 'date_created' => '2026-12-22T01:00:00', 'date_created_gmt' => '2026-12-21T18:00:00', 'total' => '45001.00', 'shipping_total' => '10000.00', 'shipping_tax' => '0', 'billing' => ['first_name' => 'Fina', 'last_name' => ''],
@@ -132,6 +135,13 @@ class SambunganTokoTest extends TestCase
             return $r->hasHeader('Authorization', 'Basic '.base64_encode('ck_1:cs_1')) && str_starts_with($r['modified_after'], '20') ? Http::response([$o(71, $status)], 200, ['X-WP-TotalPages' => '1']) : Http::response([], 401);
         }]);
         $this->assertSame('1 pesanan baru, 0 berubah.', Pelaksana::sinkron($s));
+        // Pembayaran pertama gagal, lalu pembeli mencoba lagi.
+        $status = 'failed';
+        Pelaksana::sinkron($s->fresh());
+        $this->assertSame('baru', PesananToko::first()->status);
+        $status = 'cancelled';
+        Pelaksana::sinkron($s->fresh());
+        $this->assertSame('batal', PesananToko::first()->status);
         $status = 'processing';
         $badan = '{"id":71}';
         $this->call('POST', "/api/sambungan/{$s->kode}", [], [], [], ['HTTP_X_WC_WEBHOOK_SIGNATURE' => base64_encode(hash_hmac('sha256', $badan, 'wk', true)), 'CONTENT_TYPE' => 'application/json'], $badan)->assertOk();
@@ -198,6 +208,114 @@ class SambunganTokoTest extends TestCase
         $this->assertSame(99_0000, $this->a->fresh()->stok);
         $this->assertSame(1, MesinToko::masukkan('lazada', [['keadaan' => 'batal'] + $x])['batal']);
         $this->assertSame([100_0000, 'batal'], [$this->a->fresh()->stok, Dokumen::where('jenis', 'faktur_jual')->value('status')]);
+        $this->cek();
+    }
+
+    public function test_status_berkas_shopee_yang_panjang(): void
+    {
+        foreach (['Pesanan diterima, namun Pembeli masih dapat mengajukan pengembalian hingga 2026-12-30' => 'selesai', 'Batal' => 'batal', 'Dibatalkan oleh Pembeli' => 'batal', 'Pengembalian' => 'batal', 'Telah Dikirim' => 'dikirim', 'Perlu Dikirim sebelum 25-12-2026' => 'siap', 'Undelivered' => 'tunggu', 'Entah apa' => 'tunggu'] as $s => $k) {
+            $this->assertSame($k, Berkas::keadaan($s), $s);
+        }
+    }
+
+    private function pesanan(array $ubah = []): array
+    {
+        return $ubah + ['nomor' => 'SHP0001', 'tanggal' => '2026-12-20', 'keadaan' => 'dikirim', 'total' => 40000_00, 'item' => [['sku' => 'KOPI-1', 'nama' => 'Kopi', 'qty' => 2_0000, 'jumlah' => 40000_00]]];
+    }
+
+    private function aturShopee(): void
+    {
+        MesinToko::simpanAtur('shopee', ['otomatis' => true, 'sejak' => 'dikirim', 'akun_id' => MesinToko::akunSaldo('shopee')->id, 'pajak_id' => null]);
+    }
+
+    public function test_batal_lalu_dibayar_hidup_lagi_dari_sambungan(): void
+    {
+        $this->aturShopee();
+        $s = Sambungan::create(['golongan' => 'toko', 'penyedia' => 'shopee', 'nama' => 'S', 'kode' => 'uji', 'isi' => []]);
+        MesinToko::masukkan('shopee', [$this->pesanan(['keadaan' => 'batal'])], $s);
+        $o = PesananToko::first();
+        $this->assertSame('batal', $o->status);
+        // Berkas lama tidak menghidupkan pesanan yang sudah batal; sambungan langsung ya.
+        MesinToko::masukkan('shopee', [$this->pesanan()]);
+        $this->assertSame('batal', $o->fresh()->status);
+        $this->assertSame(1, MesinToko::masukkan('shopee', [$this->pesanan()], $s)['dicatat']);
+        $this->assertSame(['dicatat', 'dikirim', 40000_00], [$o->fresh()->status, $o->fresh()->keadaan, $o->fresh()->dokumen->total]);
+        $this->cek();
+    }
+
+    public function test_pencairan_susulan_dan_perubahan_setelah_dicatat(): void
+    {
+        $this->aturShopee();
+        // Dua berkas pencairan sebelum pesanannya jadi faktur dijumlahkan, dan berkas yang sama tidak dihitung dua kali.
+        MesinToko::masukkan('shopee', [$this->pesanan(['keadaan' => 'siap'])]);
+        foreach ([['2026-12-21' => 37000_00], ['2026-12-21' => 37000_00], ['2026-12-22' => -1000_00]] as $b) {
+            MesinToko::masukkan('shopee', [['nomor' => 'SHP0001', 'cair' => array_sum($b), 'cair_pada' => array_key_first($b), 'cair_baris' => $b]]);
+        }
+        $o = PesananToko::first();
+        $this->assertSame(36000_00, $o->cair);
+        MesinToko::masukkan('shopee', [$this->pesanan(['keadaan' => 'selesai'])]);
+        $this->assertSame(36000_00, $o->fresh()->pembayaran->jumlah);
+        $this->assertNull($o->fresh()->galat);
+        // Potongan setelah uangnya dicatat tidak hilang diam-diam.
+        MesinToko::masukkan('shopee', [['nomor' => 'SHP0001', 'cair' => -2000_00, 'cair_pada' => '2026-12-24', 'cair_baris' => ['2026-12-24' => -2000_00]]]);
+        $this->assertStringContainsString('dari Rp36.000 menjadi Rp34.000', $o->fresh()->galat);
+        $this->assertSame(1, Pemberitahuan::where('jenis', 'galat')->count());
+        $this->get('/toko')->assertSee('Sudah dibetulkan');
+        // Penerimaannya dibatalkan pengguna, lalu dicatat ulang dengan angka baru.
+        MesinPembayaran::batal($o->fresh()->pembayaran);
+        MesinToko::masukkan('shopee', [$this->pesanan(['keadaan' => 'selesai'])]);
+        $this->assertSame('batal', $o->fresh()->pembayaran->status);
+        $this->get('/toko')->assertSee('Catat ulang');
+        $this->post("/toko/{$o->id}/ulang")->assertSessionHas('pesan');
+        $this->assertSame([34000_00, 'posting', null], [$o->fresh()->pembayaran->jumlah, $o->fresh()->pembayaran->status, $o->fresh()->galat]);
+        $this->post("/toko/{$o->id}/ulang")->assertSessionHas('galat');
+        $this->cek();
+    }
+
+    public function test_retur_sebagian_menahan_pencairan_dan_faktur_batal_dicatat_ulang(): void
+    {
+        $this->aturShopee();
+        MesinToko::masukkan('shopee', [$this->pesanan()]);
+        $o = PesananToko::first();
+        $kurang = $this->pesanan(['keadaan' => 'selesai', 'total' => 20000_00, 'item' => [['sku' => 'KOPI-1', 'nama' => 'Kopi', 'qty' => 1_0000, 'jumlah' => 20000_00]]]);
+        MesinToko::masukkan('shopee', [$kurang]);
+        MesinToko::masukkan('shopee', [['nomor' => 'SHP0001', 'cair' => 18000_00, 'cair_pada' => '2026-12-23', 'cair_baris' => ['2026-12-23' => 18000_00]]]);
+        $o->refresh();
+        // Barang yang kembali tidak dibukukan sebagai biaya marketplace.
+        $this->assertNull($o->pembayaran_id);
+        $this->assertStringContainsString('Sudah dibetulkan', $o->galat);
+        $this->assertSame(1, Pemberitahuan::where('jenis', 'galat')->count());
+        MesinDokumen::batal($o->dokumen, 'salah');
+        $this->post("/toko/{$o->id}/ulang")->assertSessionHas('pesan');
+        $o = PesananToko::find($o->id);
+        $this->assertSame([20000_00, 20000_00, 18000_00, null, 99_0000], [$o->total, $o->dokumen->total, $o->pembayaran->jumlah, $o->galat, $this->a->fresh()->stok]);
+        $this->assertSame(2000_00, MesinJurnal::saldo(MesinToko::akunBiaya()->id));
+        $this->cek();
+    }
+
+    public function test_perubahan_di_toko_bisa_ditandai_sudah_dibetulkan(): void
+    {
+        $this->aturShopee();
+        MesinToko::masukkan('shopee', [$this->pesanan(['keadaan' => 'selesai', 'cair' => 38000_00, 'cair_pada' => '2026-12-22'])]);
+        $o = PesananToko::first();
+        $this->assertNotNull($o->pembayaran_id);
+        $baru = $this->pesanan(['keadaan' => 'selesai', 'total' => 20000_00]);
+        MesinToko::masukkan('shopee', [$baru]);
+        $this->assertNotNull($o->fresh()->galat);
+        $this->post("/toko/{$o->id}/betulkan")->assertSessionHas('pesan', 'Pesanan ditandai sudah dibetulkan.');
+        MesinToko::masukkan('shopee', [$baru]);
+        $this->assertNull($o->fresh()->galat);
+        $this->cek();
+    }
+
+    public function test_pengembalian_sebagian_woocommerce_mengurangi_total(): void
+    {
+        MesinToko::simpanAtur('woocommerce', ['otomatis' => true, 'sejak' => 'siap', 'akun_id' => Peta::id('bank'), 'pajak_id' => null, 'lunas' => true]);
+        $s = Sambungan::create(['golongan' => 'toko', 'penyedia' => 'woocommerce', 'nama' => 'W', 'kode' => 'w', 'aktif' => true, 'isi' => ['server' => 'https://93.184.216.34', 'kunci' => 'a', 'rahasia' => 'b'], 'meta' => ['mulai' => '2026-12-20']]);
+        Http::fake(['93.184.216.34/*' => Http::response([['id' => 5, 'number' => '5', 'status' => 'processing', 'currency' => 'IDR', 'date_created' => '2026-12-22T01:00:00', 'total' => '30000', 'line_items' => [['sku' => 'KOPI-1', 'name' => 'Kopi', 'quantity' => 3, 'total' => '30000']], 'refunds' => [['id' => 1, 'total' => '-10000']]]], 200, ['X-WP-TotalPages' => '1'])]);
+        Pelaksana::sinkron($s);
+        $o = PesananToko::first();
+        $this->assertSame([20000_00, null, 20000_00], [$o->total, $o->galat, $o->pembayaran?->jumlah]);
         $this->cek();
     }
 

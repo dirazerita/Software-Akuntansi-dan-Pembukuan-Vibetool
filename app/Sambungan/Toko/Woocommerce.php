@@ -17,7 +17,7 @@ class Woocommerce extends PenyediaToko
 
     public const SYARAT = 'Di WordPress buka WooCommerce, Settings, Advanced, REST API, lalu buat kunci dengan izin Read. Salin Consumer key dan Consumer secret ke sini. Alamat toko harus memakai https.';
 
-    private const KEADAAN = ['pending' => 'tunggu', 'on-hold' => 'tunggu', 'processing' => 'siap', 'completed' => 'selesai', 'cancelled' => 'batal', 'refunded' => 'batal', 'failed' => 'batal', 'checkout-draft' => 'tunggu', 'trash' => 'batal'];
+    private const KEADAAN = ['pending' => 'tunggu', 'on-hold' => 'tunggu', 'processing' => 'siap', 'completed' => 'selesai', 'cancelled' => 'batal', 'refunded' => 'batal', 'failed' => 'tunggu', 'checkout-draft' => 'tunggu', 'trash' => 'batal'];
 
     public static function isian(): array
     {
@@ -49,7 +49,8 @@ class Woocommerce extends PenyediaToko
                 $item = array_map(fn ($i) => ['sku' => (string) ($i['sku'] ?? ''), 'nama' => (string) ($i['name'] ?? ''), 'qty' => (int) round(($i['quantity'] ?? 0) * 10000), 'jumlah' => self::uang($i['total'] ?? 0) + self::uang($i['total_tax'] ?? 0)], $o['line_items'] ?? []);
                 $item = array_values(array_filter($item, fn ($i) => $i['qty'] > 0));
                 $ongkir = self::uang($o['shipping_total'] ?? 0) + self::uang($o['shipping_tax'] ?? 0);
-                $total = self::uang($o['total'] ?? 0);
+                // Pengembalian sebagian ditulis WooCommerce sebagai angka minus, terpisah dari totalnya.
+                $total = self::uang($o['total'] ?? 0) - array_sum(array_map(fn ($x) => abs(self::uang($x['total'] ?? 0)), $o['refunds'] ?? []));
                 $h[] = ['nomor' => (string) ($o['number'] ?? $o['id']), 'tanggal' => Carbon::parse(($o['date_created_gmt'] ?? null) ? $o['date_created_gmt'].'Z' : $o['date_created'])->setTimezone(config('app.timezone'))->toDateString(),
                     'pembeli' => trim(($o['billing']['first_name'] ?? '').' '.($o['billing']['last_name'] ?? '')) ?: null, 'status_toko' => $o['status'], 'keadaan' => self::KEADAAN[$o['status']] ?? 'tunggu', 'item' => $item, 'ongkir' => $ongkir,
                     'lain' => $total - $ongkir - array_sum(array_column($item, 'jumlah')), 'total' => $total, 'mata_uang' => $o['currency'] ?? 'IDR'];
