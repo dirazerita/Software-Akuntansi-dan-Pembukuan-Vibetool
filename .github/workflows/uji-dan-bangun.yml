@@ -1,0 +1,141 @@
+name: Uji dan bangun
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+    inputs:
+      rilis:
+        description: 'Nomor versi untuk dibuatkan draf rilis, misalnya 1.0.0. Kosongkan bila hanya membangun.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        basis: [sqlite, mysql]
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: uji
+          MYSQL_DATABASE: uji
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -puji" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, intl, mbstring, pdo_mysql, pdo_sqlite, sodium, zip
+          coverage: none
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - name: Uji di SQLite
+        if: matrix.basis == 'sqlite'
+        run: php artisan test
+      - name: Uji di MySQL
+        if: matrix.basis == 'mysql'
+        run: php artisan test
+        env:
+          DB_CONNECTION: mysql
+          DB_HOST: 127.0.0.1
+          DB_DATABASE: uji
+          DB_USERNAME: root
+          DB_PASSWORD: uji
+
+  windows:
+    needs: uji
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, intl, mbstring, pdo_sqlite, sodium, zip, fileinfo
+          coverage: none
+      - run: npm ci
+        working-directory: desktop
+      - name: Susun kode dan PHP
+        run: node siapkan.mjs
+        working-directory: desktop
+      - name: Bangun Setup dan ZIP
+        run: npm run build
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Uji aplikasi hasil bangunan
+        shell: pwsh
+        timeout-minutes: 6
+        working-directory: desktop
+        run: |
+          New-Item -ItemType Directory -Force uji | Out-Null
+          $u = (Resolve-Path uji).Path
+          $p = Start-Process -FilePath "hasil\win-unpacked\Akuntansi Vibetool.exe" -ArgumentList "--uji=$u" -PassThru -Wait
+          if (Test-Path "$u\hasil.json") { Get-Content "$u\hasil.json" }
+          if (Test-Path "$u\data\penyimpanan\logs\jendela.log") { Get-Content "$u\data\penyimpanan\logs\jendela.log" -Tail 40 }
+          if ($p.ExitCode -ne 0) { throw "Uji gagal: $($p.ExitCode)" }
+      - name: Pasang dari Setup lalu uji lagi
+        shell: pwsh
+        timeout-minutes: 8
+        working-directory: desktop
+        run: |
+          $s = Get-ChildItem hasil\*Setup*.exe | Select-Object -First 1
+          $t = "C:\Uji Pasang\Akuntansi"
+          Start-Process -FilePath $s.FullName -ArgumentList "/S", "/D=$t" -Wait
+          New-Item -ItemType Directory -Force uji2 | Out-Null
+          $u = (Resolve-Path uji2).Path
+          $p = Start-Process -FilePath "$t\Akuntansi Vibetool.exe" -ArgumentList "--uji=$u" -PassThru -Wait
+          if (Test-Path "$u\hasil.json") { Get-Content "$u\hasil.json" }
+          if ($p.ExitCode -ne 0) { throw "Uji setelah dipasang gagal: $($p.ExitCode)" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hasil-uji-windows
+          path: |
+            desktop/uji/*.png
+            desktop/uji/hasil.json
+            desktop/uji/data/penyimpanan/logs/*
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Akuntansi-Vibetool-Windows
+          path: |
+            desktop/hasil/*.exe
+            desktop/hasil/*.zip
+          compression-level: 0
+
+  rilis:
+    if: github.event_name == 'workflow_dispatch' && inputs.rilis != ''
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Akuntansi-Vibetool-Windows
+          path: hasil
+      - name: Buat draf rilis
+        run: gh release create "v$VERSI" hasil/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "Akuntansi Vibetool $VERSI" --notes "Dibuat Oleh : Harindra Darmawan. Powered By Vibetool.Id"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSI: ${{ inputs.rilis }}

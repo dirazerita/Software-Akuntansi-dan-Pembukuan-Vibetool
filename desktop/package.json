@@ -1,0 +1,43 @@
+{
+  "name": "akuntansi-vibetool-desktop",
+  "productName": "Akuntansi Vibetool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Software akuntansi dan pembukuan, berjalan tanpa internet",
+  "author": "Harindra Darmawan. Powered By Vibetool.Id",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "siapkan": "node siapkan.mjs",
+    "build": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "id.vibetool.akuntansi",
+    "copyright": "Dibuat Oleh : Harindra Darmawan. Powered By Vibetool.Id",
+    "directories": { "output": "hasil", "buildResources": "build" },
+    "files": ["main.js", "tunggu.html", "ikon.png"],
+    "extraResources": [
+      { "from": "bahan/aplikasi", "to": "aplikasi" },
+      { "from": "bahan/php", "to": "php" }
+    ],
+    "asar": true,
+    "win": {
+      "target": ["nsis", "zip"],
+      "icon": "build/icon.png",
+      "artifactName": "Akuntansi-Vibetool-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Akuntansi Vibetool",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Akuntansi-Vibetool-Setup-${version}.${ext}"
+    }
+  }
+}
