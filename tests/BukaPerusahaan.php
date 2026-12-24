@@ -91,7 +91,7 @@ trait BukaPerusahaan
     protected function periksaBuku(): void
     {
         $this->assertSame(0, (int) JurnalBaris::where('posting', true)->sum(\DB::raw('debit - kredit')), 'Buku besar tidak seimbang');
-        $timpang = \DB::table('jurnal_baris')->groupBy('jurnal_id')->havingRaw('SUM(debit) <> SUM(kredit)')->count();
+        $timpang = \DB::table('jurnal_baris')->select('jurnal_id')->groupBy('jurnal_id')->havingRaw('SUM(debit) <> SUM(kredit)')->pluck('jurnal_id')->count();
         $this->assertSame(0, $timpang, 'Ada jurnal yang tidak seimbang');
 
         $akunStok = Akun::where('tipe', 'persediaan')->pluck('id');

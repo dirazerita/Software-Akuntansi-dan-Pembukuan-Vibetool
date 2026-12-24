@@ -76,6 +76,10 @@ class HalamanTest extends TestCase
         $halaman = ['/catat', '/kas', '/bayar/massal', '/giro', '/produk/baru', '/produk/1', '/produk/1/ubah', '/anggaran', '/anggaran/1', '/berulang?dokumen=9', '/amortisasi', '/tutup-buku', '/saldo-awal', '/stok/hitung-ulang', '/aset/baru', '/aset/1', '/pinjaman', '/gaji', '/gaji/1', '/karyawan/1', '/absensi', '/kasbon',
             '/pajak', '/peluang', '/kontak/2', '/proyek/1', '/laporan/neraca', '/pengaturan/perusahaan', '/pengaturan/pengguna', '/pengaturan/peran/baru', '/pengaturan/akun-bawaan', '/pengaturan/nomor', '/pengaturan/tarif', '/pengaturan/integrasi', '/akun-saya', '/perusahaan/baru',
             '/gerak-stok/baru/penyesuaian', '/gerak-stok/baru/opname?gudang=1', '/gerak-stok/baru/pindah', '/gerak-stok/baru/nilai', '/gerak-stok/baru/produksi?produk=1&qty=1', '/dokumen/9', '/dokumen/baru/biaya', '/kas/3/mutasi', '/kas/3/rekonsiliasi'];
+        // Nomor di atas adalah urutan data contoh; di MySQL nomor awal tiap tabel bisa berbeda.
+        $ke = fn (string $tabel, int $n) => \DB::table($tabel)->min('id') + $n - 1;
+        $tabel = ['produk' => 'produk', 'anggaran' => 'anggaran', 'aset' => 'aset', 'gaji' => 'penggajian', 'karyawan' => 'karyawan', 'kontak' => 'kontak', 'proyek' => 'proyek', 'dokumen' => 'dokumen', 'kas' => 'akun', 'gudang' => 'gudang'];
+        $halaman = preg_replace_callback('~\b('.implode('|', array_keys($tabel)).')([/=])(\d+)~', fn ($m) => $m[1].$m[2].$ke($tabel[$m[1]], (int) $m[3]), $halaman);
         foreach (['kontak', 'gudang', 'kategori', 'level-harga', 'akun', 'pajak', 'kurs', 'cabang', 'departemen', 'proyek', 'karyawan', 'komponen-gaji', 'kolom-kustom', 'persetujuan', 'aturan-bank', 'target'] as $k) {
             $halaman[] = "/data/{$k}/baru";
         }
@@ -109,7 +113,7 @@ class HalamanTest extends TestCase
                     $isi[$n] = $v;
                 }
                 // Pilihan yang bisa dicari diisi lewat JavaScript.
-                foreach (['kontak_id' => 2, 'akun_id' => 40, 'akun_lawan_id' => 3, 'akun_aset_id' => 20] as $k => $v) {
+                foreach (['kontak_id' => $ke('kontak', 2), 'akun_id' => $ke('akun', 40), 'akun_lawan_id' => $ke('akun', 3), 'akun_aset_id' => $ke('akun', 20)] as $k => $v) {
                     if (array_key_exists($k, $isi) && $isi[$k] === '') {
                         $isi[$k] = $v;
                     }
