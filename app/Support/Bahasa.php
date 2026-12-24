@@ -244,6 +244,7 @@ final class Bahasa
             $h = match (true) {
                 // Judul halaman: "Anggaran | Akuntansi Vibetool".
                 str_ends_with($s, ' | ') => self::cari(substr($s, 0, -3), true).' | ',
+                preg_match('/^Per (\d.+)$/u', $s, $m) === 1 => 'As of '.$m[1],
                 // "Faktur penjualan INV/2026/07/0001, Kedai Senja" atau "Pajak Agustus 2026"
                 preg_match('#^(\pL[\pL ]+?) ([A-Z]{2,5}/\S+.*|\d{4}|-?\(?(?:Rp|[A-Z]{3} )[\d.,]+\)?|(?:'.self::BULAN.') \d{4})$#u', $s, $m) && isset($k[$m[1]]) => (str_contains($m[2], '/') ? preg_replace('/(?<=[a-z])s$/', '', $k[$m[1]]) : $k[$m[1]]).' '.$m[2],
                 preg_match('/\pL{2}/u', $s) === 1 && preg_match('/\S\s+\S/u', $s) === 1 => self::cariPola($s),

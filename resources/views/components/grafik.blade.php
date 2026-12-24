@@ -3,7 +3,7 @@
 @php
     $ringkas = function (float $sen) {
         $r = $sen / 100; $a = abs($r); $t = $r < 0 ? '-' : '';
-        foreach ([[1e12, ' T'], [1e9, ' M'], [1e6, ' jt'], [1e3, ' rb']] as [$b, $s]) { if ($a >= $b) return $t.rtrim(rtrim(number_format($a / $b, 1, ',', '.'), '0'), ',').$s; }
+        foreach (\App\Support\Bahasa::kini() === 'en' ? [[1e12, ' T'], [1e9, ' B'], [1e6, ' M'], [1e3, ' K']] : [[1e12, ' T'], [1e9, ' M'], [1e6, ' jt'], [1e3, ' rb']] as [$b, $s]) { if ($a >= $b) return $t.rtrim(rtrim(number_format($a / $b, 1, ',', '.'), '0'), ',').$s; }
         return $t.number_format($a, 0, ',', '.');
     };
     $semua = array_merge(...array_values(array_map('array_values', $g['seri'])));
