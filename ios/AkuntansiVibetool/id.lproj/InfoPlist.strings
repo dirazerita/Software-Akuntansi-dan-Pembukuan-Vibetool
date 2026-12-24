@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Untuk memotret nota dan memindai barcode barang.";
+"NSFaceIDUsageDescription" = "Untuk membuka pembukuan Anda dengan aman.";
+"NSPhotoLibraryAddUsageDescription" = "Untuk menyimpan gambar faktur atau laporan.";
+"NSLocalNetworkUsageDescription" = "Untuk membuka server pembukuan di jaringan kantor Anda.";

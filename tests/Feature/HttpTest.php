@@ -456,4 +456,22 @@ class HttpTest extends TestCase
         $this->assertSame('terbuka', $d->fresh()->status);
         $this->actingAs($k->fresh())->get('/klaim')->assertSee('Disetujui, belum dibayar');
     }
+
+    public function test_jalur_untuk_aplikasi_hp(): void
+    {
+        $this->getJson('/aplikasi.json')->assertOk()->assertExactJson(['aplikasi' => 'akuntansi-vibetool', 'versi' => config('app.versi')]);
+        $this->getJson('/pemberitahuan/baru')->assertUnauthorized();
+        $u = \App\Models\User::create(['name' => 'Ani', 'email' => 'ani@hp.test', 'password' => 'rahasia-123']);
+        \App\Support\DataContoh::buat($u);
+        \App\Akuntansi\Konteks::pakai(\App\Models\Perusahaan::first());
+        \App\Models\Pemberitahuan::query()->update(['dibaca_pada' => now()]);
+        $a = \App\Models\Pemberitahuan::create(['jenis' => 'uji', 'judul' => 'Satu', 'tautan' => '/kontak/1']);
+        $b = \App\Models\Pemberitahuan::create(['jenis' => 'uji', 'judul' => 'Dua', 'tautan' => 'https://jahat.test']);
+        $j = $this->actingAs($u->fresh())->getJson('/pemberitahuan/baru?sesudah='.$a->id)->assertOk()->json();
+        $this->assertSame($b->id, $j['terakhir']);
+        $this->assertSame(['Dua'], array_column($j['data'], 'judul'));
+        $this->assertSame('/pemberitahuan', $j['data'][0]['tautan']);
+        // Mengambil untuk HP tidak menandai sudah dibaca di web.
+        $this->assertSame(2, count($this->actingAs($u->fresh())->getJson('/pemberitahuan/baru')->json('data')));
+    }
 }

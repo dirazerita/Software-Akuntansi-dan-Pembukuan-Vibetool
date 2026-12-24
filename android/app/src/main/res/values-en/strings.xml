@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="judul_alamat">Your app address</string>
+    <string name="ket_alamat">This phone app opens the books from the web version you installed on your hosting or office computer. Enter the address once.</string>
+    <string name="contoh_alamat">books.yourbusiness.com</string>
+    <string name="buka">Open</string>
+    <string name="memeriksa">Checking…</string>
+    <string name="galat_alamat">That address is not right yet. Example: books.yourbusiness.com</string>
+    <string name="galat_http">Addresses without https are only allowed for servers on your own network, for example http://192.168.1.10. Set up https on your hosting first.</string>
+    <string name="galat_sambung">That address could not be opened. Check your internet and the address.</string>
+    <string name="galat_bukan">That address opens, but it is not Akuntansi Vibetool version 1.1 or later.</string>
+    <string name="kunci_hp">Ask for fingerprint or phone PIN every time it opens</string>
+    <string name="kunci_tidak_ada">This phone has no screen lock yet. Set one in the phone settings first.</string>
+    <string name="kabar">Notify me about news</string>
+    <string name="ket_kabar">Checked about every 15 minutes, for example when a customer opens an invoice or stock runs low.</string>
+    <string name="buka_kunci">Open the books</string>
+    <string name="tidak_tersambung">Not connected</string>
+    <string name="ket_tidak_tersambung">The books are fetched directly from the server. Check your internet, then try again.</string>
+    <string name="coba_lagi">Try again</string>
+    <string name="ganti_alamat">Address and lock settings</string>
+    <string name="pilih_berkas">Choose a file</string>
+    <string name="mengunduh">Downloading %1$s. The file is in the Download folder.</string>
+    <string name="gagal_unduh">The file could not be downloaded.</string>
+    <string name="bagikan_nota">Record receipt</string>
+    <string name="nota_siap">Receipt ready. Press the button to choose or read a file, and this receipt is used right away.</string>
+    <string name="arahkan">Point at a barcode or QR code</string>
+    <string name="saluran_kabar">Bookkeeping news</string>
+    <string name="tidak_ada_aplikasi">No app can open that link.</string>
+</resources>

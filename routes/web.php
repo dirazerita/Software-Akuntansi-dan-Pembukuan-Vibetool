@@ -38,6 +38,8 @@ Route::middleware('throttle:90,1')->group(function () {
     Route::post('/p/{token}/tagihan', [Publik::class, 'kirimTagihan'])->middleware('throttle:20,1');
 });
 
+// Dibaca aplikasi HP untuk memastikan alamat yang diketik memang server aplikasi ini.
+Route::get('/aplikasi.json', fn () => ['aplikasi' => 'akuntansi-vibetool', 'versi' => config('app.versi')])->middleware('throttle:60,1');
 Route::post('/bahasa', [Auth::class, 'bahasa'])->middleware('throttle:60,1');
 
 Route::middleware('guest')->group(function () {
@@ -65,6 +67,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'usaha'])->group(function () {
     Route::get('/', [Beranda::class, 'index']);
     Route::get('/pemberitahuan', [Beranda::class, 'pemberitahuan']);
+    Route::get('/pemberitahuan/baru', [Beranda::class, 'pemberitahuanBaru']);
     Route::get('/akun-saya', [Auth::class, 'akunSaya']);
     Route::post('/akun-saya', [Auth::class, 'simpanSaya']);
     Route::post('/akun-saya/dua-langkah', [Auth::class, 'duaLangkah']);

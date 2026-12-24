@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alamat tanpa https hanya diterima untuk server di jaringan sendiri; diperiksa di Alamat.kt. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

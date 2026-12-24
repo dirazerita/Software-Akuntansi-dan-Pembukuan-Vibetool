@@ -5,7 +5,135 @@ on:
     branches: ['**']
   workflow_dispatch:
     inputs:
-      rilis:
+      android:
+    needs: uji
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      # Isi rahasia ini di Settings, Secrets untuk APK dan AAB yang siap dibagikan. Tanpa itu hanya ada APK uji coba.
+      ADA_KUNCI: ${{ secrets.ANDROID_KUNCI_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, intl, mbstring, pdo_sqlite, sodium, zip
+          coverage: none
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Siapkan server contoh
+        run: |
+          cp .env.example .env && php artisan key:generate
+          php tests/server-contoh.php
+          php artisan serve --host 0.0.0.0 --port 8000 > /tmp/server.log 2>&1 &
+          sleep 3 && curl -fsS http://127.0.0.1:8000/aplikasi.json
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: /tmp/contoh.sqlite
+          PHP_CLI_SERVER_WORKERS: 6
+      - name: Bangun APK dan periksa kode
+        working-directory: android
+        run: ./gradlew assembleDebug assembleDebugAndroidTest lintDebug --stacktrace
+      - name: Izinkan KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Uji di emulator Android
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          working-directory: android
+          script: bash uji-emulator.sh
+      - name: Paket bertanda tangan
+        if: env.ADA_KUNCI == 'true'
+        working-directory: android
+        run: |
+          echo "$ISI_KUNCI" | base64 -d > "$RUNNER_TEMP/kunci.jks"
+          KUNCI_BERKAS="$RUNNER_TEMP/kunci.jks" ./gradlew assembleRelease bundleRelease
+          V=$(jq -r .version ../desktop/package.json)
+          mkdir -p hasil && cp app/build/outputs/apk/release/app-release.apk "hasil/Akuntansi-Vibetool-$V.apk" && cp app/build/outputs/bundle/release/app-release.aab "hasil/Akuntansi-Vibetool-$V.aab"
+        env:
+          ISI_KUNCI: ${{ secrets.ANDROID_KUNCI_BASE64 }}
+          KUNCI_SANDI: ${{ secrets.ANDROID_KUNCI_SANDI }}
+          KUNCI_ALIAS: ${{ secrets.ANDROID_KUNCI_ALIAS }}
+      - name: Paket uji coba
+        if: env.ADA_KUNCI != 'true'
+        working-directory: android
+        run: |
+          ./gradlew assembleRelease
+          mkdir -p hasil && cp app/build/outputs/apk/debug/app-debug.apk "hasil/Akuntansi-Vibetool-uji-coba.apk"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hasil-uji-android
+          path: |
+            android/gambar/**
+            android/app/build/reports/**
+            /tmp/server.log
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Akuntansi-Vibetool-Android
+          path: android/hasil/*
+          compression-level: 0
+
+  ios:
+    needs: uji
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, intl, mbstring, pdo_sqlite, sodium, zip
+          coverage: none
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Siapkan server contoh
+        run: |
+          cp .env.example .env && php artisan key:generate
+          php tests/server-contoh.php
+          php artisan serve --host 127.0.0.1 --port 8000 > /tmp/server.log 2>&1 &
+          sleep 3 && curl -fsS http://localhost:8000/aplikasi.json
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: /tmp/contoh.sqlite
+          PHP_CLI_SERVER_WORKERS: 6
+      - name: Bangun dan uji di simulator iPhone
+        working-directory: ios
+        run: |
+          V=$(jq -r .version ../desktop/package.json)
+          ID=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
+          set -o pipefail
+          xcodebuild test -project AkuntansiVibetool.xcodeproj -scheme AkuntansiVibetool -destination "id=$ID" -resultBundlePath build/hasil.xcresult MARKETING_VERSION="$V" CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error|warning: |Test Case|Testing|\*\*|failed" || { tail -60 build.log; exit 1; }
+      - name: Bangun untuk iPhone sungguhan, tanpa tanda tangan
+        working-directory: ios
+        run: xcodebuild build -project AkuntansiVibetool.xcodeproj -scheme AkuntansiVibetool -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Ambil gambar
+        if: always()
+        working-directory: ios
+        run: xcrun xcresulttool export attachments --path build/hasil.xcresult --output-path gambar || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hasil-uji-ios
+          path: |
+            ios/gambar/**
+            ios/build.log
+            /tmp/server.log
+          if-no-files-found: ignore
+
+  rilis:
         description: 'Nomor versi untuk diterbitkan di Releases, misalnya 1.0.0. Kosongkan bila hanya membangun.'
         required: false
         default: ''
@@ -132,7 +260,7 @@ jobs:
 
   rilis:
     if: github.event_name == 'workflow_dispatch' && inputs.rilis != ''
-    needs: windows
+    needs: [windows, android, ios]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -142,13 +270,19 @@ jobs:
         with:
           name: Akuntansi-Vibetool-Windows
           path: hasil
+      - uses: actions/download-artifact@v4
+        with:
+          name: Akuntansi-Vibetool-Android
+          path: hp
       - name: Terbitkan rilis
         run: |
           test "$VERSI" = "$(jq -r .version desktop/package.json)"
           test -f "docs/rilis/$VERSI.md"
           test -f "hasil/Akuntansi-Vibetool-Setup-$VERSI.exe"
           test -f "hasil/Akuntansi-Vibetool-$VERSI.zip"
-          (cd hasil && sha256sum *.exe *.zip | tee SHA256SUMS.txt)
+          # APK uji coba memakai kunci sekali pakai, jadi tidak ikut diterbitkan.
+          test -f "hp/Akuntansi-Vibetool-$VERSI.apk" && cp "hp/Akuntansi-Vibetool-$VERSI.apk" hasil/ || true
+          (cd hasil && sha256sum $(ls | grep -E '\.(exe|zip|apk)$') | tee SHA256SUMS.txt)
           gh release create "v$VERSI" hasil/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "Akuntansi Vibetool $VERSI" --notes-file "docs/rilis/$VERSI.md"
         env:
           GH_TOKEN: ${{ github.token }}

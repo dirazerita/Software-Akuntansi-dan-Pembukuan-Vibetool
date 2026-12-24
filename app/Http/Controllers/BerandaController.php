@@ -13,6 +13,8 @@ use App\Models\Giro;
 use App\Models\JurnalBaris;
 use App\Models\Pemberitahuan;
 use App\Models\Produk;
+use App\Support\Bahasa;
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -65,6 +67,14 @@ class BerandaController extends Dasar
             'stok' => $b('persediaan') ? array_slice(Dagang::perluPesan(), 0, 6) : [], 'setuju' => Dokumen::with('kontak')->where('status', 'menunggu')->get()->filter(fn ($d) => Persetujuan::bolehPutuskan($d)),
             'giro' => $b('kas') ? Giro::where('status', 'dipegang')->where('jatuh_tempo', '<=', today()->addDays(7)->toDateString())->count() : 0, 'tindak' => $b('kontak') ? Aktivitas::with('kontak')->where('selesai', false)->whereNotNull('tindak_lanjut')->where('tindak_lanjut', '<=', $hari)->limit(5)->get() : collect(),
         ]);
+    }
+
+    /** Kabar yang belum dibaca, untuk pemberitahuan di aplikasi HP. Tidak menandainya sebagai sudah dibaca. */
+    public function pemberitahuanBaru(Request $r)
+    {
+        $q = Pemberitahuan::untukSaya()->whereNull('dibaca_pada');
+
+        return ['terakhir' => (int) (clone $q)->max('id'), 'data' => $q->where('id', '>', (int) $r->sesudah)->latest('id')->limit(5)->get()->map(fn ($p) => ['id' => $p->id, 'judul' => Bahasa::t($p->judul), 'isi' => Bahasa::t((string) $p->isi), 'tautan' => str_starts_with((string) $p->tautan, '/') ? $p->tautan : '/pemberitahuan'])];
     }
 
     public function pemberitahuan()

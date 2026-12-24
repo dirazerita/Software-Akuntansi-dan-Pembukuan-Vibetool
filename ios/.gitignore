@@ -1,0 +1,6 @@
+build/
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build.log
+gambar/

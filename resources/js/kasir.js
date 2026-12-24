@@ -24,6 +24,14 @@ export default (o) => ({
         const pas = this.barang.find((x) => x.barcode === this.cari || x.kode === this.cari) || (this.barang.length === 1 ? this.barang[0] : null);
         if (pas) { this.masuk(pas); this.cari = ''; this.muat(); }
     },
+    /** Kamera HP: baca terus sampai dibatalkan, supaya belanjaan banyak tidak perlu menekan tombol berulang. */
+    async kamera() {
+        for (let kode; (kode = await this.$store.hp.pindai());) {
+            this.cari = kode;
+            await this.enter();
+            if (this.cari) break;
+        }
+    },
     masuk(x) {
         this.selesai = null;
         const a = this.keranjang.find((k) => k.id === x.id);

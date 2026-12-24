@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nama_aplikasi" translatable="false">Akuntansi Vibetool</string>
+    <string name="merek" translatable="false">Dibuat Oleh : Harindra Darmawan. Powered By Vibetool.Id</string>
+    <string name="judul_alamat">Alamat aplikasi Anda</string>
+    <string name="ket_alamat">Aplikasi HP ini membuka pembukuan dari versi web yang sudah Anda pasang di hosting atau komputer kantor. Tulis alamatnya sekali saja.</string>
+    <string name="contoh_alamat">pembukuan.usahaanda.com</string>
+    <string name="buka">Buka</string>
+    <string name="memeriksa">Memeriksa…</string>
+    <string name="galat_alamat">Alamatnya belum benar. Contoh: pembukuan.usahaanda.com</string>
+    <string name="galat_http">Alamat tanpa https hanya boleh untuk server di jaringan sendiri, misalnya http://192.168.1.10. Pasang https di hosting Anda dulu.</string>
+    <string name="galat_sambung">Alamat itu tidak bisa dibuka. Periksa internet dan alamatnya.</string>
+    <string name="galat_bukan">Alamat itu terbuka, tetapi bukan Akuntansi Vibetool versi 1.1 ke atas.</string>
+    <string name="kunci_hp">Minta sidik jari atau PIN HP setiap dibuka</string>
+    <string name="kunci_tidak_ada">HP ini belum punya kunci layar. Pasang dulu di pengaturan HP.</string>
+    <string name="kabar">Beri tahu saat ada kabar baru</string>
+    <string name="ket_kabar">Diperiksa kira-kira tiap 15 menit, misalnya faktur dibuka pelanggan atau stok menipis.</string>
+    <string name="buka_kunci">Buka pembukuan</string>
+    <string name="tidak_tersambung">Tidak tersambung</string>
+    <string name="ket_tidak_tersambung">Data pembukuan diambil langsung dari server. Periksa internet, lalu coba lagi.</string>
+    <string name="coba_lagi">Coba lagi</string>
+    <string name="ganti_alamat">Atur alamat dan kunci</string>
+    <string name="pilih_berkas">Pilih berkas</string>
+    <string name="mengunduh">Mengunduh %1$s. Berkasnya ada di folder Download.</string>
+    <string name="gagal_unduh">Berkas tidak bisa diunduh.</string>
+    <string name="bagikan_nota">Catat nota</string>
+    <string name="nota_siap">Nota siap. Tekan tombol untuk memilih atau membaca berkas, dan nota tadi langsung dipakai.</string>
+    <string name="arahkan">Arahkan ke barcode atau QR</string>
+    <string name="saluran_kabar">Kabar pembukuan</string>
+    <string name="tidak_ada_aplikasi">Tidak ada aplikasi untuk membuka tautan itu.</string>
+</resources>

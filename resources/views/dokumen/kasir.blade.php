@@ -5,7 +5,7 @@
     <x-kepala judul="Kasir" :sub="($hariIni->n ?? 0).' penjualan hari ini, '.Uang::rp((int) ($hariIni->t ?? 0))" />
     <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_23rem]">
         <div>
-            <div class="relative mb-3"><x-ikon n="scan-barcode" class="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-tinta3" /><input x-model="cari" @input.debounce.200ms="muat()" @keydown.enter.prevent="enter()" class="isian pl-10 text-lg" placeholder="Pindai barcode atau ketik nama barang" aria-label="Cari barang" autofocus></div>
+            <div class="mb-3 flex gap-2"><div class="relative flex-1"><x-ikon n="scan-barcode" class="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-tinta3" /><input x-model="cari" @input.debounce.200ms="muat()" @keydown.enter.prevent="enter()" class="isian pl-10 text-lg" placeholder="Pindai barcode atau ketik nama barang" aria-label="Cari barang" :autofocus="!$store.hp.ada"></div><template x-if="$store.hp.ada"><button type="button" class="tbl" @click="kamera()"><x-ikon n="scan-barcode" />Kamera</button></template></div>
             <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-4">
                 <template x-for="x in barang" :key="x.id"><button type="button" @click="masuk(x)" class="lembar flex min-h-24 flex-col justify-between p-3 text-left hover:border-aksen"><span class="line-clamp-2 font-medium" x-text="x.nama"></span><span class="mt-2 flex items-end justify-between gap-2"><span class="angka font-bold" x-text="tulis(x.harga_jual)"></span><span class="angka text-xs text-tinta3" x-show="x.stok !== null" x-text="'stok ' + tulisQty(x.stok || 0)"></span></span></button></template>
             </div>

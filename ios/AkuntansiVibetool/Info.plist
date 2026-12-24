@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSAppTransportSecurity</key>
+    <!-- http hanya untuk server di jaringan sendiri; alamat lain ditolak juga di Alamat.swift. -->
+    <dict><key>NSAllowsLocalNetworking</key><true/><key>NSExceptionDomains</key><dict><key>10.0.0.0/8</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict><key>172.16.0.0/12</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict><key>192.168.0.0/16</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict><key>127.0.0.0/8</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict></dict></dict>
+    <key>ITSAppUsesNonExemptEncryption</key><false/>
+    <key>LSApplicationQueriesSchemes</key>
+    <array><string>whatsapp</string></array>
+    <key>NSCameraUsageDescription</key><string>Untuk memotret nota dan memindai barcode barang.</string>
+    <key>NSFaceIDUsageDescription</key><string>Untuk membuka pembukuan Anda dengan aman.</string>
+    <key>NSPhotoLibraryAddUsageDescription</key><string>Untuk menyimpan gambar faktur atau laporan.</string>
+    <key>NSLocalNetworkUsageDescription</key><string>Untuk membuka server pembukuan di jaringan kantor Anda.</string>
+    <key>UILaunchScreen</key>
+    <dict><key>UIColorName</key><string>Latar</string></dict>
+</dict>
+</plist>

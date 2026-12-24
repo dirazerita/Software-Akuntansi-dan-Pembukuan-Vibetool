@@ -2,6 +2,7 @@
 @section('isi')
 <x-kepala judul="Akun dan keamanan" :sub="$u->email" />
 <section class="lembar mb-4 flex flex-wrap items-center justify-between gap-3 p-4"><span><span class="block font-semibold">Bahasa tampilan</span><span class="text-sm text-tinta2">Berlaku untuk Anda saja. Angka tetap ditulis 1.250.000,50.</span></span><x-bahasa /></section>
+<div x-data><template x-if="$store.hp.ada"><section class="lembar mb-4 flex flex-wrap items-center justify-between gap-3 p-4"><span><span class="block font-semibold">Aplikasi di HP ini</span><span class="text-sm text-tinta2">Alamat server, kunci layar, dan pemberitahuan.</span></span><button type="button" class="tbl" @click="$store.hp.atur()">Atur aplikasi HP</button></section></template></div>
 <div class="grid items-start gap-4 lg:grid-cols-2">
     <form method="post" action="/akun-saya" class="lembar">
         @csrf

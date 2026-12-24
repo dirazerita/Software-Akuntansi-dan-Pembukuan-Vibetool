@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="merek">#0C6B52</color>
+    <color name="menu">#12302A</color>
+    <color name="latar">#EEF2EE</color>
+    <color name="tinta">#17211D</color>
+    <color name="tinta2">#52605A</color>
+    <color name="ikon_latar">#0C6B52</color>
+</resources>

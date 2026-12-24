@@ -5,6 +5,7 @@ import pilih from './pilih';
 import jurnal from './jurnal';
 import kasir from './kasir';
 import rakitan from './rakitan';
+import hp from './hp';
 
 const teks = (id, en) => (document.documentElement.lang === 'en' ? en : id);
 
@@ -53,6 +54,8 @@ Alpine.data('pilih', pilih);
 Alpine.data('jurnal', jurnal);
 Alpine.data('kasir', kasir);
 Alpine.data('rakitan', rakitan);
+
+Alpine.store('hp', hp);
 
 Alpine.store('tema', {
     gelap: document.documentElement.classList.contains('gelap'),

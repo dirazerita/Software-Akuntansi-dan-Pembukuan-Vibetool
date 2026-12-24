@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "To photograph receipts and scan item barcodes.";
+"NSFaceIDUsageDescription" = "To open your books securely.";
+"NSPhotoLibraryAddUsageDescription" = "To save invoice or report images.";
+"NSLocalNetworkUsageDescription" = "To open the bookkeeping server on your office network.";
