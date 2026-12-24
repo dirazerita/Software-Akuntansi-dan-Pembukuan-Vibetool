@@ -3,6 +3,7 @@
     use App\Akuntansi\Uang; use App\Akuntansi\Konteks; use App\Models\Dokumen;
     $m = Dokumen::modul($d->jenis); $ubah = Konteks::boleh($m.'.buat'); $sah = in_array($d->status, Dokumen::SAH); $jual = $d->info('sisi') === 'jual';
     $tagihan = in_array($d->jenis, ['faktur_jual', 'faktur_beli', 'biaya']); $terbuka = in_array($d->status, Dokumen::TERBUKA);
+    $berbagi = $sah && ($jual || in_array($d->jenis, ['permintaan_harga', 'pesanan_beli'])); $pihak = $jual ? 'pelanggan' : 'pemasok';
     $berharga = ! in_array($d->jenis, ['surat_jalan', 'penerimaan', 'permintaan_beli']);
 @endphp
 @section('isi')
@@ -16,11 +17,11 @@
         <summary class="tbl list-none [&::-webkit-details-marker]:hidden"><x-ikon n="send" />Kirim dan cetak<x-ikon n="chevron-down" /></summary>
         <div class="lembar absolute right-0 z-20 mt-1 w-64 py-1 shadow-lg max-sm:right-auto max-sm:left-0">
             @foreach (['a4' => 'Cetak A4', 'a5' => 'Cetak A5', '80' => 'Struk 80 mm', '58' => 'Struk 58 mm'] as $k => $v)<a href="/dokumen/{{ $d->id }}/cetak?ukuran={{ $k }}" target="_blank" class="flex items-center gap-2 px-3 py-2 hover:bg-lembar2"><x-ikon n="printer" class="h-4 w-4" />{{ $v }}</a>@endforeach
-            @if ($jual && $sah)
+            @if ($berbagi)
                 <a href="https://wa.me/{{ $nomorWa }}?text={{ rawurlencode($pesanWa) }}" target="_blank" rel="noopener" class="flex items-center gap-2 border-t border-garis2 px-3 py-2 hover:bg-lembar2"><x-ikon n="message-circle" class="h-4 w-4" />Buka di WhatsApp</a>
                 @if (\App\Models\Integrasi::where('jenis', 'whatsapp')->where('aktif', true)->exists())<form method="post" action="/dokumen/{{ $d->id }}/wa">@csrf<button class="flex w-full items-center gap-2 px-3 py-2 hover:bg-lembar2"><x-ikon n="send" class="h-4 w-4" />Kirim WhatsApp otomatis</button></form>@endif
-                <button type="button" class="flex w-full items-center gap-2 px-3 py-2 hover:bg-lembar2" @click="navigator.clipboard.writeText('{{ url('/f/'.$d->token) }}'); $el.lastElementChild.textContent = 'Tautan disalin'"><x-ikon n="copy" class="h-4 w-4" /><span>Salin tautan untuk pelanggan</span></button>
-                <a href="/f/{{ $d->token }}" target="_blank" class="flex items-center gap-2 px-3 py-2 hover:bg-lembar2"><x-ikon n="eye" class="h-4 w-4" />Lihat seperti pelanggan</a>
+                <button type="button" class="flex w-full items-center gap-2 px-3 py-2 hover:bg-lembar2" @click="navigator.clipboard.writeText('{{ url('/f/'.$d->token) }}'); $el.lastElementChild.textContent = 'Tautan disalin'"><x-ikon n="copy" class="h-4 w-4" /><span>Salin tautan untuk {{ $pihak }}</span></button>
+                <a href="/f/{{ $d->token }}" target="_blank" class="flex items-center gap-2 px-3 py-2 hover:bg-lembar2"><x-ikon n="eye" class="h-4 w-4" />Lihat seperti {{ $pihak }}</a>
             @endif
         </div>
     </details>
@@ -43,8 +44,10 @@
         @if ($bolehPutus)<div class="mt-3 flex flex-wrap items-end gap-2"><form method="post" action="/dokumen/{{ $d->id }}/setujui" class="flex flex-wrap items-end gap-2" x-data>@csrf<input name="catatan" class="isian w-64" placeholder="Catatan, boleh kosong" aria-label="Catatan persetujuan"><button class="tbl tbl-utama">Setujui</button><button class="tbl tbl-bahaya" formaction="/dokumen/{{ $d->id }}/tolak">Tolak</button></form></div>@endif
     </div>
 @endif
-@if ($d->meta['jawaban'] ?? null)<p class="mb-4 rounded-md border border-garis px-4 py-2.5 {{ $d->meta['jawaban'] === 'setuju' ? 'bg-aksenmuda text-aksen2' : 'bg-merahmuda text-merah' }}">Pelanggan {{ $d->meta['jawaban'] === 'setuju' ? 'menyetujui' : 'menolak' }} penawaran ini. Dijawab oleh {{ $d->meta['dijawab_oleh'] }}, {{ \Illuminate\Support\Carbon::parse($d->meta['dijawab_pada'])->translatedFormat('j M Y H.i') }}.</p>@endif
+@if ($d->meta['jawaban'] ?? null)<p class="mb-4 rounded-md border border-garis px-4 py-2.5 {{ $d->meta['jawaban'] === 'setuju' ? 'bg-aksenmuda text-aksen2' : 'bg-merahmuda text-merah' }}">{{ $jual ? ($d->meta['jawaban'] === 'setuju' ? 'Pelanggan menyetujui penawaran ini.' : 'Pelanggan menolak penawaran ini.') : ($d->meta['jawaban'] === 'setuju' ? 'Pemasok menyanggupi pesanan ini.' : 'Pemasok menolak pesanan ini.') }} @if ($d->meta['kirim_pada'] ?? null)Barang dikirim {{ \Illuminate\Support\Carbon::parse($d->meta['kirim_pada'])->translatedFormat('j M Y') }}. @endif @if ($d->meta['catatan_pemasok'] ?? null){{ $d->meta['catatan_pemasok'] }} @endif Dijawab oleh {{ $d->meta['dijawab_oleh'] }}, {{ \Illuminate\Support\Carbon::parse($d->meta['dijawab_pada'])->translatedFormat('j M Y H.i') }}.</p>@endif
 
+@if ($d->meta['dari_portal'] ?? null)<p class="mb-4 rounded-md border border-sorot bg-kuningmuda px-4 py-2.5 text-kuning">Tagihan ini dikirim pemasok lewat portal sebesar {{ Uang::rp($d->meta['jumlah_pemasok']) }}. Cocokkan dengan lampirannya, dan periksa akun atau barangnya sebelum dicatat.</p>@endif
+@include('dokumen.tawaran')
 <div class="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_20rem]">
     <div class="lembar">
         <div class="grid gap-x-6 gap-y-3 border-b border-garis2 p-4 sm:grid-cols-3">
@@ -88,7 +91,7 @@
                 @foreach ($d->alokasi as $a)<a href="/pembayaran/{{ $a->pembayaran_id }}" class="flex justify-between gap-2 border-b border-garis2 px-4 py-2 last:border-0 hover:bg-lembar2"><span><span class="block text-sm text-tinta2">{{ $a->pembayaran->tanggal->translatedFormat('j M Y') }}</span>{{ $a->pembayaran->nomor }}</span><x-uang :n="$a->jumlah" :mata="$d->mata_uang" /></a>@endforeach
             </section>
         @endif
-        @if ($jual && $sah && $surel)
+        @if ($berbagi && $surel)
             <section class="lembar"><h2 class="lembar-kepala">Kirim email</h2><form method="post" action="/dokumen/{{ $d->id }}/surel" class="flex gap-2 p-4">@csrf<input type="email" name="ke" value="{{ $d->kontak?->email }}" class="isian" required aria-label="Alamat email"><button class="tbl">Kirim</button></form></section>
         @endif
         @if ($usaha->pkp && $d->pajak && $ubah && in_array($d->jenis, ['faktur_jual', 'faktur_beli', 'biaya']))
@@ -96,7 +99,7 @@
         @endif
         <section class="lembar"><h2 class="lembar-kepala">Riwayat</h2>
             <ul class="p-4 text-sm">
-                @if ($d->dilihat_pada)<li class="pb-1.5">Dibuka pelanggan {{ $d->dilihat_pada->translatedFormat('j M Y H.i') }}</li>@endif
+                @if ($d->dilihat_pada)<li class="pb-1.5">Dibuka {{ $pihak }} {{ $d->dilihat_pada->translatedFormat('j M Y H.i') }}</li>@endif
                 @if ($d->dikirim_pada)<li class="pb-1.5">Dikirim {{ $d->dikirim_pada->translatedFormat('j M Y H.i') }}</li>@endif
                 @foreach ($jejak as $j)<li class="pb-1.5 text-tinta2">{{ ['buat' => 'Dibuat', 'ubah' => 'Diubah', 'hapus' => 'Dihapus'][$j->aksi] ?? $j->aksi }} {{ $j->nama_user }}, {{ $j->created_at->translatedFormat('j M Y H.i') }}{{ $j->alasan ? '. '.$j->alasan : '' }}</li>@endforeach
             </ul>

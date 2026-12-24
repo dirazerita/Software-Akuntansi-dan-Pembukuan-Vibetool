@@ -258,6 +258,23 @@ class DokumenController extends Dasar
                 Penerima::wa($d);
                 $pesan = 'Pesan WhatsApp dikirim.';
                 break;
+            case 'pakai_harga':
+                $harga = $d->meta['tawaran']['harga'] ?? throw new GalatAkuntansi('Pemasok belum mengisi harga.');
+                if ($d->jenis !== 'permintaan_harga' || ! in_array($d->status, Dokumen::TERBUKA, true)) {
+                    throw new GalatAkuntansi('Permintaan harga ini sudah ditutup.');
+                }
+                $isi = $d->only('tanggal', 'jatuh_tempo', 'kontak_id', 'nama_kontak', 'asal_id', 'gudang_id', 'departemen_id', 'proyek_id', 'cabang_id', 'mata_uang', 'kurs', 'referensi', 'catatan', 'syarat', 'termasuk_pajak', 'meta', 'nomor', 'kustom');
+                $isi['baris'] = $d->baris->map(fn ($b) => ['harga' => $harga[$b->id] ?? $b->harga] + $b->only('produk_id', 'akun_id', 'asal_baris_id', 'deskripsi', 'qty', 'satuan', 'pajak_id', 'gudang_id', 'departemen_id', 'proyek_id'))->all();
+                $d->load('baris');
+                $urut = $d->baris->pluck('id')->all();
+                MesinDokumen::simpan(['jenis' => $d->jenis] + $isi, true, $d);
+                // Baris ditulis ulang, jadi harga pemasok dipetakan ke baris yang baru.
+                $baru = $d->fresh('baris');
+                $t = $baru->meta['tawaran'];
+                $t['harga'] = collect($baru->baris)->mapWithKeys(fn ($b, $i) => [$b->id => $harga[$urut[$i] ?? 0] ?? null])->filter()->all();
+                $baru->update(['meta' => array_merge($baru->meta, ['tawaran' => $t])]);
+
+                return redirect("/dokumen/baru/pesanan_beli?asal={$d->id}")->with('pesan', 'Harga pemasok dipakai. Periksa lalu simpan pesanannya.');
             case 'nsfp':
                 $d->update($r->validate(['nomor_faktur_pajak' => 'nullable|string|max:30', 'kode_transaksi' => 'nullable|string|max:2']));
                 break;
