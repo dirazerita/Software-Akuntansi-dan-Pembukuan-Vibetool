@@ -1,0 +1,1478 @@
+[
+ {
+  "nama": "Harmony",
+  "pemilik": "PT Harmoni Solusi Bisnis",
+  "situs": "https://www.harmony.co.id/",
+  "segmen": "UMKM sampai usaha menengah yang butuh pembukuan online",
+  "harga": [
+   {
+    "paket": "Basic",
+    "harga": "Rp199.000/bulan",
+    "catatan": "Per perusahaan. Rekonsiliasi bank otomatis, faktur dan penawaran via WhatsApp/email, tagihan dan biaya, 20+ format laporan"
+   },
+   {
+    "paket": "Essential",
+    "harga": "Rp299.000/bulan",
+    "catatan": "Per perusahaan. Isi Basic ditambah aset tetap, laporan per proyek, manufaktur dan konversi unit"
+   },
+   {
+    "paket": "Professional",
+    "harga": "Rp399.000/bulan",
+    "catatan": "Per perusahaan. Isi Essential ditambah multi mata uang, pembayaran terintegrasi, pelacakan komisi"
+   },
+   {
+    "paket": "Uji coba",
+    "harga": "Gratis 30 hari",
+    "catatan": "Berlaku lagi untuk tiap perusahaan baru"
+   }
+  ],
+  "sumber_harga": [
+   "https://www.harmony.co.id/"
+  ],
+  "platform": "Web (cloud, server di Singapura)",
+  "fitur": {
+   "biaya": "https://www.harmony.co.id/",
+   "proyek": "https://www.harmony.co.id/",
+   "produksi": "https://www.harmony.co.id/",
+   "multi_mata_uang": "https://www.harmony.co.id/",
+   "bayar_online": "https://www.harmony.co.id/",
+   "komisi_sales": "https://www.harmony.co.id/",
+   "multi_user": "https://www.harmony.co.id/",
+   "multi_perusahaan": "https://www.harmony.co.id/",
+   "rekonsiliasi": "https://www.harmony.co.id/",
+   "penawaran": "https://www.harmony.co.id/",
+   "lap_keuangan": "https://www.harmony.co.id/",
+   "kirim_wa": "https://www.harmony.co.id/",
+   "kirim_email": "https://www.harmony.co.id/",
+   "web": "https://www.harmony.co.id/",
+   "jurnal_umum": "https://www.harmony.co.id/bantuan/jurnal-umum/buat-jurnal-umum",
+   "jurnal_berulang": "https://www.harmony.co.id/bantuan/jurnal-umum/jurnal-umum-berulang",
+   "saldo_awal": "https://www.harmony.co.id/bantuan/mulai-menggunakan-harmony/persiapan-onboarding",
+   "lampiran": "https://www.harmony.co.id/bantuan/kas-dan-bank/membuat-transaksi-akun",
+   "transfer_bank": "https://www.harmony.co.id/bantuan/kas-dan-bank/membuat-transaksi-akun",
+   "kas_kecil": "https://www.harmony.co.id/bantuan/kas-dan-bank/membuat-transaksi-akun",
+   "faktur_jual": "https://www.harmony.co.id/bantuan/invoice/membuat-invoice-baru",
+   "faktur_berulang": "https://www.harmony.co.id/bantuan/invoice/daftar-invoice",
+   "retur_jual": "https://www.harmony.co.id/bantuan/invoice/mencatat-nota-kredit-atas-invoice",
+   "faktur_beli": "https://www.harmony.co.id/bantuan/bill/membuat-bill-baru",
+   "retur_beli": "https://www.harmony.co.id/bantuan/bill/mencatat-nota-kredit-atas-bill",
+   "klaim_biaya": "https://www.harmony.co.id/bantuan/video-tutorial/cara-membuat-klaim-pengeluaran-create-expense-claim-secara-mudah-dengan-harmony",
+   "impor_mutasi": "https://www.harmony.co.id/bantuan/kas-dan-bank/rekening-koran",
+   "aturan_bank": "https://www.harmony.co.id/bantuan/kas-dan-bank/aturan-rekonsiliasi",
+   "penyesuaian_stok": "https://www.harmony.co.id/bantuan/persediaan/penyesuaian-stok-barang",
+   "bundel": "https://www.harmony.co.id/bantuan/persediaan/persediaan-barang-kelompok",
+   "aset_tetap": "https://www.harmony.co.id/bantuan/",
+   "penyusutan_otomatis": "https://www.harmony.co.id/bantuan/aset-tetap/penyusutan-aset-tetap",
+   "ppn": "https://www.harmony.co.id/bantuan/pengaturan/daftar-pajak",
+   "pph_potput": "https://www.harmony.co.id/bantuan/pengaturan/daftar-pajak",
+   "hak_akses": "https://www.harmony.co.id/bantuan/mengelola-perusahaan/pengaturan-role",
+   "impor_data": "https://www.harmony.co.id/bantuan/invoice/impor-invoice",
+   "dasbor": "https://www.harmony.co.id/bantuan/sekilas-tentang-harmony/tentang-harmony"
+  },
+  "fitur_lain": [
+   {
+    "nama": "OneFeed",
+    "keterangan": "Modul yang mencocokkan pembukuan dengan rekening bank secara otomatis; halaman tidak menyebut bank mana saja atau apakah sambungannya langsung, jadi kunci bank_feed tidak ditandai",
+    "sumber": "https://www.harmony.co.id/"
+   },
+   {
+    "nama": "Cash coding",
+    "keterangan": "Membuat transaksi sekaligus merekonsiliasi banyak baris mutasi bank dari satu tabel",
+    "sumber": "https://www.harmony.co.id/bantuan/kas-dan-bank/cash-coding"
+   },
+   {
+    "nama": "Bagan akun bawaan",
+    "keterangan": "Daftar akun siap pakai saat mendaftar dan bisa diubah; tidak dibedakan per jenis usaha",
+    "sumber": "https://www.harmony.co.id/bantuan/daftar-akun/sekilas-tentang-daftar-akun"
+   },
+   {
+    "nama": "Prioritas aturan rekonsiliasi",
+    "keterangan": "Aturan bisa diurutkan; nominal tetap dialokasikan dulu, sisanya dibagi persentase",
+    "sumber": "https://www.harmony.co.id/bantuan/kas-dan-bank/aturan-rekonsiliasi"
+   },
+   {
+    "nama": "Konversi stok manufaktur sederhana",
+    "keterangan": "Resep bahan ditambah biaya jasa, lalu posting hasil produksi dengan pratinjau jurnal",
+    "sumber": "https://www.harmony.co.id/bantuan/persediaan/barang-manufaktur-dan-konversi-stok"
+   },
+   {
+    "nama": "Revaluasi harga pokok stok",
+    "keterangan": "Mengubah nilai per unit tanpa mengubah jumlah",
+    "sumber": "https://www.harmony.co.id/bantuan/persediaan/penyesuaian-stok-barang"
+   },
+   {
+    "nama": "Alokasi nota kredit",
+    "keterangan": "Sisa kredit pelanggan/pemasok bisa dipakai pada faktur lain",
+    "sumber": "https://www.harmony.co.id/bantuan/invoice/mencatat-nota-kredit-atas-invoice"
+   },
+   {
+    "nama": "Uang muka lewat akun pendapatan diterima di muka",
+    "keterangan": "Panduan memakai cara manual, bukan fitur uang muka khusus",
+    "sumber": "https://www.harmony.co.id/bantuan/panduan-lain/mencatat-uang-muka-dari-pembeli"
+   },
+   {
+    "nama": "Kasbon lewat kas keluar dan klaim biaya",
+    "keterangan": "Panduan memakai cara manual, bukan modul kasbon",
+    "sumber": "https://www.harmony.co.id/bantuan/panduan-lain/mencatat-kasbon-atau-pinjaman-karyawan"
+   },
+   {
+    "nama": "Kustomisasi berbayar",
+    "keterangan": "Faktur, peran, laporan, dan bagan akun khusus serta penyambungan ke aplikasi lain atas permintaan",
+    "sumber": "https://www.harmony.co.id/integrasi/"
+   },
+   {
+    "nama": "Pindah kepemilikan perusahaan",
+    "keterangan": "Peran pemilik tunggal dapat dialihkan ke pengguna lain",
+    "sumber": "https://www.harmony.co.id/bantuan/mengelola-perusahaan/pengaturan-role"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.harmony.co.id/",
+   "https://www.harmony.co.id/bantuan/jurnal-umum/buat-jurnal-umum",
+   "https://www.harmony.co.id/bantuan/jurnal-umum/jurnal-umum-berulang",
+   "https://www.harmony.co.id/bantuan/mulai-menggunakan-harmony/persiapan-onboarding",
+   "https://www.harmony.co.id/bantuan/kas-dan-bank/membuat-transaksi-akun",
+   "https://www.harmony.co.id/bantuan/invoice/membuat-invoice-baru",
+   "https://www.harmony.co.id/bantuan/invoice/daftar-invoice",
+   "https://www.harmony.co.id/bantuan/invoice/mencatat-nota-kredit-atas-invoice",
+   "https://www.harmony.co.id/bantuan/bill/membuat-bill-baru",
+   "https://www.harmony.co.id/bantuan/bill/mencatat-nota-kredit-atas-bill",
+   "https://www.harmony.co.id/bantuan/video-tutorial/cara-membuat-klaim-pengeluaran-create-expense-claim-secara-mudah-dengan-harmony",
+   "https://www.harmony.co.id/bantuan/kas-dan-bank/rekening-koran",
+   "https://www.harmony.co.id/bantuan/kas-dan-bank/aturan-rekonsiliasi",
+   "https://www.harmony.co.id/bantuan/persediaan/penyesuaian-stok-barang",
+   "https://www.harmony.co.id/bantuan/persediaan/persediaan-barang-kelompok",
+   "https://www.harmony.co.id/bantuan/",
+   "https://www.harmony.co.id/bantuan/aset-tetap/penyusutan-aset-tetap",
+   "https://www.harmony.co.id/bantuan/pengaturan/daftar-pajak",
+   "https://www.harmony.co.id/bantuan/mengelola-perusahaan/pengaturan-role",
+   "https://www.harmony.co.id/bantuan/invoice/impor-invoice",
+   "https://www.harmony.co.id/bantuan/sekilas-tentang-harmony/tentang-harmony",
+   "https://www.harmony.co.id/bantuan/kas-dan-bank/cash-coding",
+   "https://www.harmony.co.id/bantuan/daftar-akun/sekilas-tentang-daftar-akun",
+   "https://www.harmony.co.id/bantuan/persediaan/barang-manufaktur-dan-konversi-stok",
+   "https://www.harmony.co.id/bantuan/panduan-lain/mencatat-uang-muka-dari-pembeli",
+   "https://www.harmony.co.id/bantuan/panduan-lain/mencatat-kasbon-atau-pinjaman-karyawan",
+   "https://www.harmony.co.id/integrasi/",
+   "https://www.harmony.co.id/fitur/",
+   "https://www.harmony.co.id/one-feed",
+   "https://www.harmony.co.id/syarat/",
+   "https://www.harmony.co.id/bantuan/faq/frequently-asked-questions/",
+   "https://www.harmony.co.id/bantuan/video-tutorial/",
+   "https://www.harmony.co.id/bantuan/mengelola-perusahaan/pengaturan-akun",
+   "https://www.harmony.co.id/bantuan/persediaan/tambah-barang-persediaan",
+   "https://www.harmony.co.id/bantuan/video-tutorial/cara-mudah-membuat-laporan-keuangan-create-real-time-report-pada-software-akuntansi-harmony"
+  ],
+  "tidak_terbaca": [
+   "Halaman /fitur/ terbuka tetapi hanya berisi menu, tanpa daftar fitur",
+   "Isi video tutorial (YouTube) tidak dibaca; klaim biaya ditandai dari judul tutorial resmi"
+  ]
+ },
+ {
+  "nama": "Paper.id",
+  "pemilik": "PT Pakar Digital Global",
+  "situs": "https://www.paper.id/",
+  "segmen": "UMKM sampai enterprise; fokus faktur B2B dan pembayaran, pembukuan sebagai pelengkap gratis",
+  "harga": [
+   {
+    "paket": "Paper Free",
+    "harga": "Gratis",
+    "catatan": "Maks. 1.000 faktur/bulan dan 10 pengguna; biaya transaksi standar"
+   },
+   {
+    "paket": "Paper Plus",
+    "harga": "Mulai Rp90.000/bulan",
+    "catatan": "Ditagih 6 atau 12 bulan; tabel perbandingan di halaman yang sama menulis mulai Rp72.000/bulan; maks. 30 pengguna"
+   },
+   {
+    "paket": "Paper Enterprise",
+    "harga": "Mulai Rp40 juta/tahun",
+    "catatan": "Hubungi sales; persetujuan maker-checker, dasbor kustom, manajer akun"
+   },
+   {
+    "paket": "Paper Network",
+    "harga": "Gratis",
+    "catatan": "Untuk mitra yang saling terhubung; biaya transaksi lebih rendah"
+   },
+   {
+    "paket": "Expense Management (Horizon)",
+    "harga": "Mulai Rp500.000/bulan",
+    "catatan": "Biaya layanan produk kelola pengeluaran"
+   },
+   {
+    "paket": "Biaya transaksi",
+    "harga": "QRIS 0,7%; VA Rp1.000-3.500; kartu kredit mulai 1,45%-2,1%",
+    "catatan": "Tergantung paket, kanal, dan bank; SMBC VA gratis"
+   }
+  ],
+  "sumber_harga": [
+   "https://www.paper.id/pricing",
+   "https://www.paper.id/kartu-kredit-bisnis/expense-management"
+  ],
+  "platform": "Web, Android, iOS",
+  "fitur": {
+   "faktur_jual": "https://www.paper.id/invoice-online",
+   "pesanan_beli": "https://www.paper.id/invoice-online",
+   "template_faktur": "https://www.paper.id/invoice-online",
+   "termin": "https://www.paper.id/invoice-online",
+   "faktur_berulang": "https://support.paper.id/hc/id/articles/360025318551-Cara-Membuat-Invoice-Berulang-di-Paper-id-Menu-Billing",
+   "uang_muka_jual": "https://support.paper.id/hc/id/articles/360045703072-Cara-Membuat-Invoice-Down-Payment",
+   "pesanan_jual": "https://www.paper.id/invoice-online/invoice-penjualan",
+   "surat_jalan": "https://www.paper.id/invoice-online/invoice-penjualan",
+   "tautan_faktur": "https://www.paper.id/invoice-online/invoice-penjualan",
+   "kirim_wa": "https://www.paper.id/invoice-online/invoice-penjualan",
+   "kirim_email": "https://www.paper.id/invoice-online/invoice-penjualan",
+   "audit_log": "https://www.paper.id/invoice-online/invoice-penjualan",
+   "pengingat_tagihan": "https://www.paper.id/pricing",
+   "bayar_online": "https://www.paper.id/pricing",
+   "approval": "https://www.paper.id/pricing",
+   "multi_user": "https://www.paper.id/pricing",
+   "android_ios": "https://www.paper.id/pricing",
+   "web": "https://www.paper.id/pricing",
+   "bayar_massal": "https://www.paper.id/digital-payment/bulk-payment",
+   "hak_akses": "https://www.paper.id/digital-payment/custom-role",
+   "ocr": "https://www.paper.id/kartu-kredit-bisnis/expense-management",
+   "anggaran": "https://www.paper.id/kartu-kredit-bisnis/expense-management",
+   "lampiran": "https://www.paper.id/kartu-kredit-bisnis/expense-management",
+   "ekspor_excel_pdf": "https://www.paper.id/kartu-kredit-bisnis/expense-management",
+   "notifikasi": "https://www.paper.id/kartu-kredit-bisnis/expense-management",
+   "penerimaan_barang": "https://www.paper.id/invoice-online/purchase-order",
+   "faktur_beli": "https://support.paper.id/hc/id/categories/51788123187865-Invoicing",
+   "multi_mata_uang": "https://support.paper.id/hc/id/categories/51788123187865-Invoicing",
+   "transfer_bank": "https://support.paper.id/hc/id/categories/51788184136345-Keuangan",
+   "biaya": "https://support.paper.id/hc/id/categories/51788200842905-Biaya",
+   "umur_piutang": "https://support.paper.id/hc/id/categories/51788187226137-Laporan",
+   "lap_penjualan": "https://support.paper.id/hc/id/categories/51788187226137-Laporan",
+   "multi_perusahaan": "https://support.paper.id/hc/id/categories/54228964898969-Pengaturan-Akun",
+   "saldo_awal": "https://support.paper.id/hc/id/articles/360034549512-Cara-Menginput-Modal-Saldo-Awal-pada-Akun-Keuangan",
+   "multi_satuan": "https://support.paper.id/hc/id/articles/52923646010137-Cara-Memasukkan-Produk-Baru-Fifo-v-2",
+   "impor_data": "https://support.paper.id/hc/id/articles/360042367072-Cara-Import-Data-Produk",
+   "lap_keuangan": "https://www.paper.id/akuntansi-gratis/laporan-keuangan",
+   "dasbor": "https://www.paper.id/akuntansi-gratis/laporan-keuangan",
+   "api": "https://www.paper.id/enterprise-solution/open-api",
+   "webhook": "https://www.paper.id/enterprise-solution/open-api"
+  },
+  "fitur_lain": [
+   {
+    "nama": "e-Meterai resmi PERURI",
+    "keterangan": "Pembubuhan meterai elektronik langsung pada faktur, termasuk beberapa faktur sekaligus",
+    "sumber": "https://www.paper.id/pricing"
+   },
+   {
+    "nama": "30+ metode pembayaran",
+    "keterangan": "Transfer, VA, QRIS, e-wallet, kartu kredit, cicilan, dan pembayaran lewat akun marketplace",
+    "sumber": "https://www.paper.id/pricing"
+   },
+   {
+    "nama": "Bayar pemasok dengan kartu kredit (PaperPay Out)",
+    "keterangan": "Pemasok menerima dana biasa walau pembeli memakai kartu kredit",
+    "sumber": "https://www.paper.id/akuntansi-gratis/laporan-keuangan"
+   },
+   {
+    "nama": "Pembayaran luar negeri (PaperXB)",
+    "keterangan": "Bayar pemasok luar negeri; biaya USD 10 jalur lokal atau USD 25 SWIFT",
+    "sumber": "https://www.paper.id/pricing"
+   },
+   {
+    "nama": "Kartu korporat, kartu virtual, dan QRIS perusahaan",
+    "keterangan": "Limit belanja per tim dengan pencatatan otomatis",
+    "sumber": "https://www.paper.id/kartu-kredit-bisnis/expense-management"
+   },
+   {
+    "nama": "Pencocokan tiga arah",
+    "keterangan": "Membandingkan pesanan beli, penerimaan barang, dan faktur",
+    "sumber": "https://www.paper.id/invoice-online/purchase-order"
+   },
+   {
+    "nama": "Callback pembayaran",
+    "keterangan": "Kunci webhook ditandai karena halaman menjelaskan callback pembayaran, walau tidak memakai kata webhook",
+    "sumber": "https://www.paper.id/enterprise-solution/open-api"
+   },
+   {
+    "nama": "Rekonsiliasi status faktur",
+    "keterangan": "Status lunas berubah otomatis setelah pembayaran digital; ini bukan rekonsiliasi mutasi bank",
+    "sumber": "https://www.paper.id/pricing"
+   },
+   {
+    "nama": "Paper Network",
+    "keterangan": "Jejaring mitra terverifikasi dengan obrolan dan pertukaran faktur antarpengguna",
+    "sumber": "https://www.paper.id/pricing"
+   },
+   {
+    "nama": "Tanda faktur dibaca",
+    "keterangan": "Pengirim tahu kapan faktur dibuka penerima",
+    "sumber": "https://www.paper.id/pricing"
+   },
+   {
+    "nama": "Integrasi Accurate",
+    "keterangan": "Data mitra, produk, dan transaksi bisa disambungkan ke Accurate",
+    "sumber": "https://www.paper.id/akuntansi-gratis"
+   },
+   {
+    "nama": "Pajak kustom dan multi-pajak",
+    "keterangan": "Tarif pajak buatan sendiri dan lebih dari satu pajak per faktur",
+    "sumber": "https://support.paper.id/hc/id/categories/51788123187865-Invoicing"
+   },
+   {
+    "nama": "Formulir pemesanan",
+    "keterangan": "Membuat formulir pesanan untuk pelanggan",
+    "sumber": "https://support.paper.id/hc/id/categories/51788123187865-Invoicing"
+   },
+   {
+    "nama": "Produk versi FIFO dan simulasi harga rata-rata",
+    "keterangan": "Terlihat pada judul artikel bantuan, tetapi metode HPP tidak dijelaskan sehingga hpp_fifo/hpp_rata tidak ditandai",
+    "sumber": "https://support.paper.id/hc/id/categories/51788127930649-Produk"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.paper.id/invoice-online",
+   "https://support.paper.id/hc/id/articles/360025318551-Cara-Membuat-Invoice-Berulang-di-Paper-id-Menu-Billing",
+   "https://support.paper.id/hc/id/articles/360045703072-Cara-Membuat-Invoice-Down-Payment",
+   "https://www.paper.id/invoice-online/invoice-penjualan",
+   "https://www.paper.id/pricing",
+   "https://www.paper.id/digital-payment/bulk-payment",
+   "https://www.paper.id/digital-payment/custom-role",
+   "https://www.paper.id/kartu-kredit-bisnis/expense-management",
+   "https://www.paper.id/invoice-online/purchase-order",
+   "https://support.paper.id/hc/id/categories/51788123187865-Invoicing",
+   "https://support.paper.id/hc/id/categories/51788184136345-Keuangan",
+   "https://support.paper.id/hc/id/categories/51788200842905-Biaya",
+   "https://support.paper.id/hc/id/categories/51788187226137-Laporan",
+   "https://support.paper.id/hc/id/categories/54228964898969-Pengaturan-Akun",
+   "https://support.paper.id/hc/id/articles/360034549512-Cara-Menginput-Modal-Saldo-Awal-pada-Akun-Keuangan",
+   "https://support.paper.id/hc/id/articles/52923646010137-Cara-Memasukkan-Produk-Baru-Fifo-v-2",
+   "https://support.paper.id/hc/id/articles/360042367072-Cara-Import-Data-Produk",
+   "https://www.paper.id/akuntansi-gratis/laporan-keuangan",
+   "https://www.paper.id/enterprise-solution/open-api",
+   "https://www.paper.id/akuntansi-gratis",
+   "https://support.paper.id/hc/id/categories/51788127930649-Produk",
+   "https://support.paper.id/hc/id",
+   "https://support.paper.id/hc/id/articles/360042553751-Cara-Memasukkan-Data-Produk-di-Paper-id",
+   "https://support.paper.id/hc/id/articles/360016534532-Cara-Melakukan-Pengaturan-Invoice"
+  ],
+  "tidak_terbaca": [
+   "support.paper.id: artikel jurnal (ayat jurnal), Laporan Stok, dan Direct Sales/Purchase ditolak aturan robots, jadi jurnal_umum dan lap_stok tidak ditandai walau judul artikelnya muncul di hasil pencarian",
+   "support.paper.id kategori Lainnya: batas laju layanan pengambil halaman"
+  ]
+ },
+ {
+  "nama": "BukuWarung",
+  "pemilik": "PT Buku Usaha Digital",
+  "situs": "https://www.bukuwarung.com/",
+  "segmen": "Usaha mikro: warung, toko kelontong, agen pembayaran",
+  "harga": [
+   {
+    "paket": "Aplikasi",
+    "harga": "Gratis",
+    "catatan": "Halaman yang terbaca tidak mencantumkan paket berbayar; biaya EDC/Mini ATM tidak terbaca"
+   }
+  ],
+  "sumber_harga": [
+   "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US",
+   "https://www.bukuwarung.com/aplikasi-umkm-untuk-kelola-usaha-juragan/"
+  ],
+  "platform": "Android; web versi dasar (app.bukuwarung.com)",
+  "fitur": {
+   "titip_utang": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US",
+   "pengingat_tagihan": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US",
+   "kirim_wa": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US",
+   "biaya": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US",
+   "lap_keuangan": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US",
+   "ekspor_excel_pdf": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US",
+   "multi_perusahaan": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US",
+   "backup": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US",
+   "android_ios": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US",
+   "stok_minimum": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US",
+   "pos": "https://www.bukuwarung.com/aplikasi-umkm-untuk-kelola-usaha-juragan/",
+   "mode_sederhana": "https://www.bukuwarung.com/web-pembukuan-keuangan-bukuwarung-terbaru/",
+   "web": "https://www.bukuwarung.com/web-pembukuan-keuangan-bukuwarung-terbaru/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Laporan usaha otomatis",
+    "keterangan": "Harian, mingguan, bulanan, tahunan; kunci lap_keuangan ditandai dari klaim laporan keuangan otomatis, tetapi neraca tidak disebut",
+    "sumber": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US"
+   },
+   {
+    "nama": "PPOB",
+    "keterangan": "Jual pulsa, token listrik, paket data, isi e-wallet, dan bayar tagihan",
+    "sumber": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US"
+   },
+   {
+    "nama": "Cetak struk Bluetooth",
+    "keterangan": "Struk dicetak ke printer termal Bluetooth atau dikirim via WhatsApp",
+    "sumber": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US"
+   },
+   {
+    "nama": "Pengingat utang via SMS",
+    "keterangan": "Tagihan ke pelanggan juga dapat dikirim lewat SMS",
+    "sumber": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US"
+   },
+   {
+    "nama": "Buku pribadi terpisah",
+    "keterangan": "Catatan pribadi dipisah dari catatan usaha",
+    "sumber": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US"
+   },
+   {
+    "nama": "Kartu nama digital",
+    "keterangan": "Kartu usaha yang bisa dibagikan",
+    "sumber": "https://www.bukuwarung.com/aplikasi-umkm-untuk-kelola-usaha-juragan/"
+   },
+   {
+    "nama": "Untung per produk",
+    "keterangan": "Harga modal dan harga jual dicatat sehingga laba terlihat otomatis",
+    "sumber": "https://www.bukuwarung.com/mudah-kelola-stok-dengan-aplikasi-stok-barang-bukuwarung/"
+   },
+   {
+    "nama": "Masuk dengan OTP nomor HP",
+    "keterangan": "Tanpa kata sandi",
+    "sumber": "https://www.bukuwarung.com/web-pembukuan-keuangan-bukuwarung-terbaru/"
+   },
+   {
+    "nama": "Pencairan instan antarbank",
+    "keterangan": "Untuk pembayaran dan tagihan",
+    "sumber": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=en_US",
+   "https://www.bukuwarung.com/aplikasi-umkm-untuk-kelola-usaha-juragan/",
+   "https://www.bukuwarung.com/web-pembukuan-keuangan-bukuwarung-terbaru/",
+   "https://www.bukuwarung.com/mudah-kelola-stok-dengan-aplikasi-stok-barang-bukuwarung/"
+  ],
+  "tidak_terbaca": [
+   "bukuwarung.com beranda (EDC & Mini ATM), /faq/, /aplikasi-pembukuan-manfaat/, /grosir/, /toko-kelontong/, /cara-melakukan-aktivitas-tagih-dan-bayar/, dan /pembukuan/toko-kelontong/: gagal di sisi situs (client_error)"
+  ]
+ },
+ {
+  "nama": "MASERP",
+  "pemilik": "MAS Software Indonesia (bentuk badan hukum tidak disebut di halaman yang dibaca)",
+  "situs": "https://www.mas-software.com/",
+  "segmen": "Menengah ke atas: distributor, manufaktur, ritel, farmasi, kontraktor",
+  "harga": [
+   {
+    "paket": "Distribusi (perpetual)",
+    "harga": "Mulai sekitar Rp83 juta sekali bayar",
+    "catatan": "8 modul, 5 pengguna"
+   },
+   {
+    "paket": "Manufaktur (perpetual)",
+    "harga": "Mulai sekitar Rp98 juta sekali bayar",
+    "catatan": "10 modul termasuk produksi dan project costing, 5 pengguna"
+   },
+   {
+    "paket": "Enterprise",
+    "harga": "Sesuai konsultasi",
+    "catatan": "10 modul plus modul/laporan kustom, pengguna tak terbatas"
+   },
+   {
+    "paket": "Langganan (cloud)",
+    "harga": "Mulai Rp12 juta/tahun",
+    "catatan": "Nilai mengikuti jumlah pengguna dan modul"
+   },
+   {
+    "paket": "Tambahan pengguna",
+    "harga": "Rp8 juta/pengguna sekali bayar",
+    "catatan": "Untuk lisensi perpetual"
+   },
+   {
+    "paket": "Belum termasuk",
+    "harga": "-",
+    "catatan": "PPN, pemeliharaan tahunan, dan integrasi"
+   }
+  ],
+  "sumber_harga": [
+   "https://www.mas-software.com/blog/harga-erp",
+   "https://www.mas-software.com/blog/maserp-software-erp",
+   "https://www.mas-software.com/harga"
+  ],
+  "platform": "Web; bisa cloud atau dipasang di server kantor (tetap jalan tanpa internet)",
+  "fitur": {
+   "multi_satuan": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "level_harga": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "barcode": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "nomor_seri": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "batch_kedaluwarsa": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "umur_piutang": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "approval": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "uang_muka_beli": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "biaya_impor": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "retur_jual": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "efaktur": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "ppn": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "komisi_sales": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "crm": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "multi_mata_uang": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "giro": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "termin": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "rasio": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "transfer_bank": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "departemen": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "anggaran": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "penyusutan_otomatis": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "produksi": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "hak_akses": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "multi_perusahaan": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "desktop_offline": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "multi_cabang": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "jurnal_umum": "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "permintaan_beli": "https://www.mas-software.com/blog/maserp-software-erp",
+   "pesanan_beli": "https://www.mas-software.com/blog/maserp-software-erp",
+   "penerimaan_barang": "https://www.mas-software.com/blog/maserp-software-erp",
+   "retur_beli": "https://www.mas-software.com/blog/maserp-software-erp",
+   "penawaran": "https://www.mas-software.com/blog/maserp-software-erp",
+   "pesanan_jual": "https://www.mas-software.com/blog/maserp-software-erp",
+   "surat_jalan": "https://www.mas-software.com/blog/maserp-software-erp",
+   "faktur_jual": "https://www.mas-software.com/blog/maserp-software-erp",
+   "stok_opname": "https://www.mas-software.com/blog/maserp-software-erp",
+   "stok_minimum": "https://www.mas-software.com/blog/maserp-software-erp",
+   "rekonsiliasi": "https://www.mas-software.com/blog/maserp-software-erp",
+   "uang_muka_jual": "https://www.mas-software.com/blog/software-keuangan",
+   "perbandingan_periode": "https://www.mas-software.com/blog/software-keuangan",
+   "laporan_kustom": "https://www.mas-software.com/blog/software-keuangan",
+   "transfer_gudang": "https://www.mas-software.com/software-distributor",
+   "pos": "https://www.mas-software.com/software-distributor",
+   "konsolidasi": "https://www.mas-software.com/software-distributor",
+   "faktur_beli": "https://www.mas-software.com/software-distributor",
+   "lap_penjualan": "https://www.mas-software.com/software-distributor",
+   "lap_stok": "https://www.mas-software.com/software-distributor",
+   "dasbor": "https://www.mas-software.com/software-distributor",
+   "notifikasi": "https://www.mas-software.com/software-distributor",
+   "saldo_awal": "https://www.mas-software.com/daftar-fitur-maserp",
+   "multi_gudang": "https://www.mas-software.com/daftar-fitur-maserp",
+   "aset_tetap": "https://www.mas-software.com/daftar-fitur-maserp",
+   "asisten_ai": "https://www.mas-software.com/harga",
+   "web": "https://www.mas-software.com/harga",
+   "multi_user": "https://www.mas-software.com/harga",
+   "proyek": "https://www.mas-software.com/software-akuntansi/kontraktor",
+   "batas_kredit": "https://www.mas-software.com/",
+   "lap_keuangan": "https://www.mas-software.com/blog/daftar-software-accounting-indonesia"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Blokir transaksi pelanggan menunggak",
+    "keterangan": "Transaksi baru ditahan jika faktur lama lewat jatuh tempo",
+    "sumber": "https://www.mas-software.com/blog/modul-erp-fitur-maserp"
+   },
+   {
+    "nama": "Batas kredit",
+    "keterangan": "Limit piutang disebut dalam testimoni pelanggan di beranda; limit kredit pemasok dijelaskan di artikel modul",
+    "sumber": "https://www.mas-software.com/"
+   },
+   {
+    "nama": "Sales kanvas",
+    "keterangan": "Sales lapangan membuat faktur di lokasi pelanggan",
+    "sumber": "https://www.mas-software.com/software-distributor"
+   },
+   {
+    "nama": "Perbandingan harga pemasok",
+    "keterangan": "Membandingkan beberapa penawaran beli",
+    "sumber": "https://www.mas-software.com/blog/modul-erp-fitur-maserp"
+   },
+   {
+    "nama": "Rakit dan bongkar barang",
+    "keterangan": "Menggabung bahan menjadi produk atau sebaliknya",
+    "sumber": "https://www.mas-software.com/software-akuntansi/manufaktur"
+   },
+   {
+    "nama": "HPP sementara dan final",
+    "keterangan": "HPP dari resep lebih dulu, lalu dikoreksi setelah biaya tenaga kerja dan overhead diketahui",
+    "sumber": "https://www.mas-software.com/software-akuntansi/manufaktur"
+   },
+   {
+    "nama": "Penalti komisi dan komisi berjenjang",
+    "keterangan": "Komisi menurut omzet, target, atau barang, dengan potongan bila penagihan telat",
+    "sumber": "https://www.mas-software.com/blog/komisi-adalah"
+   },
+   {
+    "nama": "Daftar giro cair dan belum cair",
+    "keterangan": "Giro baru masuk ke bank dan buku besar setelah dicairkan",
+    "sumber": "https://www.mas-software.com/blog/giro-mundur"
+   },
+   {
+    "nama": "Biaya perawatan aset",
+    "keterangan": "Riwayat pemakaian, penanggung jawab, dan biaya perawatan per aset",
+    "sumber": "https://www.mas-software.com/blog/modul-erp-fitur-maserp"
+   },
+   {
+    "nama": "300+ laporan siap cetak",
+    "keterangan": "Pusat laporan lintas modul",
+    "sumber": "https://www.mas-software.com/daftar-fitur-maserp"
+   },
+   {
+    "nama": "Peringatan proyek lewat anggaran",
+    "keterangan": "Muncul saat belanja proyek melebihi anggaran",
+    "sumber": "https://www.mas-software.com/software-akuntansi/kontraktor"
+   },
+   {
+    "nama": "Integrasi eksternal",
+    "keterangan": "OnlinePajak, iSeller, MAS Point (kasir), AqtiveHR (HRIS dan gaji, produk terpisah)",
+    "sumber": "https://www.mas-software.com/blog/maserp-software-erp"
+   },
+   {
+    "nama": "Pajak penghasilan",
+    "keterangan": "Halaman menyebut dukungan PPh secara umum tanpa rincian bukti potong",
+    "sumber": "https://www.mas-software.com/blog/maserp-software-erp"
+   },
+   {
+    "nama": "Akun bertingkat sampai 19 sublevel",
+    "keterangan": "Struktur bagan akun sangat dalam",
+    "sumber": "https://www.mas-software.com/blog/modul-erp-fitur-maserp"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.mas-software.com/blog/modul-erp-fitur-maserp",
+   "https://www.mas-software.com/blog/maserp-software-erp",
+   "https://www.mas-software.com/blog/software-keuangan",
+   "https://www.mas-software.com/software-distributor",
+   "https://www.mas-software.com/daftar-fitur-maserp",
+   "https://www.mas-software.com/harga",
+   "https://www.mas-software.com/software-akuntansi/kontraktor",
+   "https://www.mas-software.com/",
+   "https://www.mas-software.com/blog/daftar-software-accounting-indonesia",
+   "https://www.mas-software.com/software-akuntansi/manufaktur",
+   "https://www.mas-software.com/blog/komisi-adalah",
+   "https://www.mas-software.com/blog/giro-mundur",
+   "https://www.mas-software.com/blog/harga-erp",
+   "https://www.mas-software.com/software-retail",
+   "https://www.mas-software.com/solusi-maserp",
+   "https://www.mas-software.com/blog/software-penjualan"
+  ],
+  "tidak_terbaca": []
+ },
+ {
+  "nama": "HashMicro Accounting",
+  "pemilik": "HashMicro (nama badan hukum tidak disebut di halaman yang dibaca)",
+  "situs": "https://www.hashmicro.com/",
+  "segmen": "Menengah sampai enterprise; ERP modular dengan AI",
+  "harga": [
+   {
+    "paket": "UKM",
+    "harga": "Mulai sekitar Rp1 juta/bulan",
+    "catatan": "Kisaran dari artikel HashMicro sendiri; harga final sesuai modul"
+   },
+   {
+    "paket": "Menengah-enterprise",
+    "harga": "Mulai sekitar Rp5 juta/bulan ke atas",
+    "catatan": "Halaman produk tidak menampilkan harga; hubungi sales"
+   }
+  ],
+  "sumber_harga": [
+   "https://www.hashmicro.com/id/blog/harga-software-akuntansi/",
+   "https://www.hashmicro.com/id/blog/rekomendasi-software-akuntansi-di-indonesia/"
+  ],
+  "platform": "Cloud, opsi on-premise; POS punya mode hibrida saat luring",
+  "fitur": {
+   "jurnal_umum": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "audit_log": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "template_faktur": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "faktur_berulang": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "klaim_biaya": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "biaya": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "departemen": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "proyek": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "lap_keuangan": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "multi_mata_uang": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "ppn": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "pph_potput": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "efaktur": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "anggaran": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "approval": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "perbandingan_periode": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "asisten_ai": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "notifikasi": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "rekonsiliasi": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "aturan_bank": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "pengingat_tagihan": "https://www.hashmicro.com/id/sistem-akuntansi",
+   "proyeksi_kas": "https://www.hashmicro.com/finance-erp-software",
+   "termin": "https://www.hashmicro.com/finance-erp-software",
+   "portal_pemasok": "https://www.hashmicro.com/finance-erp-software",
+   "crm": "https://www.hashmicro.com/finance-erp-software",
+   "web": "https://www.hashmicro.com/finance-erp-software",
+   "rasio": "https://www.hashmicro.com/id/blog/rekomendasi-software-akuntansi-di-indonesia/",
+   "aset_tetap": "https://www.hashmicro.com/smart-asset-solution",
+   "penyusutan_otomatis": "https://www.hashmicro.com/smart-asset-solution",
+   "pelepasan_aset": "https://www.hashmicro.com/smart-asset-solution",
+   "multi_gudang": "https://www.hashmicro.com/id/inventaris",
+   "transfer_gudang": "https://www.hashmicro.com/id/inventaris",
+   "stok_opname": "https://www.hashmicro.com/id/inventaris",
+   "penyesuaian_stok": "https://www.hashmicro.com/id/inventaris",
+   "batch_kedaluwarsa": "https://www.hashmicro.com/id/inventaris",
+   "nomor_seri": "https://www.hashmicro.com/id/inventaris",
+   "varian": "https://www.hashmicro.com/id/inventaris",
+   "stok_minimum": "https://www.hashmicro.com/id/inventaris",
+   "reorder_otomatis": "https://www.hashmicro.com/id/inventaris",
+   "biaya_impor": "https://www.hashmicro.com/id/inventaris",
+   "lap_stok": "https://www.hashmicro.com/id/inventaris",
+   "pos": "https://www.hashmicro.com/id/pos",
+   "bundel": "https://www.hashmicro.com/id/pos",
+   "barcode": "https://www.hashmicro.com/id/pos",
+   "retur_jual": "https://www.hashmicro.com/id/pos",
+   "konsinyasi": "https://www.hashmicro.com/id/pos",
+   "multi_cabang": "https://www.hashmicro.com/id/pos",
+   "penawaran": "https://www.hashmicro.com/id/penjualan",
+   "pesanan_jual": "https://www.hashmicro.com/id/penjualan",
+   "surat_jalan": "https://www.hashmicro.com/id/penjualan",
+   "level_harga": "https://www.hashmicro.com/id/penjualan",
+   "komisi_sales": "https://www.hashmicro.com/id/penjualan",
+   "marketplace": "https://www.hashmicro.com/id/penjualan",
+   "lap_penjualan": "https://www.hashmicro.com/id/penjualan",
+   "permintaan_beli": "https://www.hashmicro.com/procurement-and-purchasing-management-system",
+   "pesanan_beli": "https://www.hashmicro.com/procurement-and-purchasing-management-system",
+   "penerimaan_barang": "https://www.hashmicro.com/procurement-and-purchasing-management-system",
+   "faktur_jual": "https://www.hashmicro.com/invoicing-software",
+   "faktur_beli": "https://www.hashmicro.com/invoicing-software",
+   "ocr": "https://www.hashmicro.com/invoicing-software",
+   "uang_muka_jual": "https://www.hashmicro.com/invoicing-software",
+   "bayar_online": "https://www.hashmicro.com/invoicing-software",
+   "umur_piutang": "https://www.hashmicro.com/invoicing-software",
+   "hak_akses": "https://www.hashmicro.com/invoicing-software",
+   "backup": "https://www.hashmicro.com/invoicing-software",
+   "dasbor": "https://www.hashmicro.com/invoicing-software",
+   "batas_kredit": "https://www.hashmicro.com/ai-agent-for-finance",
+   "produksi": "https://www.hashmicro.com/id/sistem-manufaktur",
+   "penggajian": "https://www.hashmicro.com/id/manajemen-human-resource",
+   "slip_gaji": "https://www.hashmicro.com/id/manajemen-human-resource",
+   "absensi": "https://www.hashmicro.com/id/manajemen-human-resource",
+   "kasbon": "https://www.hashmicro.com/id/manajemen-human-resource",
+   "pph21": "https://www.hashmicro.com/id/manajemen-human-resource",
+   "karyawan": "https://www.hashmicro.com/human-resource-management",
+   "konsolidasi": "https://www.hashmicro.com/id/sistem-erp",
+   "multi_perusahaan": "https://www.hashmicro.com/id/sistem-erp",
+   "multi_bahasa": "https://www.hashmicro.com/id/sistem-erp",
+   "api": "https://www.hashmicro.com/id/sistem-erp"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Pemetaan mutasi bank ke akun dengan AI",
+    "keterangan": "Baris rekening koran diberi akun otomatis",
+    "sumber": "https://www.hashmicro.com/id/sistem-akuntansi"
+   },
+   {
+    "nama": "Deteksi anomali",
+    "keterangan": "Menandai transaksi ganda, tak wajar, atau boros",
+    "sumber": "https://www.hashmicro.com/id/sistem-akuntansi"
+   },
+   {
+    "nama": "Tanya data keuangan lewat obrolan",
+    "keterangan": "Asisten Hashy menjawab soal kas, faktur, dan biaya",
+    "sumber": "https://www.hashmicro.com/id/sistem-akuntansi"
+   },
+   {
+    "nama": "Tindak lanjut piutang dan vendor otomatis",
+    "keterangan": "Agen AI mengirim pengingat, surat akhir beserta rekening koran pelanggan, dan membalas vendor",
+    "sumber": "https://www.hashmicro.com/ai-agent-for-finance"
+   },
+   {
+    "nama": "Status bank feed",
+    "keterangan": "Disebut sebagai data yang bisa ditanyakan ke agen AI; sambungan langsung ke bank Indonesia tidak dirinci sehingga bank_feed tidak ditandai",
+    "sumber": "https://www.hashmicro.com/ai-agent-for-finance"
+   },
+   {
+    "nama": "Pencocokan tiga arah",
+    "keterangan": "Pesanan beli, penerimaan, dan faktur diperiksa sebelum bayar",
+    "sumber": "https://www.hashmicro.com/procurement-and-purchasing-management-system"
+   },
+   {
+    "nama": "Tender dan perbandingan vendor",
+    "keterangan": "Undangan tender, penawaran vendor, dan penilaian pemasok",
+    "sumber": "https://www.hashmicro.com/procurement-and-purchasing-management-system"
+   },
+   {
+    "nama": "Cek anggaran sebelum pembelian",
+    "keterangan": "Permintaan dicek ke sisa anggaran sebelum disetujui",
+    "sumber": "https://www.hashmicro.com/procurement-and-purchasing-management-system"
+   },
+   {
+    "nama": "Revaluasi mata uang asing",
+    "keterangan": "Penilaian ulang saldo valas",
+    "sumber": "https://www.hashmicro.com/id/sistem-akuntansi"
+   },
+   {
+    "nama": "Akrual dan amortisasi",
+    "keterangan": "Dicantumkan sebagai fitur modul akuntansi",
+    "sumber": "https://www.hashmicro.com/finance-erp-software"
+   },
+   {
+    "nama": "Manajemen kontrak",
+    "keterangan": "Nomor, masa berlaku, tagihan bertahap, dan laba per kontrak",
+    "sumber": "https://www.hashmicro.com/finance-erp-software"
+   },
+   {
+    "nama": "Pemeliharaan aset dan QR aset",
+    "keterangan": "Jadwal servis, perintah kerja, garansi, dan asuransi",
+    "sumber": "https://www.hashmicro.com/smart-asset-solution"
+   },
+   {
+    "nama": "Simulasi beberapa metode biaya stok",
+    "keterangan": "Membandingkan dampak metode pengeluaran barang; FIFO/rata-rata tidak disebut namanya",
+    "sumber": "https://www.hashmicro.com/id/inventaris"
+   },
+   {
+    "nama": "Program loyalitas, voucher, dan membership",
+    "keterangan": "Poin, tingkatan anggota, kartu hadiah",
+    "sumber": "https://www.hashmicro.com/id/pos"
+   },
+   {
+    "nama": "Prakiraan permintaan dengan AI",
+    "keterangan": "Kebutuhan stok dari tren dan musim",
+    "sumber": "https://www.hashmicro.com/id/inventaris"
+   },
+   {
+    "nama": "Aplikasi ponsel untuk sales dan karyawan",
+    "keterangan": "Pesanan lapangan dengan GPS serta absensi wajah; sistem operasi tidak disebut sehingga android_ios tidak ditandai",
+    "sumber": "https://www.hashmicro.com/id/penjualan"
+   },
+   {
+    "nama": "e-Invoice Peppol",
+    "keterangan": "Untuk Singapura (InvoiceNow)",
+    "sumber": "https://www.hashmicro.com/invoicing-software"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.hashmicro.com/id/sistem-akuntansi",
+   "https://www.hashmicro.com/finance-erp-software",
+   "https://www.hashmicro.com/id/blog/rekomendasi-software-akuntansi-di-indonesia/",
+   "https://www.hashmicro.com/smart-asset-solution",
+   "https://www.hashmicro.com/id/inventaris",
+   "https://www.hashmicro.com/id/pos",
+   "https://www.hashmicro.com/id/penjualan",
+   "https://www.hashmicro.com/procurement-and-purchasing-management-system",
+   "https://www.hashmicro.com/invoicing-software",
+   "https://www.hashmicro.com/ai-agent-for-finance",
+   "https://www.hashmicro.com/id/sistem-manufaktur",
+   "https://www.hashmicro.com/id/manajemen-human-resource",
+   "https://www.hashmicro.com/human-resource-management",
+   "https://www.hashmicro.com/id/sistem-erp",
+   "https://www.hashmicro.com/id/blog/harga-software-akuntansi/",
+   "https://www.hashmicro.com/accounting",
+   "https://www.hashmicro.com/inventory",
+   "https://www.hashmicro.com/id/software-erp-finance",
+   "https://www.hashmicro.com/id/blog/myob-accounting-software/"
+  ],
+  "tidak_terbaca": [
+   "Beberapa halaman panjang terpotong di akhir (accounting, invoicing-software, penjualan, sistem-manufaktur, procurement, HRM); bagian penutup tidak dibaca",
+   "BPJS tidak disebut pada halaman HRM yang dibaca"
+  ]
+ },
+ {
+  "nama": "Ukirama ERP",
+  "pemilik": "PT Ukirama Solusi Indonesia",
+  "situs": "https://ukirama.com/",
+  "segmen": "Kecil-menengah: distribusi, F&B, ritel, kontraktor, manufaktur",
+  "harga": [
+   {
+    "paket": "Lite",
+    "harga": "Mulai Rp800.000/bulan",
+    "catatan": "Akuntansi, anggaran, stok, dan penggajian; satu artikel menyebut implementasi belum termasuk, artikel lain menyebut sudah termasuk"
+   },
+   {
+    "paket": "ERP (umum)",
+    "harga": "Mulai Rp1.500.000/bulan",
+    "catatan": "Angka dari artikel lain di situs Ukirama; tergantung jumlah pengguna"
+   },
+   {
+    "paket": "Pro",
+    "harga": "Hubungi sales",
+    "catatan": "Tambah proyek, manufaktur, dan reparasi"
+   }
+  ],
+  "sumber_harga": [
+   "https://ukirama.com/blogs/software-akuntansi",
+   "https://ukirama.com/blogs/software-budgeting",
+   "https://ukirama.com/blogs/spend-management-software-terbaik"
+  ],
+  "platform": "Web (cloud), diakses juga dari ponsel",
+  "fitur": {
+   "jurnal_umum": "https://ukirama.com/fitur/keuangan-dan-akuntansi",
+   "approval": "https://ukirama.com/fitur/keuangan-dan-akuntansi",
+   "lap_keuangan": "https://ukirama.com/fitur/keuangan-dan-akuntansi",
+   "umur_piutang": "https://ukirama.com/fitur/keuangan-dan-akuntansi",
+   "aset_tetap": "https://ukirama.com/fitur/keuangan-dan-akuntansi",
+   "penyusutan_otomatis": "https://ukirama.com/fitur/keuangan-dan-akuntansi",
+   "stok_opname": "https://ukirama.com/fitur/keuangan-dan-akuntansi",
+   "penyesuaian_stok": "https://ukirama.com/fitur/keuangan-dan-akuntansi",
+   "notifikasi": "https://ukirama.com/fitur/keuangan-dan-akuntansi",
+   "hak_akses": "https://ukirama.com/fitur/keuangan-dan-akuntansi",
+   "faktur_jual": "https://ukirama.com/fitur/keuangan-dan-akuntansi",
+   "departemen": "https://ukirama.com/fitur/keuangan-dan-akuntansi",
+   "audit_log": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "lampiran": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "pesanan_jual": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "surat_jalan": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "retur_jual": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "retur_beli": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "permintaan_beli": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "penerimaan_barang": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "uang_muka_jual": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "termin": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "konsinyasi": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "template_faktur": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "biaya_impor": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "ppn": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "pph_potput": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "efaktur": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "lap_penjualan": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "dasbor": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "lap_stok": "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "multi_gudang": "https://ukirama.com/fitur/inventory-management-software",
+   "transfer_gudang": "https://ukirama.com/fitur/inventory-management-software",
+   "multi_satuan": "https://ukirama.com/fitur/inventory-management-software",
+   "barcode": "https://ukirama.com/fitur/inventory-management-software",
+   "stok_minimum": "https://ukirama.com/fitur/inventory-management-software",
+   "impor_data": "https://ukirama.com/fitur/inventory-management-software",
+   "produksi": "https://ukirama.com/en/features/manufaktur",
+   "web": "https://ukirama.com/en/features/manufaktur",
+   "proyek": "https://ukirama.com/fitur/manajemen-proyek",
+   "anggaran": "https://ukirama.com/fitur/manajemen-proyek",
+   "biaya": "https://ukirama.com/fitur/manajemen-proyek",
+   "ekspor_excel_pdf": "https://ukirama.com/fitur/manajemen-proyek",
+   "pesanan_beli": "https://ukirama.com/blogs/spend-management-software-terbaik",
+   "klaim_biaya": "https://ukirama.com/blogs/spend-management-software-terbaik",
+   "pph21": "https://ukirama.com/blogs/spend-management-software-terbaik",
+   "multi_perusahaan": "https://ukirama.com/blogs/spend-management-software-terbaik",
+   "multi_user": "https://ukirama.com/blogs/spend-management-software-terbaik",
+   "rekonsiliasi": "https://ukirama.com/blogs/software-akuntansi",
+   "multi_mata_uang": "https://ukirama.com/blogs/software-akuntansi",
+   "kasbon": "https://ukirama.com/blogs/software-akuntansi",
+   "penggajian": "https://ukirama.com/blogs/software-akuntansi",
+   "hpp_fifo": "https://ukirama.com/industri/retail",
+   "hpp_rata": "https://ukirama.com/industri/retail",
+   "multi_cabang": "https://ukirama.com/industri/retail",
+   "batch_kedaluwarsa": "https://ukirama.com/industri/trading-dan-distribusi",
+   "absensi": "https://ukirama.com/en/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Uang muka bertingkat dan pindah uang muka",
+    "keterangan": "Beberapa tahap DP dengan faktur terpisah; DP bisa dipindah ke pesanan lain",
+    "sumber": "https://ukirama.com/fitur/pembelian-dan-penjualan"
+   },
+   {
+    "nama": "Skema dropship serta ekspor-impor",
+    "keterangan": "Alur khusus selain penjualan langsung",
+    "sumber": "https://ukirama.com/fitur/pembelian-dan-penjualan"
+   },
+   {
+    "nama": "Kirim sebagian, penuh, atau berlebih",
+    "keterangan": "Status kirim terlacak terhadap pesanan",
+    "sumber": "https://ukirama.com/fitur/pembelian-dan-penjualan"
+   },
+   {
+    "nama": "Diskon bertingkat, gabungan, per jumlah, dan acara",
+    "keterangan": "Aturan diskon fleksibel",
+    "sumber": "https://ukirama.com/fitur/pembelian-dan-penjualan"
+   },
+   {
+    "nama": "Beberapa barcode per SKU",
+    "keterangan": "Barcode berbeda untuk satuan pcs, pak, dan dus",
+    "sumber": "https://ukirama.com/fitur/inventory-management-software"
+   },
+   {
+    "nama": "Barang dalam perjalanan",
+    "keterangan": "Stok transit antargudang terlacak",
+    "sumber": "https://ukirama.com/fitur/inventory-management-software"
+   },
+   {
+    "nama": "Opname lewat Excel, pemindai, atau API",
+    "keterangan": "API hanya disebut dalam konteks impor hasil opname, jadi kunci api tidak ditandai",
+    "sumber": "https://ukirama.com/fitur/inventory-management-software"
+   },
+   {
+    "nama": "Produk sampingan dan barang reject",
+    "keterangan": "Nilai produk sampingan dihitung otomatis pada produksi",
+    "sumber": "https://ukirama.com/en/features/manufaktur"
+   },
+   {
+    "nama": "Laba rugi per pelanggan, gudang, proyek, cabang, unit",
+    "keterangan": "Laporan laba tersegmentasi",
+    "sumber": "https://ukirama.com/fitur/keuangan-dan-akuntansi"
+   },
+   {
+    "nama": "Penagihan per tahapan proyek",
+    "keterangan": "DP bertahap mengikuti progres lapangan",
+    "sumber": "https://ukirama.com/fitur/manajemen-proyek"
+   },
+   {
+    "nama": "Batas otorisasi menurut nominal",
+    "keterangan": "Persetujuan biaya bergantung wewenang pengguna",
+    "sumber": "https://ukirama.com/fitur/manajemen-proyek"
+   },
+   {
+    "nama": "Metode LIFO",
+    "keterangan": "Selain FIFO dan rata-rata",
+    "sumber": "https://ukirama.com/industri/retail"
+   },
+   {
+    "nama": "Resep F&B dan dapur pusat",
+    "keterangan": "Resep sebagai BOM untuk restoran",
+    "sumber": "https://ukirama.com/industri/food-and-beverage"
+   },
+   {
+    "nama": "Terhubung dengan sistem kasir",
+    "keterangan": "Disebut sebagai integrasi, bukan kasir bawaan, sehingga pos tidak ditandai",
+    "sumber": "https://ukirama.com/industri/retail"
+   },
+   {
+    "nama": "Pohon dokumen",
+    "keterangan": "Menelusuri dokumen yang saling terkait",
+    "sumber": "https://ukirama.com/blogs/software-akuntansi"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://ukirama.com/fitur/keuangan-dan-akuntansi",
+   "https://ukirama.com/fitur/pembelian-dan-penjualan",
+   "https://ukirama.com/fitur/inventory-management-software",
+   "https://ukirama.com/en/features/manufaktur",
+   "https://ukirama.com/fitur/manajemen-proyek",
+   "https://ukirama.com/blogs/spend-management-software-terbaik",
+   "https://ukirama.com/blogs/software-akuntansi",
+   "https://ukirama.com/industri/retail",
+   "https://ukirama.com/industri/trading-dan-distribusi",
+   "https://ukirama.com/en/",
+   "https://ukirama.com/industri/food-and-beverage",
+   "https://ukirama.com/blogs/software-budgeting",
+   "https://ukirama.com/en/ukirama-vs-accounting-software",
+   "https://ukirama.com/industri/kontraktor",
+   "https://ukirama.com/blogs/software-stok-barang"
+  ],
+  "tidak_terbaca": [
+   "Tabel Ukirama vs software akuntansi: tanda centang tidak terbaca sebagai teks",
+   "Halaman harga khusus tidak ditemukan; harga diambil dari artikel blog Ukirama"
+  ]
+ },
+ {
+  "nama": "Krishand (Accounting, General Ledger, dan modul terkait)",
+  "pemilik": "Krishand Software (nama badan hukum tidak disebut di halaman yang dibaca)",
+  "situs": "https://www.krishand.com/",
+  "segmen": "Kantor pajak/akuntan dan perusahaan yang memakai aplikasi desktop per modul",
+  "harga": [
+   {
+    "paket": "Semua modul",
+    "harga": "Tidak dicantumkan",
+    "catatan": "Hubungi penjual; ada uji coba gratis, pengguna tambahan tanpa lisensi baru, dukungan lewat pemeliharaan tahunan"
+   },
+   {
+    "paket": "Alat gratis",
+    "harga": "Gratis",
+    "catatan": "Kalkulator PPh 21, SSP, PO, kwitansi, faktur pajak"
+   }
+  ],
+  "sumber_harga": [
+   "https://www.krishandsoftware.com/software-accounting/",
+   "https://www.krishand.com/"
+  ],
+  "platform": "Desktop Windows (multi-pengguna); tautan Krishand Online ada tetapi tidak dijelaskan",
+  "fitur": {
+   "permintaan_beli": "https://www.krishandsoftware.com/software-accounting/",
+   "pesanan_beli": "https://www.krishandsoftware.com/software-accounting/",
+   "penerimaan_barang": "https://www.krishandsoftware.com/software-accounting/",
+   "faktur_beli": "https://www.krishandsoftware.com/software-accounting/",
+   "pesanan_jual": "https://www.krishandsoftware.com/software-accounting/",
+   "surat_jalan": "https://www.krishandsoftware.com/software-accounting/",
+   "faktur_jual": "https://www.krishandsoftware.com/software-accounting/",
+   "umur_piutang": "https://www.krishandsoftware.com/software-accounting/",
+   "ppn": "https://www.krishandsoftware.com/software-accounting/",
+   "efaktur": "https://www.krishandsoftware.com/software-accounting/",
+   "multi_gudang": "https://www.krishandsoftware.com/software-accounting/",
+   "transfer_gudang": "https://www.krishandsoftware.com/software-accounting/",
+   "hpp_rata": "https://www.krishandsoftware.com/software-accounting/",
+   "penyesuaian_stok": "https://www.krishandsoftware.com/software-accounting/",
+   "multi_user": "https://www.krishandsoftware.com/software-accounting/",
+   "jurnal_umum": "https://www.krishandsoftware.com/software-akuntansi-indonesia",
+   "jurnal_berulang": "https://www.krishandsoftware.com/software-akuntansi-indonesia",
+   "audit_log": "https://www.krishandsoftware.com/software-akuntansi-indonesia",
+   "anggaran": "https://www.krishandsoftware.com/software-akuntansi-indonesia",
+   "departemen": "https://www.krishandsoftware.com/software-akuntansi-indonesia",
+   "multi_cabang": "https://www.krishandsoftware.com/software-akuntansi-indonesia",
+   "multi_mata_uang": "https://www.krishandsoftware.com/software-akuntansi-indonesia",
+   "laporan_kustom": "https://www.krishandsoftware.com/software-akuntansi-indonesia",
+   "perbandingan_periode": "https://www.krishandsoftware.com/software-akuntansi-indonesia",
+   "impor_data": "https://www.krishandsoftware.com/software-akuntansi-indonesia",
+   "ekspor_excel_pdf": "https://www.krishandsoftware.com/software-akuntansi-indonesia",
+   "tutup_buku": "https://www.krishand.com/software-akuntansi-indonesia",
+   "rasio": "https://www.krishand.com/software-akuntansi-indonesia",
+   "lap_keuangan": "https://www.krishand.com/software-akuntansi-indonesia",
+   "hak_akses": "https://www.krishand.com/software-akuntansi-indonesia",
+   "desktop_offline": "https://www.krishand.com/software-akuntansi-indonesia",
+   "retur_jual": "https://www.krishand.com/software-accounting",
+   "retur_beli": "https://www.krishand.com/software-accounting",
+   "saldo_awal": "https://www.krishandsoftware.com/software-stock-barang/",
+   "stok_minimum": "https://www.krishandsoftware.com/software-stock-barang/",
+   "lap_stok": "https://www.krishandsoftware.com/software-stock-barang/",
+   "aset_tetap": "https://www.krishandsoftware.com/software-penyusutan-aktiva-tetap/",
+   "penyusutan_otomatis": "https://www.krishandsoftware.com/software-penyusutan-aktiva-tetap/",
+   "penyusutan_fiskal": "https://www.krishandsoftware.com/software-penyusutan-aktiva-tetap/",
+   "kas_kecil": "https://www.krishandsoftware.com/software-kasir",
+   "giro": "https://www.krishandsoftware.com/software-kasir",
+   "kasbon": "https://www.krishandsoftware.com/software-kasir",
+   "proyek": "https://www.krishandsoftware.com/software-penjualan/",
+   "pph_potput": "https://www.krishandsoftware.com/software-withholding-tax",
+   "bukti_potong": "https://www.krishandsoftware.com/software-withholding-tax",
+   "karyawan": "https://www.krishandsoftware.com/software-payroll-indonesia/",
+   "penggajian": "https://www.krishandsoftware.com/software-payroll-indonesia/",
+   "slip_gaji": "https://www.krishandsoftware.com/software-payroll-indonesia/",
+   "pph21": "https://www.krishandsoftware.com/software-payroll-indonesia/",
+   "bpjs": "https://www.krishandsoftware.com/software-payroll-indonesia/",
+   "kolom_kustom": "https://www.krishandsoftware.com/software-payroll-indonesia/",
+   "absensi": "https://www.krishandsoftware.com/software-absensi-indonesia",
+   "timesheet": "https://www.krishandsoftware.com/product/software-time-sheet/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Ekspor XML Coretax",
+    "keterangan": "Untuk faktur pajak keluaran, bukti potong, SPT Masa PPh, 1721-A1, dan penyusutan aset",
+    "sumber": "https://www.krishandsoftware.com/software-withholding-tax"
+   },
+   {
+    "nama": "SPT Masa PPN dan PPh",
+    "keterangan": "Menyusun formulir SPT dan rekap; unggah ke Coretax tetap dilakukan pengguna",
+    "sumber": "https://www.krishandsoftware.com/software-ppn-faktur-pajak"
+   },
+   {
+    "nama": "Impor faktur dari Coretax",
+    "keterangan": "Faktur keluaran dan masukan yang sudah dibuat di Coretax diambil lewat CSV",
+    "sumber": "https://www.krishandsoftware.com/software-ppn-faktur-pajak"
+   },
+   {
+    "nama": "Faktur pajak pengganti",
+    "keterangan": "Terhubung dengan faktur pajak normal",
+    "sumber": "https://www.krishandsoftware.com/software-accounting/"
+   },
+   {
+    "nama": "Jurnal komersial dan fiskal",
+    "keterangan": "Dua jenis jurnal pada modul buku besar",
+    "sumber": "https://www.krishandsoftware.com/product/"
+   },
+   {
+    "nama": "Neraca bentuk skontro dan stafel",
+    "keterangan": "Dua tata letak neraca serta catatan pos",
+    "sumber": "https://www.krishandsoftware.com/software-akuntansi-indonesia"
+   },
+   {
+    "nama": "Batal posting",
+    "keterangan": "Periode lama dapat dibuka untuk koreksi",
+    "sumber": "https://www.krishand.com/software-akuntansi-indonesia"
+   },
+   {
+    "nama": "PPh 21 metode TER dan pembanding Coretax",
+    "keterangan": "Mencari selisih hitungan PPh dengan data Coretax",
+    "sumber": "https://www.krishandsoftware.com/software-payroll-indonesia/"
+   },
+   {
+    "nama": "Slip gaji PDF berkata sandi lewat email",
+    "keterangan": "Slip dikirim ke tiap karyawan",
+    "sumber": "https://www.krishandsoftware.com/software-payroll-indonesia/"
+   },
+   {
+    "nama": "Berkas transfer gaji bank",
+    "keterangan": "KlikBCA Bisnis, Mandiri, Permata, BNI Direct, dan lain-lain",
+    "sumber": "https://www.krishandsoftware.com/software-payroll-indonesia/"
+   },
+   {
+    "nama": "Cetak cek, giro, dan slip setoran",
+    "keterangan": "Posisi cetak bisa diatur per bank",
+    "sumber": "https://www.krishand.com/software-cetak-cek-giro-indonesia"
+   },
+   {
+    "nama": "Mutasi, perawatan, dan asuransi aset",
+    "keterangan": "Riwayat pindah lokasi, servis, dan polis per aset",
+    "sumber": "https://www.krishandsoftware.com/software-penyusutan-aktiva-tetap/"
+   },
+   {
+    "nama": "Impor mesin sidik jari dan roster shift",
+    "keterangan": "Data absensi dari berkas, basis data, atau IP mesin",
+    "sumber": "https://www.krishandsoftware.com/software-absensi-indonesia"
+   },
+   {
+    "nama": "Riwayat harga beli",
+    "keterangan": "Memeriksa harga pembelian sebelumnya per barang",
+    "sumber": "https://www.krishandsoftware.com/software-hutang-dagang/"
+   },
+   {
+    "nama": "Kwitansi otomatis dari faktur",
+    "keterangan": "Dengan teks kaki yang bisa diubah",
+    "sumber": "https://www.krishandsoftware.com/software-penjualan/"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.krishandsoftware.com/software-accounting/",
+   "https://www.krishandsoftware.com/software-akuntansi-indonesia",
+   "https://www.krishand.com/software-akuntansi-indonesia",
+   "https://www.krishand.com/software-accounting",
+   "https://www.krishandsoftware.com/software-stock-barang/",
+   "https://www.krishandsoftware.com/software-penyusutan-aktiva-tetap/",
+   "https://www.krishandsoftware.com/software-kasir",
+   "https://www.krishandsoftware.com/software-penjualan/",
+   "https://www.krishandsoftware.com/software-withholding-tax",
+   "https://www.krishandsoftware.com/software-payroll-indonesia/",
+   "https://www.krishandsoftware.com/software-absensi-indonesia",
+   "https://www.krishandsoftware.com/product/software-time-sheet/",
+   "https://www.krishandsoftware.com/software-ppn-faktur-pajak",
+   "https://www.krishandsoftware.com/product/",
+   "https://www.krishand.com/software-cetak-cek-giro-indonesia",
+   "https://www.krishandsoftware.com/software-hutang-dagang/",
+   "https://www.krishand.com/"
+  ],
+  "tidak_terbaca": [
+   "Harga tidak ditampilkan di halaman mana pun yang dibaca"
+  ]
+ },
+ {
+  "nama": "Finata",
+  "pemilik": "PT Reksa Finansial Tertata",
+  "situs": "https://finata.net/",
+  "segmen": "UMKM; pembukuan plus diagnosis kesehatan usaha",
+  "harga": [
+   {
+    "paket": "Langganan",
+    "harga": "Mulai Rp100.000/bulan",
+    "catatan": "Uji coba 14 hari, jaminan uang kembali 10 hari"
+   },
+   {
+    "paket": "Catatan harga lama",
+    "harga": "Gratis untuk UMKM beromzet di bawah Rp300 juta",
+    "catatan": "Dari blog resmi tahun 2020; belum tentu masih berlaku"
+   }
+  ],
+  "sumber_harga": [
+   "https://finata.net/",
+   "https://finata.home.blog/"
+  ],
+  "platform": "Web (cloud); bukan aplikasi desktop",
+  "fitur": {
+   "ppn": "https://finata.net/",
+   "multi_mata_uang": "https://finata.net/",
+   "multi_user": "https://finata.net/",
+   "penawaran": "https://finata.net/",
+   "pesanan_jual": "https://finata.net/",
+   "pesanan_beli": "https://finata.net/",
+   "surat_jalan": "https://finata.net/",
+   "faktur_jual": "https://finata.net/",
+   "backup": "https://finata.net/",
+   "web": "https://finata.net/",
+   "jurnal_umum": "https://finata.id/fitur/",
+   "tutup_buku": "https://finata.id/fitur/",
+   "retur_jual": "https://finata.id/fitur/",
+   "retur_beli": "https://finata.id/fitur/",
+   "produksi": "https://finata.id/fitur/",
+   "aset_tetap": "https://finata.id/fitur/",
+   "penyusutan_otomatis": "https://finata.id/fitur/",
+   "lap_keuangan": "https://finata.id/fitur/",
+   "rasio": "https://finata.id/fitur/",
+   "dasbor": "https://finata.id/fitur/",
+   "hak_akses": "https://finata.id/fitur/",
+   "audit_log": "https://finata.id/fitur/",
+   "notifikasi": "https://finata.id/fitur/",
+   "karyawan": "https://finata.id/fitur/",
+   "penggajian": "https://finata.id/fitur/",
+   "rekonsiliasi_fiskal": "https://finata.home.blog/2020/02/13/kenapa-finata-mudah-digunakan-oleh-siapa-saja-2/",
+   "saldo_awal": "https://finata.home.blog/2020/02/13/kenapa-finata-mudah-digunakan-oleh-siapa-saja-2/",
+   "permintaan_beli": "https://finata.home.blog/2020/02/13/kenapa-finata-mudah-digunakan-oleh-siapa-saja-2/",
+   "impor_data": "https://finata.home.blog/2020/02/13/kenapa-finata-mudah-digunakan-oleh-siapa-saja-2/",
+   "ekspor_excel_pdf": "https://finata.home.blog/",
+   "lapor_pajak": "https://finata.home.blog/2020/03/17/saya-kaget-software-akuntansi-secanggih-finata/",
+   "penyesuaian_stok": "https://finata.home.blog/2020/03/17/saya-kaget-software-akuntansi-secanggih-finata/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Diagnosis kesehatan usaha",
+    "keterangan": "40+ rasio dan alarm keuangan untuk laba, kas, utang, dan aktivitas",
+    "sumber": "https://finata.id/fitur/"
+   },
+   {
+    "nama": "Pembanding dan titik balik modal",
+    "keterangan": "Tren laba terhadap arus kas serta aset terhadap ekuitas",
+    "sumber": "https://finata.home.blog/2020/02/13/kenapa-finata-mudah-digunakan-oleh-siapa-saja-2/"
+   },
+   {
+    "nama": "Laporan perubahan modal dan laporan fiskal",
+    "keterangan": "Selain neraca, laba rugi, dan arus kas",
+    "sumber": "https://finata.id/fitur/"
+   },
+   {
+    "nama": "Template jurnal dan barang komposit",
+    "keterangan": "Dicatat sebagai data master",
+    "sumber": "https://finata.id/fitur/"
+   },
+   {
+    "nama": "Laporan langsung untuk pemangku kepentingan",
+    "keterangan": "Laporan keuangan dapat dipantau secara langsung",
+    "sumber": "https://finata.net/"
+   },
+   {
+    "nama": "Aset tak berwujud",
+    "keterangan": "Dikelola dengan modul aset tetap",
+    "sumber": "https://finata.home.blog/2020/03/17/saya-kaget-software-akuntansi-secanggih-finata/"
+   },
+   {
+    "nama": "Setor dan lapor pajak",
+    "keterangan": "Klaim blog resmi 2020; cara pengirimannya ke DJP tidak dijelaskan",
+    "sumber": "https://finata.home.blog/2020/03/17/saya-kaget-software-akuntansi-secanggih-finata/"
+   },
+   {
+    "nama": "Jasa pembukuan",
+    "keterangan": "Pembukuan dikerjakan tim Finata dan dipantau lewat akun cloud",
+    "sumber": "https://finata.net/"
+   },
+   {
+    "nama": "Modul gudang",
+    "keterangan": "Pencatatan stok di gudang disebut, tetapi multi gudang tidak dinyatakan",
+    "sumber": "https://finata.net/"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://finata.net/",
+   "https://finata.id/fitur/",
+   "https://finata.home.blog/2020/02/13/kenapa-finata-mudah-digunakan-oleh-siapa-saja-2/",
+   "https://finata.home.blog/",
+   "https://finata.home.blog/2020/03/17/saya-kaget-software-akuntansi-secanggih-finata/",
+   "https://finata.home.blog/2020/03/17/software-keuangan-bersertifikat-paling-lengkap-di-indonesia/"
+  ],
+  "tidak_terbaca": [
+   "https://finata.id/software-pembukuan-dan-diagnosis-bisnis-jasa-service/ (robots.txt tidak dapat dibaca)"
+  ]
+ },
+ {
+  "nama": "ABSS (dulu MYOB) Accounting dan Premier",
+  "pemilik": "ABSS International (Asian Business Software Solutions)",
+  "situs": "https://int.abssasia.com/",
+  "segmen": "UKM yang memakai desktop; di Indonesia dijual lewat mitra",
+  "harga": [
+   {
+    "paket": "ABSS Accounting",
+    "harga": "Mulai $499",
+    "catatan": "Lisensi on-premise 1 pengguna, situs internasional; kode mata uang tidak disebut"
+   },
+   {
+    "paket": "ABSS Premier 1 pengguna",
+    "harga": "Mulai $909",
+    "catatan": "Multi mata uang"
+   },
+   {
+    "paket": "ABSS Premier 3 pengguna",
+    "harga": "Mulai $1.229",
+    "catatan": ""
+   },
+   {
+    "paket": "Upgrade/Premium Cover",
+    "harga": "$159-$479",
+    "catatan": "Paket dukungan, tergantung edisi"
+   },
+   {
+    "paket": "Harga rupiah",
+    "harga": "Tidak tersedia",
+    "catatan": "Penjual di Jakarta menampilkan Rp1 sebagai pengisi dan meminta tanya harga lewat WhatsApp"
+   }
+  ],
+  "sumber_harga": [
+   "https://int.abssasia.com/store",
+   "https://softwareasli.com/product-category/accounting-finance/"
+  ],
+  "platform": "Desktop Windows 10/11 (edisi Connect di Malaysia/Singapura punya tambahan cloud)",
+  "fitur": {
+   "coa_template": "https://int.abssasia.com/abss-premier",
+   "faktur_jual": "https://int.abssasia.com/abss-premier",
+   "level_harga": "https://int.abssasia.com/abss-premier",
+   "multi_perusahaan": "https://int.abssasia.com/abss-premier",
+   "dasbor": "https://int.abssasia.com/abss-premier",
+   "jurnal_berulang": "https://int.abssasia.com/abss-accounting",
+   "tutup_buku": "https://int.abssasia.com/abss-accounting",
+   "audit_log": "https://int.abssasia.com/abss-accounting",
+   "penawaran": "https://int.abssasia.com/abss-accounting",
+   "pesanan_jual": "https://int.abssasia.com/abss-accounting",
+   "pesanan_beli": "https://int.abssasia.com/abss-accounting",
+   "template_faktur": "https://int.abssasia.com/abss-accounting",
+   "kirim_email": "https://int.abssasia.com/abss-accounting",
+   "ekspor_excel_pdf": "https://int.abssasia.com/abss-accounting",
+   "hak_akses": "https://int.abssasia.com/abss-accounting",
+   "biaya": "https://int.abssasia.com/abss-accounting",
+   "lap_stok": "https://int.abssasia.com/abss-accounting",
+   "desktop_offline": "https://int.abssasia.com/abss-accounting",
+   "proyek": "https://int.abssasia.com/abss-premier-features",
+   "timesheet": "https://int.abssasia.com/abss-premier-features",
+   "multi_mata_uang": "https://int.abssasia.com/abss-premier-features",
+   "multi_user": "https://int.abssasia.com/abss-premier-features",
+   "multi_gudang": "https://int.abssasia.com/abss-premier-features",
+   "transfer_gudang": "https://int.abssasia.com/abss-premier-features",
+   "rekonsiliasi": "https://sg.abssasia.com/abss-accounting",
+   "lap_keuangan": "https://softwareasli.com/product/abss-accounting-only-single-user-1-currency/",
+   "faktur_beli": "https://softwareasli.com/product/abss-accounting-only-single-user-1-currency/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Pemeriksa berkas perusahaan",
+    "keterangan": "Alat bawaan yang mencari salah proses dan menguji keutuhan data",
+    "sumber": "https://int.abssasia.com/abss-premier-features"
+   },
+   {
+    "nama": "200+ laporan dan grafik",
+    "keterangan": "Laporan bisnis siap pakai",
+    "sumber": "https://int.abssasia.com/abss-premier-features"
+   },
+   {
+    "nama": "Laba rugi selisih kurs",
+    "keterangan": "Memisahkan selisih kurs terealisasi dan belum",
+    "sumber": "https://int.abssasia.com/abss-premier-features"
+   },
+   {
+    "nama": "Perakitan stok otomatis",
+    "keterangan": "Barang jadi dibentuk dari barang stok lain",
+    "sumber": "https://int.abssasia.com/abss-accounting"
+   },
+   {
+    "nama": "Pesanan tertunda (back order)",
+    "keterangan": "Pesanan jual yang stoknya belum ada tetap terlacak",
+    "sumber": "https://int.abssasia.com/abss-accounting"
+   },
+   {
+    "nama": "Sambungan Microsoft Office",
+    "keterangan": "Word, Excel, dan Outlook",
+    "sumber": "https://int.abssasia.com/abss-accounting"
+   },
+   {
+    "nama": "Catatan kontak, pengingat, dan daftar tugas",
+    "keterangan": "Riwayat kontak pelanggan dengan pengingat",
+    "sumber": "https://int.abssasia.com/abss-accounting"
+   },
+   {
+    "nama": "Pelacakan pajak umum",
+    "keterangan": "GST/SST; dukungan PPN, e-Faktur, atau Coretax tidak disebut",
+    "sumber": "https://int.abssasia.com/abss-premier-features"
+   },
+   {
+    "nama": "Edisi Connect: bank feed dan pindai AI",
+    "keterangan": "Hanya untuk edisi Singapura/Malaysia dan dibatasi 10-50 pindai per bulan, jadi bank_feed dan ocr tidak ditandai",
+    "sumber": "https://sg.abssasia.com/abss-accounting"
+   },
+   {
+    "nama": "Penggajian Financio",
+    "keterangan": "Tambahan terpisah mulai $15/bulan di situs internasional",
+    "sumber": "https://int.abssasia.com/abss-accounting"
+   },
+   {
+    "nama": "Mitra Indonesia",
+    "keterangan": "PT Dynamic Advantage Partnerindo dan dua kantor akuntansi tercantum",
+    "sumber": "https://int.abssasia.com/find-a-partner"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://int.abssasia.com/abss-premier",
+   "https://int.abssasia.com/abss-accounting",
+   "https://int.abssasia.com/abss-premier-features",
+   "https://sg.abssasia.com/abss-accounting",
+   "https://softwareasli.com/product/abss-accounting-only-single-user-1-currency/",
+   "https://int.abssasia.com/find-a-partner",
+   "https://int.abssasia.com/store",
+   "https://softwareasli.com/product-category/accounting-finance/",
+   "https://www.abssasia.com/abss-accounting-premier-features",
+   "https://softwareasli.com/product/abss-premier-v20-single-1-user-multi-currency/",
+   "https://softwareasli.com/product/abss-premier-3-user-lic/",
+   "https://www.hashmicro.com/id/blog/myob-accounting-software/"
+  ],
+  "tidak_terbaca": [
+   "Situs resmi khusus Indonesia tidak ditemukan; fitur diambil dari situs internasional/Singapura/Malaysia dan satu penjual Jakarta",
+   "Harga rupiah tidak tersedia"
+  ]
+ }
+]

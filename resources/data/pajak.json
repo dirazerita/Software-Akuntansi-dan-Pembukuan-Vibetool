@@ -1,0 +1,887 @@
+{
+ "meta": {
+  "dibaca": "2026-12-24",
+  "negara": "ID",
+  "mata_uang": "IDR",
+  "satuan_tarif": "persen",
+  "sumber_rinci": "pajak-dan-sak.md",
+  "aturan_batas": "batas_atas inklusif (s.d.); null = tanpa batas atas",
+  "peringatan": [
+   "PTKP 2027 direncanakan naik tetapi belum ditetapkan per 24-12-2026",
+   "PMK PPh 21 DTP 2027 belum ditemukan terbit per 24-12-2026",
+   "Batas upah JP berubah tiap Maret",
+   "Simpan semua nilai dengan tanggal berlaku"
+  ]
+ },
+ "ter": {
+  "dasar": "PP 58/2023 Lampiran A-C",
+  "berlaku_mulai": "2024-01-01",
+  "A": [
+   [
+    5400000,
+    0
+   ],
+   [
+    5650000,
+    0.25
+   ],
+   [
+    5950000,
+    0.5
+   ],
+   [
+    6300000,
+    0.75
+   ],
+   [
+    6750000,
+    1
+   ],
+   [
+    7500000,
+    1.25
+   ],
+   [
+    8550000,
+    1.5
+   ],
+   [
+    9650000,
+    1.75
+   ],
+   [
+    10050000,
+    2
+   ],
+   [
+    10350000,
+    2.25
+   ],
+   [
+    10700000,
+    2.5
+   ],
+   [
+    11050000,
+    3
+   ],
+   [
+    11600000,
+    3.5
+   ],
+   [
+    12500000,
+    4
+   ],
+   [
+    13750000,
+    5
+   ],
+   [
+    15100000,
+    6
+   ],
+   [
+    16950000,
+    7
+   ],
+   [
+    19750000,
+    8
+   ],
+   [
+    24150000,
+    9
+   ],
+   [
+    26450000,
+    10
+   ],
+   [
+    28000000,
+    11
+   ],
+   [
+    30050000,
+    12
+   ],
+   [
+    32400000,
+    13
+   ],
+   [
+    35400000,
+    14
+   ],
+   [
+    39100000,
+    15
+   ],
+   [
+    43850000,
+    16
+   ],
+   [
+    47800000,
+    17
+   ],
+   [
+    51400000,
+    18
+   ],
+   [
+    56300000,
+    19
+   ],
+   [
+    62200000,
+    20
+   ],
+   [
+    68600000,
+    21
+   ],
+   [
+    77500000,
+    22
+   ],
+   [
+    89000000,
+    23
+   ],
+   [
+    103000000,
+    24
+   ],
+   [
+    125000000,
+    25
+   ],
+   [
+    157000000,
+    26
+   ],
+   [
+    206000000,
+    27
+   ],
+   [
+    337000000,
+    28
+   ],
+   [
+    454000000,
+    29
+   ],
+   [
+    550000000,
+    30
+   ],
+   [
+    695000000,
+    31
+   ],
+   [
+    910000000,
+    32
+   ],
+   [
+    1400000000,
+    33
+   ],
+   [
+    null,
+    34
+   ]
+  ],
+  "B": [
+   [
+    6200000,
+    0
+   ],
+   [
+    6500000,
+    0.25
+   ],
+   [
+    6850000,
+    0.5
+   ],
+   [
+    7300000,
+    0.75
+   ],
+   [
+    9200000,
+    1
+   ],
+   [
+    10750000,
+    1.5
+   ],
+   [
+    11250000,
+    2
+   ],
+   [
+    11600000,
+    2.5
+   ],
+   [
+    12600000,
+    3
+   ],
+   [
+    13600000,
+    4
+   ],
+   [
+    14950000,
+    5
+   ],
+   [
+    16400000,
+    6
+   ],
+   [
+    18450000,
+    7
+   ],
+   [
+    21850000,
+    8
+   ],
+   [
+    26000000,
+    9
+   ],
+   [
+    27700000,
+    10
+   ],
+   [
+    29350000,
+    11
+   ],
+   [
+    31450000,
+    12
+   ],
+   [
+    33950000,
+    13
+   ],
+   [
+    37100000,
+    14
+   ],
+   [
+    41100000,
+    15
+   ],
+   [
+    45800000,
+    16
+   ],
+   [
+    49500000,
+    17
+   ],
+   [
+    53800000,
+    18
+   ],
+   [
+    58500000,
+    19
+   ],
+   [
+    64000000,
+    20
+   ],
+   [
+    71000000,
+    21
+   ],
+   [
+    80000000,
+    22
+   ],
+   [
+    93000000,
+    23
+   ],
+   [
+    109000000,
+    24
+   ],
+   [
+    129000000,
+    25
+   ],
+   [
+    163000000,
+    26
+   ],
+   [
+    211000000,
+    27
+   ],
+   [
+    374000000,
+    28
+   ],
+   [
+    459000000,
+    29
+   ],
+   [
+    555000000,
+    30
+   ],
+   [
+    704000000,
+    31
+   ],
+   [
+    957000000,
+    32
+   ],
+   [
+    1405000000,
+    33
+   ],
+   [
+    null,
+    34
+   ]
+  ],
+  "C": [
+   [
+    6600000,
+    0
+   ],
+   [
+    6950000,
+    0.25
+   ],
+   [
+    7350000,
+    0.5
+   ],
+   [
+    7800000,
+    0.75
+   ],
+   [
+    8850000,
+    1
+   ],
+   [
+    9800000,
+    1.25
+   ],
+   [
+    10950000,
+    1.5
+   ],
+   [
+    11200000,
+    1.75
+   ],
+   [
+    12050000,
+    2
+   ],
+   [
+    12950000,
+    3
+   ],
+   [
+    14150000,
+    4
+   ],
+   [
+    15550000,
+    5
+   ],
+   [
+    17050000,
+    6
+   ],
+   [
+    19500000,
+    7
+   ],
+   [
+    22700000,
+    8
+   ],
+   [
+    26600000,
+    9
+   ],
+   [
+    28100000,
+    10
+   ],
+   [
+    30100000,
+    11
+   ],
+   [
+    32600000,
+    12
+   ],
+   [
+    35400000,
+    13
+   ],
+   [
+    38900000,
+    14
+   ],
+   [
+    43000000,
+    15
+   ],
+   [
+    47400000,
+    16
+   ],
+   [
+    51200000,
+    17
+   ],
+   [
+    55800000,
+    18
+   ],
+   [
+    60400000,
+    19
+   ],
+   [
+    66700000,
+    20
+   ],
+   [
+    74500000,
+    21
+   ],
+   [
+    83200000,
+    22
+   ],
+   [
+    95600000,
+    23
+   ],
+   [
+    110000000,
+    24
+   ],
+   [
+    134000000,
+    25
+   ],
+   [
+    169000000,
+    26
+   ],
+   [
+    221000000,
+    27
+   ],
+   [
+    390000000,
+    28
+   ],
+   [
+    463000000,
+    29
+   ],
+   [
+    561000000,
+    30
+   ],
+   [
+    709000000,
+    31
+   ],
+   [
+    965000000,
+    32
+   ],
+   [
+    1419000000,
+    33
+   ],
+   [
+    null,
+    34
+   ]
+  ],
+  "kategori": {
+   "TK/0": "A",
+   "TK/1": "A",
+   "K/0": "A",
+   "TK/2": "B",
+   "TK/3": "B",
+   "K/1": "B",
+   "K/2": "B",
+   "K/3": "C"
+  },
+  "harian": [
+   [
+    450000,
+    0
+   ],
+   [
+    2500000,
+    0.5
+   ]
+  ],
+  "harian_di_atas_2500000": "tarif Pasal 17 x 50% x bruto sehari (PMK 168/2023)"
+ },
+ "ptkp": {
+  "dasar": "UU PPh Pasal 7 stdtd UU 7/2021",
+  "diri": 54000000,
+  "kawin": 4500000,
+  "tanggungan": 4500000,
+  "maks_tanggungan": 3,
+  "istri_digabung": 54000000,
+  "istri_digabung_status": "belum terverifikasi",
+  "status": {
+   "TK/0": 54000000,
+   "TK/1": 58500000,
+   "TK/2": 63000000,
+   "TK/3": 67500000,
+   "K/0": 58500000,
+   "K/1": 63000000,
+   "K/2": 67500000,
+   "K/3": 72000000
+  }
+ },
+ "pasal17": {
+  "dasar": "UU PPh Pasal 17 ayat (1) huruf a stdtd UU 7/2021",
+  "lapisan": [
+   [
+    60000000,
+    5
+   ],
+   [
+    250000000,
+    15
+   ],
+   [
+    500000000,
+    25
+   ],
+   [
+    5000000000,
+    30
+   ],
+   [
+    null,
+    35
+   ]
+  ],
+  "pembulatan_pkp": "ke bawah ribuan penuh"
+ },
+ "pph21": {
+  "dasar": "PMK 168/2023",
+  "biaya_jabatan": {
+   "persen": 5,
+   "maks_bulan": 500000,
+   "maks_tahun": 6000000
+  },
+  "biaya_pensiun": {
+   "persen": 5,
+   "maks_bulan": 200000,
+   "maks_tahun": 2400000
+  },
+  "bukan_pegawai_dpp_persen": 50,
+  "tanpa_npwp_tambahan_persen": 20,
+  "tanpa_npwp_catatan": "tidak dikenakan bila NIK sudah terintegrasi dengan sistem DJP (PENG-6/PJ.09/2024, sekunder)",
+  "dtp_2026": {
+   "dasar": "PMK 105/2025",
+   "bruto_maks_bulan": 10000000,
+   "harian_maks": 500000,
+   "sektor": [
+    "alas kaki",
+    "tekstil dan pakaian jadi",
+    "furnitur",
+    "kulit dan barang dari kulit",
+    "pariwisata"
+   ],
+   "berlaku_sampai": "2026-12-31",
+   "status": "sekunder"
+  },
+  "dtp_2027": null
+ },
+ "ppn": {
+  "dasar": "PMK 131/2024",
+  "tarif": 12,
+  "dpp_nilai_lain": {
+   "pembilang": 11,
+   "penyebut": 12,
+   "kode": "04"
+  },
+  "tarif_efektif_umum": 11,
+  "mewah": {
+   "dpp": "harga jual penuh",
+   "tarif_efektif": 12,
+   "kode": "01"
+  },
+  "ambang_pkp": 4800000000,
+  "digit_kode_dan_nsfp": 17,
+  "kode_transaksi": {
+   "01": "Penyerahan umum, PPN dipungut PKP penjual, DPP harga jual penuh (praktiknya BKP mewah)",
+   "02": "Kepada pemungut PPN instansi pemerintah",
+   "03": "Kepada pemungut PPN lain / pihak lain Pasal 32A KUP",
+   "04": "DPP nilai lain (termasuk 11/12)",
+   "05": "Besaran tertentu (Pasal 9A)",
+   "06": "Kepada turis asing (VAT refund)",
+   "07": "Fasilitas tidak dipungut / ditanggung pemerintah",
+   "08": "Fasilitas dibebaskan",
+   "09": "Aktiva tidak untuk diperjualbelikan (Pasal 16D)",
+   "10": "Penyerahan lain dengan tarif selain Pasal 7 ayat (1)"
+  },
+  "urutan_prioritas_kode": [
+   [
+    "07",
+    "08"
+   ],
+   [
+    "02",
+    "03"
+   ],
+   [
+    "06",
+    "10"
+   ],
+   [
+    "09"
+   ],
+   [
+    "04",
+    "05"
+   ],
+   [
+    "01"
+   ]
+  ]
+ },
+ "pph23": {
+  "dasar": "UU PPh Pasal 23; PMK 141/2015",
+  "dasar_pengenaan": "bruto tanpa PPN",
+  "dividen": 15,
+  "bunga": 15,
+  "royalti": 15,
+  "hadiah_bonus": 15,
+  "sewa_harta": 2,
+  "jasa": 2,
+  "tanpa_npwp_pengali": 2
+ },
+ "pph4a2": {
+  "sewa_tanah_bangunan": {
+   "tarif": 10,
+   "dasar": "PP 34/2017 Pasal 4"
+  },
+  "konstruksi": {
+   "dasar": "PP 9/2022",
+   "pekerjaan_sbu_kecil_atau_skk_op": 1.75,
+   "pekerjaan_tanpa_sbu": 4,
+   "pekerjaan_sbu_selain_kecil": 2.65,
+   "terintegrasi_dengan_sbu": 2.65,
+   "terintegrasi_tanpa_sbu": 4,
+   "konsultansi_dengan_sbu": 3.5,
+   "konsultansi_tanpa_sbu": 6
+  },
+  "pengalihan_tanah_bangunan": {
+   "tarif": 2.5,
+   "status": "sekunder"
+  },
+  "dividen_orang_pribadi": {
+   "tarif": 10,
+   "status": "resmi dibaca (UU PPh Pasal 17 ayat 2c: paling tinggi 10%)"
+  }
+ },
+ "pph22": {
+  "status": "sekunder",
+  "impor_api": 2.5,
+  "impor_non_api": 7.5,
+  "pembelian_pemerintah_bumn": 1.5,
+  "bahan_hasil_bumi_belum_diolah": 0.25,
+  "tanpa_npwp_pengali": 2,
+  "marketplace": {
+   "tarif": 0.5,
+   "dasar": "PMK 37/2025",
+   "mulai": "2026-10-01",
+   "dpp": "bruto tanpa PPN/PPnBM",
+   "bebas_op_omzet_sd": 500000000
+  }
+ },
+ "umkm": {
+  "dasar": "PP 55/2022 stdd PP 20/2026",
+  "berlaku_perubahan": "2026-04-22",
+  "tarif": 0.5,
+  "omzet_maks": 4800000000,
+  "bebas_op_omzet_sd": 500000000,
+  "bebas_op_dihitung": "kumulatif sejak masa pertama tahun pajak",
+  "subjek": {
+   "orang_pribadi": {
+    "batas_tahun": null
+   },
+   "perseroan_perorangan": {
+    "batas_tahun": null
+   },
+   "koperasi": {
+    "batas_tahun": 4
+   }
+  },
+  "transisi": {
+   "cv_firma_bumdes_terdaftar_sebelum_2026-04-22": {
+    "batas_tahun": 4
+   },
+   "pt_terdaftar_sebelum_2026-04-22": {
+    "batas_tahun": 3
+   },
+   "badan_lain_terdaftar_sejak_2026-04-22": "tidak boleh",
+   "koperasi_masa_habis_2024_sd_2029": "boleh untuk tahun pajak 2025-2029",
+   "op_pt_perorangan_gugur_karena_pasal_57_2_b_e": "boleh sampai akhir tahun pajak 2026"
+  },
+  "uji_omzet_gabungan": "orang pribadi + perseroan perorangan yang didirikannya; suami-istri digabung"
+ },
+ "badan": {
+  "dasar": "UU PPh Pasal 17 ayat (1) huruf b, 25, 31E",
+  "tarif": 22,
+  "pasal31e": {
+   "potongan_persen": 50,
+   "tarif_fasilitas": 11,
+   "omzet_maks": 50000000000,
+   "porsi_omzet": 4800000000,
+   "rumus": "PKP_fasilitas = min(1, 4,8M/omzet) x PKP; PPh = 11% x PKP_fasilitas + 22% x sisa"
+  },
+  "tbk_potongan_poin": 3,
+  "pph25": "(PPh terutang SPT tahun lalu - PPh 21/22/23 dipotong - kredit PPh 24) / 12"
+ },
+ "penyusutan_fiskal": {
+  "dasar": "PMK 72/2023 Pasal 2 dan 9",
+  "mulai": "bulan pengeluaran",
+  "kelompok": {
+   "1": {
+    "masa": 4,
+    "garis_lurus": 25,
+    "saldo_menurun": 50
+   },
+   "2": {
+    "masa": 8,
+    "garis_lurus": 12.5,
+    "saldo_menurun": 25
+   },
+   "3": {
+    "masa": 16,
+    "garis_lurus": 6.25,
+    "saldo_menurun": 12.5
+   },
+   "4": {
+    "masa": 20,
+    "garis_lurus": 5,
+    "saldo_menurun": 10
+   },
+   "bangunan_permanen": {
+    "masa": 20,
+    "garis_lurus": 5,
+    "saldo_menurun": null
+   },
+   "bangunan_tidak_permanen": {
+    "masa": 10,
+    "garis_lurus": 10,
+    "saldo_menurun": null
+   }
+  },
+  "harta_tak_terdaftar": "kelompok 3",
+  "software_aplikasi_khusus": "kelompok 1",
+  "software_aplikasi_umum": "dibebankan sekaligus",
+  "amortisasi": "kelompok 1-4 dengan tarif sama"
+ },
+ "bpjs": {
+  "ketenagakerjaan": {
+   "jht": {
+    "pemberi_kerja": 3.7,
+    "pekerja": 2
+   },
+   "jkk": {
+    "sangat_rendah": 0.24,
+    "rendah": 0.54,
+    "sedang": 0.89,
+    "tinggi": 1.27,
+    "sangat_tinggi": 1.74,
+    "termasuk_rekomposisi_jkp": 0.14
+   },
+   "jkm": {
+    "pemberi_kerja": 0.3
+   },
+   "jp": {
+    "pemberi_kerja": 2,
+    "pekerja": 1,
+    "batas_upah": [
+     {
+      "mulai": "2025-03",
+      "nilai": 10547400
+     },
+     {
+      "mulai": "2026-03",
+      "nilai": 11086300
+     }
+    ]
+   },
+   "jkp": {
+    "total": 0.36,
+    "pemerintah": 0.22,
+    "rekomposisi_jkk": 0.14,
+    "batas_upah": 5000000,
+    "tagihan_tambahan_pemberi_kerja": 0
+   },
+   "diskon": [
+    {
+     "program": "JKK",
+     "persen": 50,
+     "penerima": "industri padat karya",
+     "mulai": "2025-02",
+     "sampai": "2026-01",
+     "dasar": "PP 7/2025 jo. PP 36/2025",
+     "aktif": false
+    },
+    {
+     "program": "JKK+JKM",
+     "persen": 50,
+     "penerima": "BPU transportasi",
+     "mulai": "2026-01",
+     "sampai": "2027-03",
+     "dasar": "PP 50/2025",
+     "aktif": true
+    },
+    {
+     "program": "JKK+JKM",
+     "persen": 50,
+     "penerima": "BPU selain transportasi",
+     "mulai": "2026-04",
+     "sampai": "2026-12",
+     "dasar": "PP 50/2025",
+     "aktif": true
+    }
+   ]
+  },
+  "kesehatan": {
+   "dasar": "Perpres 82/2018 stdd Perpres 64/2020 Pasal 30, 32",
+   "pemberi_kerja": 4,
+   "pekerja": 1,
+   "batas_atas": 12000000,
+   "batas_bawah": "UMK, atau UMP bila tidak ada UMK",
+   "anggota_keluarga_tambahan": 1
+  }
+ }
+}

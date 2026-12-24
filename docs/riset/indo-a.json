@@ -1,0 +1,1528 @@
+[
+ {
+  "nama": "Mekari Jurnal",
+  "pemilik": "Mekari",
+  "situs": "https://www.jurnal.id",
+  "segmen": "UKM hingga perusahaan menengah-besar lintas industri (manufaktur, distribusi, ritel, F&B, jasa, konstruksi, pertanian, tambang)",
+  "harga": [
+   {
+    "paket": "Essentials",
+    "harga": "Rp299.250/bulan",
+    "catatan": "Harga daftar Rp399.000/bulan, tampil diskon 25% untuk kontrak pertama; ditagih tahunan, belum termasuk PPN; 3 pengguna, 1 gudang"
+   },
+   {
+    "paket": "Plus",
+    "harga": "Rp674.250/bulan",
+    "catatan": "Harga daftar Rp899.000/bulan, diskon 25% kontrak pertama; ditagih tahunan, belum termasuk PPN; 5 pengguna, lebih dari 1 gudang"
+   },
+   {
+    "paket": "Jurnal 360",
+    "harga": "Hubungi penjualan",
+    "catatan": "10 pengguna; termasuk BOM bertingkat, batch/nomor seri, landed cost, dasbor dan laporan kustom"
+   },
+   {
+    "paket": "Add-on (anggaran, laporan kustom, fulfillment, produksi, batch/nomor seri, pengguna, API dan webhook, dll.)",
+    "harga": "Tidak dicantumkan",
+    "catatan": "Sejumlah fitur baru tersedia sebagai tambahan berbayar di paket Essentials/Plus"
+   }
+  ],
+  "sumber_harga": "https://www.jurnal.id/en/pricing-plans/",
+  "platform": "Web (cloud), Android, iOS",
+  "fitur": {
+   "jurnal_umum": "https://www.jurnal.id/en/features/",
+   "jurnal_berulang": "https://www.jurnal.id/en/features/expenses-management/",
+   "biaya": "https://www.jurnal.id/en/features/expenses-management/",
+   "proyek": "https://www.jurnal.id/en/features/expenses-management/",
+   "audit_log": "https://www.jurnal.id/en/features/custom-roles/",
+   "hak_akses": "https://www.jurnal.id/en/features/custom-roles/",
+   "tutup_buku": "https://help-center.jurnal.id/hc/id/articles/43448083771161-Bagaimana-Cara-Melakukan-Tutup-Buku-New",
+   "produksi": "https://www.jurnal.id/en/pricing-plans/",
+   "multi_perusahaan": "https://www.jurnal.id/en/pricing-plans/",
+   "multi_user": "https://www.jurnal.id/en/pricing-plans/",
+   "jadwal_laporan": "https://www.jurnal.id/en/pricing-plans/",
+   "api": "https://www.jurnal.id/en/pricing-plans/",
+   "webhook": "https://www.jurnal.id/en/pricing-plans/",
+   "kolom_kustom": "https://www.jurnal.id/en/pricing-plans/",
+   "approval": "https://www.jurnal.id/en/features/online-invoice/",
+   "penawaran": "https://www.jurnal.id/en/features/online-invoice/",
+   "pesanan_jual": "https://www.jurnal.id/en/features/online-invoice/",
+   "surat_jalan": "https://www.jurnal.id/en/features/online-invoice/",
+   "faktur_jual": "https://www.jurnal.id/en/features/online-invoice/",
+   "retur_jual": "https://www.jurnal.id/en/features/online-invoice/",
+   "uang_muka_jual": "https://www.jurnal.id/en/features/online-invoice/",
+   "faktur_berulang": "https://www.jurnal.id/en/features/online-invoice/",
+   "termin": "https://www.jurnal.id/en/features/online-invoice/",
+   "template_faktur": "https://www.jurnal.id/en/features/online-invoice/",
+   "pengingat_tagihan": "https://www.jurnal.id/en/features/online-invoice/",
+   "bayar_online": "https://www.jurnal.id/en/features/online-invoice/",
+   "kirim_wa": "https://www.jurnal.id/en/features/online-invoice/",
+   "permintaan_beli": "https://www.jurnal.id/en/features/online-invoice/",
+   "pesanan_beli": "https://www.jurnal.id/en/features/online-invoice/",
+   "penerimaan_barang": "https://www.jurnal.id/en/features/online-invoice/",
+   "faktur_beli": "https://www.jurnal.id/en/features/online-invoice/",
+   "retur_beli": "https://www.jurnal.id/en/features/online-invoice/",
+   "uang_muka_beli": "https://www.jurnal.id/en/features/online-invoice/",
+   "level_harga": "https://www.jurnal.id/en/features/inventory-software/",
+   "marketplace": "https://www.jurnal.id/en/features/inventory-software/",
+   "biaya_impor": "https://www.jurnal.id/en/features/inventory-software/",
+   "multi_gudang": "https://www.jurnal.id/en/features/inventory-software/",
+   "transfer_gudang": "https://www.jurnal.id/en/features/inventory-software/",
+   "stok_opname": "https://www.jurnal.id/en/features/inventory-software/",
+   "penyesuaian_stok": "https://www.jurnal.id/en/features/inventory-software/",
+   "hpp_rata": "https://www.jurnal.id/en/features/inventory-software/",
+   "hpp_fifo": "https://www.jurnal.id/en/features/inventory-software/",
+   "batch_kedaluwarsa": "https://www.jurnal.id/en/features/inventory-software/",
+   "nomor_seri": "https://www.jurnal.id/en/features/inventory-software/",
+   "varian": "https://www.jurnal.id/en/features/inventory-software/",
+   "bundel": "https://www.jurnal.id/en/features/inventory-software/",
+   "barcode": "https://www.jurnal.id/en/features/inventory-software/",
+   "stok_minimum": "https://www.jurnal.id/en/features/inventory-software/",
+   "reorder_otomatis": "https://www.jurnal.id/en/features/inventory-software/",
+   "pos": "https://www.jurnal.id/en/integration/",
+   "bukti_potong": "https://www.jurnal.id/en/integration/",
+   "klaim_biaya": "https://www.jurnal.id/en/features/accounting-application/",
+   "ocr": "https://www.jurnal.id/en/features/accounting-application/",
+   "aset_tetap": "https://www.jurnal.id/en/features/accounting-application/",
+   "penyusutan_otomatis": "https://www.jurnal.id/en/features/accounting-application/",
+   "ppn": "https://www.jurnal.id/en/features/accounting-application/",
+   "pph_potput": "https://www.jurnal.id/en/features/accounting-application/",
+   "efaktur": "https://www.jurnal.id/en/features/accounting-application/",
+   "anggaran": "https://www.jurnal.id/en/features/accounting-application/",
+   "departemen": "https://www.jurnal.id/en/features/accounting-application/",
+   "multi_mata_uang": "https://www.jurnal.id/en/features/accounting-application/",
+   "android_ios": "https://www.jurnal.id/en/features/accounting-application/",
+   "asisten_ai": "https://www.jurnal.id/en/features/accounting-application/",
+   "backup": "https://www.jurnal.id/en/features/accounting-application/",
+   "notifikasi": "https://www.jurnal.id/en/features/accounting-application/",
+   "rekonsiliasi": "https://www.jurnal.id/en/features/cashflow-transaction/cashlink-bank/",
+   "bank_feed": "https://www.jurnal.id/en/features/cashflow-transaction/cashlink-bank/",
+   "web": "https://www.jurnal.id/en/features/cashflow-transaction/cashlink-bank/",
+   "lapor_pajak": "https://www.jurnal.id/en/features/tax-management-software/",
+   "multi_cabang": "https://www.jurnal.id/en/features/business-financial-reports/",
+   "konsolidasi": "https://www.jurnal.id/en/features/business-financial-reports/",
+   "lap_keuangan": "https://www.jurnal.id/en/features/business-financial-reports/",
+   "perbandingan_periode": "https://www.jurnal.id/en/features/business-financial-reports/",
+   "umur_piutang": "https://www.jurnal.id/en/features/business-financial-reports/",
+   "lap_penjualan": "https://www.jurnal.id/en/features/business-financial-reports/",
+   "lap_stok": "https://www.jurnal.id/en/features/business-financial-reports/",
+   "laporan_kustom": "https://www.jurnal.id/en/features/business-financial-reports/",
+   "ekspor_excel_pdf": "https://www.jurnal.id/en/features/business-financial-reports/",
+   "dasbor": "https://www.jurnal.id/en/features/financial-planning-analysis/",
+   "impor_data": "https://help-center.jurnal.id/hc/id/articles/4417498575513-Bagaimana-Cara-Mengimpor-Jurnal-Umum",
+   "transfer_bank": "https://help-center.jurnal.id/hc/id/articles/4444271533465-Bagaimana-Cara-Melakukan-Transfer-Uang",
+   "lampiran": "https://help-center.jurnal.id/hc/id/articles/4444271533465-Bagaimana-Cara-Melakukan-Transfer-Uang",
+   "saldo_awal": "https://help-center.jurnal.id/hc/id/articles/4416123562521-Bagaimana-Cara-Menginput-Saldo-Awal-Utang"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Faktur proforma dan faktur gabungan",
+    "keterangan": "Menagih di muka lewat proforma dan menyatukan beberapa faktur menjadi satu tagihan",
+    "sumber": "https://www.jurnal.id/en/features/online-invoice/"
+   },
+   {
+    "nama": "Retensi konstruksi",
+    "keterangan": "Mencatat nilai yang ditahan dan pelepasannya sampai proyek selesai",
+    "sumber": "https://www.jurnal.id/en/features/online-invoice/"
+   },
+   {
+    "nama": "Fulfillment gudang",
+    "keterangan": "Alur ambil, kemas, dan kirim beserta daftar kemas dan dasbor pengambilan",
+    "sumber": "https://www.jurnal.id/en/pricing-plans/"
+   },
+   {
+    "nama": "Lokasi rak/bin",
+    "keterangan": "Lokasi stok sampai tingkat baris, rak, dan bin",
+    "sumber": "https://www.jurnal.id/en/pricing-plans/"
+   },
+   {
+    "nama": "BOM bertingkat, work order, routing, standard costing",
+    "keterangan": "Produksi lanjutan dengan perakitan, pembongkaran, dan hasil lebih dari satu produk",
+    "sumber": "https://www.jurnal.id/en/pricing-plans/"
+   },
+   {
+    "nama": "HPP LIFO dan backdate costing",
+    "keterangan": "Selain rata-rata dan FIFO, ada LIFO dan hitung ulang HPP untuk transaksi mundur",
+    "sumber": "https://www.jurnal.id/en/features/inventory-software/"
+   },
+   {
+    "nama": "Profitabilitas produk",
+    "keterangan": "Laporan margin per produk",
+    "sumber": "https://www.jurnal.id/en/features/financial-planning-analysis/"
+   },
+   {
+    "nama": "Deteksi anomali dan rekonsiliasi berbasis AI",
+    "keterangan": "AI mencocokkan mutasi bank dan menandai transaksi janggal",
+    "sumber": "https://www.jurnal.id/en/features/accounting-application/"
+   },
+   {
+    "nama": "Peringatan melewati anggaran",
+    "keterangan": "Pemberitahuan ketika biaya mendekati atau melampaui anggaran",
+    "sumber": "https://www.jurnal.id/en/features/accounting-application/"
+   },
+   {
+    "nama": "Bayar pajak lewat ID Billing",
+    "keterangan": "Membuat kode billing DJP dan membayar lewat integrasi Klikpajak",
+    "sumber": "https://www.jurnal.id/en/features/tax-management-software/"
+   },
+   {
+    "nama": "Eliminasi antarperusahaan",
+    "keterangan": "Transaksi antarcabang/entitas dieliminasi saat konsolidasi",
+    "sumber": "https://www.jurnal.id/en/features/business-financial-reports/"
+   },
+   {
+    "nama": "Tanda tangan digital, HRIS, CRM, pembiayaan",
+    "keterangan": "Tersedia lewat produk Mekari lain (Sign, Talenta, Qontak, Capital), bukan modul Jurnal sendiri",
+    "sumber": "https://www.jurnal.id/en/pricing-plans/"
+   },
+   {
+    "nama": "Batas waktu akses pengguna",
+    "keterangan": "Akses pengguna dapat dibatasi untuk periode tertentu",
+    "sumber": "https://www.jurnal.id/en/features/custom-roles/"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.jurnal.id/en/pricing-plans/",
+   "https://www.jurnal.id/en/features/",
+   "https://www.jurnal.id/en/features/accounting-application/",
+   "https://www.jurnal.id/en/features/business-financial-reports/",
+   "https://www.jurnal.id/en/features/cashflow-transaction/cashlink-bank/",
+   "https://www.jurnal.id/en/features/online-invoice/",
+   "https://www.jurnal.id/en/features/expenses-management/",
+   "https://www.jurnal.id/en/features/inventory-software/",
+   "https://www.jurnal.id/en/features/tax-management-software/",
+   "https://www.jurnal.id/en/features/custom-roles/",
+   "https://www.jurnal.id/en/features/financial-planning-analysis/",
+   "https://www.jurnal.id/en/integration/",
+   "https://help-center.jurnal.id/hc/id/articles/43448083771161-Bagaimana-Cara-Melakukan-Tutup-Buku-New",
+   "https://help-center.jurnal.id/hc/id/articles/4417498575513-Bagaimana-Cara-Mengimpor-Jurnal-Umum",
+   "https://help-center.jurnal.id/hc/id/articles/4444271533465-Bagaimana-Cara-Melakukan-Transfer-Uang",
+   "https://help-center.jurnal.id/hc/id/articles/4416123562521-Bagaimana-Cara-Menginput-Saldo-Awal-Utang"
+  ],
+  "tidak_terbaca": [
+   "https://help-center.jurnal.id/hc/id/articles/4476647302169-Bagaimana-Cara-Melakukan-Import-Bank-Statement (belum dibaca: kuota pengambilan halaman habis)",
+   "https://help-center.jurnal.id/hc/id/articles/4415902693401-Bagaimana-Cara-Menjual-Aset (belum dibaca: kuota pengambilan halaman habis)",
+   "https://help-center.jurnal.id/hc/id/articles/14456485635865-Bagaimana-Cara-Mengkonversi-Multi-Satuan-Produk (belum dibaca: kuota pengambilan halaman habis)",
+   "https://help-center.jurnal.id/hc/id/articles/4442677173145-Istilah-dan-Bahasa (belum dibaca: kuota pengambilan halaman habis)",
+   "https://help-center.jurnal.id/hc/id/articles/4474558528921-Bagaimana-Cara-Membuat-Pemetaan-Kas (belum dibaca: kuota pengambilan halaman habis)"
+  ]
+ },
+ {
+  "nama": "Accurate Online",
+  "pemilik": "PT Cipta Piranti Sejahtera (CPSSoft)",
+  "situs": "https://accurate.id",
+  "segmen": "UKM sampai perusahaan besar; ritel, F&B, jasa, manufaktur, distributor, kontraktor, usaha banyak cabang",
+  "harga": [
+   {
+    "paket": "Paket dasar",
+    "harga": "Rp333.000/bulan",
+    "catatan": "Sudah termasuk PPN 11%; 1 data usaha dan 1 pengguna, tanpa batasan fitur; coba gratis 30 hari"
+   },
+   {
+    "paket": "Add-on Accurate Manufaktur",
+    "harga": "Rp2.220.000/bulan",
+    "catatan": "Modul produksi"
+   },
+   {
+    "paket": "Add-on Multi Cabang",
+    "harga": "Rp99.900/bulan",
+    "catatan": "Pantauan dan hak akses per cabang"
+   },
+   {
+    "paket": "Add-on Cost & Profit Center",
+    "harga": "Rp111.000/bulan",
+    "catatan": "Departemen/proyek dan laporan per kategori"
+   },
+   {
+    "paket": "Add-on Pengguna Back Office",
+    "harga": "Rp22.200/bulan",
+    "catatan": "Per akun tambahan"
+   },
+   {
+    "paket": "Add-on Accurate POS",
+    "harga": "Rp222.000/bulan",
+    "catatan": "Aplikasi kasir"
+   },
+   {
+    "paket": "Trade Portal (beta)",
+    "harga": "Gratis",
+    "catatan": "Pemesanan oleh agen/reseller"
+   }
+  ],
+  "sumber_harga": "https://accurate.id/harga/",
+  "platform": "Web (cloud); aplikasi seluler Android dan iOS lewat Accurate Lite; kasir Android lewat Accurate POS",
+  "fitur": {
+   "jurnal_umum": "https://accurate.id/online/fitur/buku-besar/",
+   "biaya": "https://accurate.id/online/fitur/buku-besar/",
+   "penggajian": "https://accurate.id/online/fitur/buku-besar/",
+   "anggaran": "https://accurate.id/online/fitur/buku-besar/",
+   "jurnal_berulang": "https://accurate.id/online/fitur/perusahaan/",
+   "audit_log": "https://accurate.id/online/fitur/perusahaan/",
+   "karyawan": "https://accurate.id/online/fitur/perusahaan/",
+   "multi_mata_uang": "https://accurate.id/online/fitur/perusahaan/",
+   "multi_cabang": "https://accurate.id/online/fitur/perusahaan/",
+   "notifikasi": "https://accurate.id/online/fitur/perusahaan/",
+   "tutup_buku": "https://help.accurate.id/product/accurate-online/fitur-aol/pengaturan/preferensi/cara-membuka-fitur-pembatasan/",
+   "saldo_awal": "https://help.accurate.id/product/accurate-online/memulai-aol/mengelola-data-usaha-baru/isi-data-awal/",
+   "batas_kredit": "https://help.accurate.id/product/accurate-online/memulai-aol/mengelola-data-usaha-baru/isi-data-awal/",
+   "batch_kedaluwarsa": "https://help.accurate.id/product/accurate-online/memulai-aol/mengelola-data-usaha-baru/isi-data-awal/",
+   "bundel": "https://help.accurate.id/product/accurate-online/memulai-aol/mengelola-data-usaha-baru/isi-data-awal/",
+   "barcode": "https://help.accurate.id/product/accurate-online/memulai-aol/mengelola-data-usaha-baru/isi-data-awal/",
+   "approval": "https://help.accurate.id/product/accurate-online/fitur-aol/pengaturan/preferensi/cara-mengaktifkan-pengaturan-persetujuan/",
+   "penawaran": "https://accurate.id/online/fitur/penjualan/",
+   "pesanan_jual": "https://accurate.id/online/fitur/penjualan/",
+   "surat_jalan": "https://accurate.id/online/fitur/penjualan/",
+   "faktur_jual": "https://accurate.id/online/fitur/penjualan/",
+   "retur_jual": "https://accurate.id/online/fitur/penjualan/",
+   "uang_muka_jual": "https://accurate.id/online/fitur/penjualan/",
+   "komisi_sales": "https://accurate.id/online/fitur/penjualan/",
+   "lap_penjualan": "https://accurate.id/online/fitur/penjualan/",
+   "termin": "https://help.accurate.id/product/accurate-online/fitur-aol/penjualan/faktur-penjualan/faktur-penjualan-cicilan",
+   "level_harga": "https://help.accurate.id/product/accurate-online/fitur-aol/penjualan/menerapkan-harga-grosir-penjualan",
+   "template_faktur": "https://accurate.id/akuntansi/memahami-fitur-accurate-online/",
+   "kas_kecil": "https://accurate.id/akuntansi/memahami-fitur-accurate-online/",
+   "ppn": "https://accurate.id/akuntansi/memahami-fitur-accurate-online/",
+   "pph_potput": "https://accurate.id/akuntansi/memahami-fitur-accurate-online/",
+   "multi_user": "https://accurate.id/akuntansi/memahami-fitur-accurate-online/",
+   "web": "https://accurate.id/akuntansi/memahami-fitur-accurate-online/",
+   "tautan_faktur": "https://help.accurate.id/product/accurate-online/fitur-aol/penjualan/faktur-penjualan/kirim-faktur-by-whatsapp/",
+   "kirim_wa": "https://help.accurate.id/product/accurate-online/fitur-aol/penjualan/faktur-penjualan/kirim-faktur-by-whatsapp/",
+   "portal_pelanggan": "https://accurate.id/online/fitur/",
+   "pos": "https://accurate.id/online/fitur/",
+   "bayar_online": "https://accurate.id/online/fitur/",
+   "kirim_email": "https://help.accurate.id/product/accurate-online/fitur-aol/pengaturan/preferensi/pengaturan-lain-lain",
+   "umur_piutang": "https://help.accurate.id/product/accurate-online/fitur-aol/pengaturan/preferensi/pengaturan-lain-lain",
+   "konsinyasi": "https://help.accurate.id/product/accurate-online/accurate-insight/mencatat-transaksi-konsinyasi-pihak-yang-menerima-titipan-barang/",
+   "marketplace": "https://accurate.id/online/fitur/smartlink-ecommerce/",
+   "permintaan_beli": "https://accurate.id/online/fitur/persediaan/",
+   "multi_gudang": "https://accurate.id/online/fitur/persediaan/",
+   "transfer_gudang": "https://accurate.id/online/fitur/persediaan/",
+   "stok_opname": "https://accurate.id/online/fitur/persediaan/",
+   "penyesuaian_stok": "https://accurate.id/online/fitur/persediaan/",
+   "multi_satuan": "https://accurate.id/online/fitur/persediaan/",
+   "stok_minimum": "https://accurate.id/online/fitur/persediaan/",
+   "produksi": "https://accurate.id/online/fitur/persediaan/",
+   "pesanan_beli": "https://accurate.id/online/fitur/pembelian/",
+   "penerimaan_barang": "https://accurate.id/online/fitur/pembelian/",
+   "faktur_beli": "https://accurate.id/online/fitur/pembelian/",
+   "retur_beli": "https://accurate.id/online/fitur/pembelian/",
+   "uang_muka_beli": "https://accurate.id/online/fitur/pembelian/",
+   "biaya_impor": "https://help.accurate.id/product/accurate-online/fitur-aol/pembelian/faktur-pembelian/alokasi-biaya-tambahan-ke-hpp",
+   "hpp_rata": "https://help.accurate.id/product/accurate-online/fitur-aol/persediaan/menghitung-fifo-average/",
+   "hpp_fifo": "https://help.accurate.id/product/accurate-online/fitur-aol/persediaan/menghitung-fifo-average/",
+   "nomor_seri": "https://help.accurate.id/product/accurate-online/fitur-aol/pengaturan/preferensi/cara-atur-fitur-dasar-di-accurate-online/",
+   "varian": "https://help.accurate.id/product/barang-dan-jasa/",
+   "transfer_bank": "https://accurate.id/online/fitur/kas-bank/",
+   "rekonsiliasi": "https://accurate.id/online/fitur/kas-bank/",
+   "impor_mutasi": "https://accurate.id/online/fitur/smartlink-ebanking/",
+   "bank_feed": "https://accurate.id/online/fitur/smartlink-ebanking/",
+   "giro": "https://help.accurate.id/product/tags/fitur-dasar/",
+   "dasbor": "https://help.accurate.id/product/tags/fitur-dasar/",
+   "aset_tetap": "https://accurate.id/online/fitur/aset-tetap/",
+   "penyusutan_otomatis": "https://accurate.id/online/fitur/aset-tetap/",
+   "pelepasan_aset": "https://accurate.id/online/fitur/aset-tetap/",
+   "penyusutan_fiskal": "https://accurate.id/online/fitur/aset-tetap/",
+   "efaktur": "https://accurate.id/online/fitur/smartlink-tax/",
+   "pph21": "https://help.accurate.id/product/accurate-online/fitur-aol/buku-besar/pencatatan-gaji/mencatat-beban-gaji-pph21/",
+   "bukti_potong": "https://help.accurate.id/product/accurate-online/fitur-aol/laporan/bukti-potong-pph-ps21/bukti-potong-pph21/",
+   "kasbon": "https://help.accurate.id/product/accurate-online/fitur-aol/buku-besar/pinjaman-karyawan/membuat-pinjaman-karyawan",
+   "proyek": "https://help.accurate.id/product/accurate-online/fitur-aol/perusahaan/menambahkan-data-departemen-dan-proyek/",
+   "departemen": "https://help.accurate.id/product/accurate-online/fitur-aol/perusahaan/menambahkan-data-departemen-dan-proyek/",
+   "hak_akses": "https://help.accurate.id/product/accurate-online/fitur-aol/pengaturan/akses-grup/cara-membuka-fitur-akses-grup/",
+   "lap_keuangan": "https://accurate.id/online/fitur/laporan-keuangan/",
+   "lap_stok": "https://accurate.id/online/fitur/laporan-keuangan/",
+   "rasio": "https://accurate.id/online/fitur/laporan-keuangan/",
+   "laporan_kustom": "https://accurate.id/online/fitur/laporan-keuangan/",
+   "ekspor_excel_pdf": "https://accurate.id/online/fitur/laporan-keuangan/",
+   "android_ios": "https://accurate.id/lite/",
+   "impor_data": "https://help.accurate.id/product/accurate-online/fitur-aol/persediaan/barang-dan-jasa/impor-data-barang-jasa",
+   "api": "https://accurate.id/api-integration/api-example/",
+   "kolom_kustom": "https://help.accurate.id/product/accurate-online/fitur-aol/pengaturan/preferensi/cara-mengatur-atribut-tambahan",
+   "asisten_ai": "https://help.accurate.id/product/accurate-online/fitur-aol/cara-menggunakan-ailita"
+  },
+  "fitur_lain": [
+   {
+    "nama": "e-Meterai",
+    "keterangan": "Membubuhkan meterai elektronik pada dokumen penjualan",
+    "sumber": "https://accurate.id/online/fitur/"
+   },
+   {
+    "nama": "Proyek kontraktor (beta)",
+    "keterangan": "RAB berjenjang, progres per pekerjaan, serta selisih rencana dan realisasi",
+    "sumber": "https://accurate.id/online/fitur/proyek-kontraktor/"
+   },
+   {
+    "nama": "Target penjualan",
+    "keterangan": "Target dikelompokkan per kategori",
+    "sumber": "https://accurate.id/online/fitur/penjualan/"
+   },
+   {
+    "nama": "Klaim dan harga pemasok",
+    "keterangan": "Daftar harga per pemasok yang terbawa ke PO, serta pencatatan klaim",
+    "sumber": "https://accurate.id/online/fitur/pembelian/"
+   },
+   {
+    "nama": "Perintah pembayaran",
+    "keterangan": "Dokumen instruksi bayar ke pemasok dengan pemantauan status",
+    "sumber": "https://accurate.id/online/fitur/pembelian/"
+   },
+   {
+    "nama": "Transfer dan monitor anggaran",
+    "keterangan": "Memindahkan anggaran antardepartemen/kategori dan membandingkannya dengan realisasi",
+    "sumber": "https://accurate.id/online/fitur/buku-besar/"
+   },
+   {
+    "nama": "Format PSAK 118",
+    "keterangan": "Laba rugi dan arus kas dengan klasifikasi akun PSAK 118",
+    "sumber": "https://accurate.id/online/fitur/laporan-keuangan/"
+   },
+   {
+    "nama": "Faktur proforma",
+    "keterangan": "Membuat faktur sementara sebelum tagihan resmi",
+    "sumber": "https://help.accurate.id/product/tags/fitur-dasar/"
+   },
+   {
+    "nama": "Pinjaman karyawan berbunga",
+    "keterangan": "Jadwal angsuran flat, efektif, atau anuitas dengan potong gaji",
+    "sumber": "https://help.accurate.id/product/accurate-online/fitur-aol/buku-besar/pinjaman-karyawan/membuat-pinjaman-karyawan"
+   },
+   {
+    "nama": "Email faktur pajak",
+    "keterangan": "Faktur pajak terkirim otomatis ke pelanggan",
+    "sumber": "https://accurate.id/online/fitur/smartlink-tax/"
+   },
+   {
+    "nama": "Autentikasi dua faktor",
+    "keterangan": "Login 2FA dan enkripsi data",
+    "sumber": "https://accurate.id/akuntansi/memahami-fitur-accurate-online/"
+   },
+   {
+    "nama": "Barang pengganti",
+    "keterangan": "Substitusi saat stok habis (artikel bantuan)",
+    "sumber": "https://help.accurate.id/product/barang-dan-jasa/"
+   },
+   {
+    "nama": "POS lengkap",
+    "keterangan": "Meja, layar dapur, pesan mandiri QR, QRIS, promo, transaksi luring yang disinkronkan",
+    "sumber": "https://accurate.id/pos/"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://accurate.id/harga/",
+   "https://accurate.id/online/",
+   "https://accurate.id/online/fitur/",
+   "https://accurate.id/online/fitur/penjualan/",
+   "https://accurate.id/online/fitur/pembelian/",
+   "https://accurate.id/online/fitur/persediaan/",
+   "https://accurate.id/online/fitur/perusahaan/",
+   "https://accurate.id/online/fitur/buku-besar/",
+   "https://accurate.id/online/fitur/kas-bank/",
+   "https://accurate.id/online/fitur/aset-tetap/",
+   "https://accurate.id/online/fitur/laporan-keuangan/",
+   "https://accurate.id/online/fitur/smartlink-tax/",
+   "https://accurate.id/online/fitur/smartlink-ebanking/",
+   "https://accurate.id/online/fitur/smartlink-epayment/",
+   "https://accurate.id/online/fitur/smartlink-ecommerce/",
+   "https://accurate.id/online/fitur/proyek-kontraktor/",
+   "https://accurate.id/pos/",
+   "https://accurate.id/akuntansi/accurate-online-dan-jurnal",
+   "https://accurate.id/akuntansi/memahami-fitur-accurate-online/",
+   "https://accurate.id/api-integration/api-example/",
+   "https://help.accurate.id/product/tags/fitur-dasar/",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/pengaturan/preferensi/cara-atur-fitur-dasar-di-accurate-online/",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/pengaturan/preferensi/cara-membuka-fitur-pembatasan/",
+   "https://help.accurate.id/product/accurate-online/memulai-aol/mengelola-data-usaha-baru/isi-data-awal/",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/pengaturan/preferensi/cara-mengaktifkan-pengaturan-persetujuan/",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/laporan/bukti-potong-pph-ps21/bukti-potong-pph21/",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/persediaan/menghitung-fifo-average/",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/pengaturan/akses-grup/cara-membuka-fitur-akses-grup/",
+   "https://help.accurate.id/product/barang-dan-jasa/",
+   "https://help.accurate.id/product/preferensi/",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/penjualan/menerapkan-harga-grosir-penjualan",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/pengaturan/preferensi/pengaturan-lain-lain",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/pembelian/faktur-pembelian/alokasi-biaya-tambahan-ke-hpp",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/buku-besar/pinjaman-karyawan/membuat-pinjaman-karyawan",
+   "https://help.accurate.id/product/accurate-online/accurate-insight/mencatat-transaksi-konsinyasi-pihak-yang-menerima-titipan-barang/",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/penjualan/faktur-penjualan/faktur-penjualan-cicilan",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/perusahaan/menambahkan-data-departemen-dan-proyek/",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/penjualan/faktur-penjualan/kirim-faktur-by-whatsapp/",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/laporan/daftar-laporan/umur-piutang/",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/buku-besar/pencatatan-gaji/mencatat-beban-gaji-pph21/",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/cara-menggunakan-ailita",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/pengaturan/preferensi/cara-mengatur-atribut-tambahan",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/persediaan/barang-dan-jasa/impor-data-barang-jasa",
+   "https://accurate.id/tentang-accurate/",
+   "https://accurate.id/lite/"
+  ],
+  "tidak_terbaca": [
+   "https://accurate.id/online/fitur/trade-portal/ (galat server)",
+   "https://help.accurate.id/product/accurate-online/memulai-aol/buat-data-usaha-baru/ (isi kosong)",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/perusahaan/proses-akhir-bulan/mengenal-fitur-proses-akhir-bulan/ (belum dibaca: kuota pengambilan halaman habis)",
+   "https://help.accurate.id/product/accurate-online/fitur-aol/pengaturan/desain-cetakan/cara-cetak-sisa-piutang-di-faktur-penjualan/ (belum dibaca: kuota pengambilan halaman habis)"
+  ]
+ },
+ {
+  "nama": "Accurate Lite",
+  "pemilik": "PT Cipta Piranti Sejahtera (CPSSoft)",
+  "situs": "https://accurate.id/lite/",
+  "segmen": "Pemilik UKM yang memantau dan mencatat usaha dari ponsel; pelengkap Accurate Online (bukan edisi desktop)",
+  "harga": [
+   {
+    "paket": "Termasuk langganan Accurate",
+    "harga": "Rp333.000/bulan",
+    "catatan": "Tidak ada biaya terpisah; sudah termasuk PPN 11%, 1 data usaha, 1 pengguna; tambahan sama dengan Accurate Online"
+   }
+  ],
+  "sumber_harga": "https://accurate.id/lite/harga/",
+  "platform": "Android dan iOS (FAQ di halaman harga masih menulis Android saja); perlu internet",
+  "fitur": {
+   "faktur_jual": "https://accurate.id/lite/",
+   "kirim_wa": "https://accurate.id/lite/",
+   "kirim_email": "https://accurate.id/lite/",
+   "umur_piutang": "https://accurate.id/lite/",
+   "barcode": "https://accurate.id/lite/",
+   "multi_satuan": "https://accurate.id/lite/",
+   "multi_gudang": "https://accurate.id/lite/",
+   "lap_keuangan": "https://accurate.id/lite/",
+   "lap_penjualan": "https://accurate.id/lite/",
+   "biaya": "https://accurate.id/lite/",
+   "lampiran": "https://accurate.id/lite/",
+   "multi_cabang": "https://accurate.id/lite/",
+   "android_ios": "https://accurate.id/lite/",
+   "dasbor": "https://accurate.id/lite/fitur/",
+   "faktur_beli": "https://accurate.id/lite/fitur/",
+   "pos": "https://accurate.id/lite/fitur/",
+   "hak_akses": "https://accurate.id/lite/fitur/",
+   "bundel": "https://help.accurate.id/product/tags/fitur-dasar/",
+   "multi_perusahaan": "https://help.accurate.id/product/tags/fitur-dasar/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Data menyatu dengan Accurate Online",
+    "keterangan": "Transaksi dari ponsel masuk ke data usaha yang sama",
+    "sumber": "https://accurate.id/lite/"
+   },
+   {
+    "nama": "Cetak faktur dari ponsel",
+    "keterangan": "Membuat dan mencetak faktur langsung dari aplikasi",
+    "sumber": "https://accurate.id/lite/"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://accurate.id/lite/",
+   "https://accurate.id/lite/fitur/",
+   "https://accurate.id/lite/harga/",
+   "https://help.accurate.id/product/tags/fitur-dasar/"
+  ],
+  "tidak_terbaca": []
+ },
+ {
+  "nama": "Accurate Desktop (Accurate 5)",
+  "pemilik": "PT Cipta Piranti Sejahtera (CPSSoft)",
+  "situs": "https://cpssoft.com/produk/accuratedesktop/",
+  "segmen": "Usaha yang ingin beli putus dan bekerja luring: dagang/jasa (Standard), distributor/kontraktor (Deluxe), pabrik (Enterprise)",
+  "harga": [
+   {
+    "paket": "Standard",
+    "harga": "Rp9 juta sekali bayar",
+    "catatan": "2 lisensi"
+   },
+   {
+    "paket": "Deluxe",
+    "harga": "Rp12 juta sekali bayar",
+    "catatan": "2 lisensi; tambah modul proyek"
+   },
+   {
+    "paket": "Enterprise",
+    "harga": "Rp35 juta sekali bayar",
+    "catatan": "5 lisensi; modul proyek dan manufaktur"
+   },
+   {
+    "paket": "Lisensi tambahan",
+    "harga": "Rp3 juta/lisensi",
+    "catatan": "Halaman lain menyebut pemutakhiran versi atau dukungan teknis dapat dikenai biaya"
+   }
+  ],
+  "sumber_harga": "https://cpssoft.com/produk/accuratedesktop/",
+  "platform": "Desktop luring (instal di komputer/server lokal, multi-pengguna lewat jaringan lokal)",
+  "fitur": {
+   "faktur_jual": "https://cpssoft.com/produk/accuratedesktop/",
+   "template_faktur": "https://cpssoft.com/produk/accuratedesktop/",
+   "termin": "https://cpssoft.com/produk/accuratedesktop/",
+   "hpp_rata": "https://cpssoft.com/produk/accuratedesktop/",
+   "hpp_fifo": "https://cpssoft.com/produk/accuratedesktop/",
+   "batch_kedaluwarsa": "https://cpssoft.com/produk/accuratedesktop/",
+   "nomor_seri": "https://cpssoft.com/produk/accuratedesktop/",
+   "multi_gudang": "https://cpssoft.com/produk/accuratedesktop/",
+   "produksi": "https://cpssoft.com/produk/accuratedesktop/",
+   "rekonsiliasi": "https://cpssoft.com/produk/accuratedesktop/",
+   "efaktur": "https://cpssoft.com/produk/accuratedesktop/",
+   "bukti_potong": "https://cpssoft.com/produk/accuratedesktop/",
+   "pph_potput": "https://cpssoft.com/produk/accuratedesktop/",
+   "proyek": "https://cpssoft.com/produk/accuratedesktop/",
+   "departemen": "https://cpssoft.com/produk/accuratedesktop/",
+   "multi_mata_uang": "https://cpssoft.com/produk/accuratedesktop/",
+   "multi_user": "https://cpssoft.com/produk/accuratedesktop/",
+   "laporan_kustom": "https://cpssoft.com/produk/accuratedesktop/",
+   "desktop_offline": "https://accurate.id/akuntansi/accurate-online-vs-accurate-desktop/",
+   "aset_tetap": "https://accurate.id/akuntansi/accurate-online-vs-accurate-desktop/",
+   "multi_cabang": "https://accurate.id/akuntansi/accurate-online-vs-accurate-desktop/",
+   "faktur_beli": "https://accurate.id/akuntansi/accurate-online-vs-accurate-desktop/",
+   "lap_keuangan": "https://accurate.id/akuntansi/accurate-online-vs-accurate-desktop/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "RAB dan analisa harga pekerjaan",
+    "keterangan": "Anggaran biaya dan pemakaian bahan per proyek, sampai formulir penyelesaian (Deluxe ke atas)",
+    "sumber": "https://cpssoft.com/produk/accuratedesktop/"
+   },
+   {
+    "nama": "Varian biaya produksi otomatis",
+    "keterangan": "Selisih biaya produksi dan barang setengah jadi dihitung sistem (Enterprise)",
+    "sumber": "https://cpssoft.com/produk/accuratedesktop/"
+   },
+   {
+    "nama": "Ekspor ke e-SPT dan OnlinePajak",
+    "keterangan": "Selain e-Faktur, data dapat diekspor ke dua tujuan ini",
+    "sumber": "https://cpssoft.com/produk/accuratedesktop/"
+   },
+   {
+    "nama": "Lisensi tanpa batas waktu",
+    "keterangan": "Beli putus, data tersimpan di perangkat sendiri",
+    "sumber": "https://accurate.id/akuntansi/accurate-online-vs-accurate-desktop/"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://cpssoft.com/produk/accuratedesktop/",
+   "https://accurate.id/akuntansi/accurate-online-vs-accurate-desktop/",
+   "https://accurate.id/akuntansi/apa-itu-accurate/"
+  ],
+  "tidak_terbaca": []
+ },
+ {
+  "nama": "Kledo",
+  "pemilik": "PT Kledo Berhati Nyaman",
+  "situs": "https://kledo.com/",
+  "segmen": "UMKM dan usaha menengah Indonesia lintas industri",
+  "harga": [
+   {
+    "paket": "Free",
+    "harga": "Rp0",
+    "catatan": "1 pengguna, 10 laporan, 1.000 faktur/bulan, 1.000 produk; tanpa pelacakan stok"
+   },
+   {
+    "paket": "Pro",
+    "harga": "Rp159.900/bulan",
+    "catatan": "Tarif langganan tahunan, belum PPN; tarif lebih tinggi Rp246.000/bulan (dibaca sebagai tarif bulanan). 3 pengguna, 1 gudang, 50 laporan"
+   },
+   {
+    "paket": "Elite",
+    "harga": "Rp279.900/bulan",
+    "catatan": "Tarif langganan tahunan, belum PPN; tarif lebih tinggi Rp430.615/bulan. 5 pengguna, 10 gudang, FIFO, varian, manufaktur sederhana"
+   },
+   {
+    "paket": "Champion",
+    "harga": "Rp399.900/bulan",
+    "catatan": "Tarif langganan tahunan, belum PPN; tarif lebih tinggi Rp615.231/bulan. 7 pengguna, 20 gudang, multi mata uang, anggaran, approval, konsolidasi"
+   },
+   {
+    "paket": "Add-on pengguna / gudang",
+    "harga": "Rp69.900 / Rp29.900",
+    "catatan": "Per tambahan"
+   },
+   {
+    "paket": "Add-on template faktur kustom",
+    "harga": "Rp349.900",
+    "catatan": "Mulai paket Elite"
+   },
+   {
+    "paket": "Add-on faktur / produk",
+    "harga": "Rp99.900 per 5.000 faktur / Rp39.900 per 1.000 produk",
+    "catatan": ""
+   },
+   {
+    "paket": "Add-on marketplace",
+    "harga": "Rp49.900",
+    "catatan": "2 koneksi pertama gratis"
+   },
+   {
+    "paket": "Add-on payroll dan absensi",
+    "harga": "Rp6.900 per karyawan",
+    "catatan": "Halaman versi Inggris menulis Rp4.900"
+   },
+   {
+    "paket": "Add-on e-Meterai / saldo WhatsApp",
+    "harga": "Rp10.000 / Rp29.900",
+    "catatan": ""
+   }
+  ],
+  "sumber_harga": "https://kledo.com/harga/",
+  "platform": "Web, Android, iOS (situs juga menyebut dapat dipakai di Windows dan Mac); POS dapat berjalan luring",
+  "fitur": {
+   "jurnal_umum": "https://kledo.com/video/",
+   "batas_kredit": "https://kledo.com/video/",
+   "retur_beli": "https://kledo.com/video/",
+   "jurnal_berulang": "https://kledo.com/detail-faq/cara-membuat-transaksi-jurnal-umum-berulang/",
+   "tutup_buku": "https://kledo.com/cara-mengatur-tanggal-penguncian/",
+   "saldo_awal": "https://kledo.com/detail-faq/apa-fungsi-tanggal-konversi/",
+   "approval": "https://kledo.com/en/pricing-plan/",
+   "audit_log": "https://kledo.com/en/pricing-plan/",
+   "lampiran": "https://kledo.com/en/pricing-plan/",
+   "penawaran": "https://kledo.com/en/pricing-plan/",
+   "pesanan_jual": "https://kledo.com/en/pricing-plan/",
+   "surat_jalan": "https://kledo.com/en/pricing-plan/",
+   "faktur_jual": "https://kledo.com/en/pricing-plan/",
+   "retur_jual": "https://kledo.com/en/pricing-plan/",
+   "faktur_berulang": "https://kledo.com/en/pricing-plan/",
+   "level_harga": "https://kledo.com/en/pricing-plan/",
+   "komisi_sales": "https://kledo.com/en/pricing-plan/",
+   "template_faktur": "https://kledo.com/en/pricing-plan/",
+   "marketplace": "https://kledo.com/en/pricing-plan/",
+   "penerimaan_barang": "https://kledo.com/en/pricing-plan/",
+   "hpp_rata": "https://kledo.com/en/pricing-plan/",
+   "hpp_fifo": "https://kledo.com/en/pricing-plan/",
+   "multi_satuan": "https://kledo.com/en/pricing-plan/",
+   "varian": "https://kledo.com/en/pricing-plan/",
+   "bundel": "https://kledo.com/en/pricing-plan/",
+   "produksi": "https://kledo.com/en/pricing-plan/",
+   "transfer_bank": "https://kledo.com/en/pricing-plan/",
+   "ppn": "https://kledo.com/en/pricing-plan/",
+   "anggaran": "https://kledo.com/en/pricing-plan/",
+   "proyek": "https://kledo.com/en/pricing-plan/",
+   "departemen": "https://kledo.com/en/pricing-plan/",
+   "multi_mata_uang": "https://kledo.com/en/pricing-plan/",
+   "multi_cabang": "https://kledo.com/en/pricing-plan/",
+   "konsolidasi": "https://kledo.com/en/pricing-plan/",
+   "multi_user": "https://kledo.com/en/pricing-plan/",
+   "hak_akses": "https://kledo.com/en/pricing-plan/",
+   "ekspor_excel_pdf": "https://kledo.com/en/pricing-plan/",
+   "api": "https://kledo.com/en/pricing-plan/",
+   "termin": "https://kledo.com/invoices/",
+   "pengingat_tagihan": "https://kledo.com/invoices/",
+   "kirim_wa": "https://kledo.com/invoices/",
+   "kirim_email": "https://kledo.com/invoices/",
+   "impor_data": "https://kledo.com/invoices/",
+   "bayar_online": "https://kledo.com/system-integrations/",
+   "konsinyasi": "https://kledo.com/konsinyasi/",
+   "web": "https://kledo.com/konsinyasi/",
+   "android_ios": "https://kledo.com/konsinyasi/",
+   "pos": "https://kledo.com/en/point-of-sale/",
+   "pesanan_beli": "https://kledo.com/purchasing-features/",
+   "faktur_beli": "https://kledo.com/purchasing-features/",
+   "pph_potput": "https://kledo.com/purchasing-features/",
+   "biaya": "https://kledo.com/cost-accounting/",
+   "multi_gudang": "https://kledo.com/inventory-management/",
+   "transfer_gudang": "https://kledo.com/inventory-management/",
+   "stok_opname": "https://kledo.com/inventory-management/",
+   "penyesuaian_stok": "https://kledo.com/inventory-management/",
+   "stok_minimum": "https://kledo.com/inventory-management/",
+   "batch_kedaluwarsa": "https://kledo.com/perbandingan-software-akuntansi/",
+   "nomor_seri": "https://kledo.com/perbandingan-software-akuntansi/",
+   "barcode": "https://kledo.com/perbandingan-software-akuntansi/",
+   "karyawan": "https://kledo.com/perbandingan-software-akuntansi/",
+   "absensi": "https://kledo.com/perbandingan-software-akuntansi/",
+   "penggajian": "https://kledo.com/perbandingan-software-akuntansi/",
+   "pph21": "https://kledo.com/perbandingan-software-akuntansi/",
+   "bpjs": "https://kledo.com/perbandingan-software-akuntansi/",
+   "multi_perusahaan": "https://kledo.com/perbandingan-software-akuntansi/",
+   "kolom_kustom": "https://kledo.com/perbandingan-software-akuntansi/",
+   "backup": "https://kledo.com/perbandingan-software-akuntansi/",
+   "rekonsiliasi": "https://kledo.com/accounting/",
+   "impor_mutasi": "https://kledo.com/blog/rekonsiliasi-otomatis/",
+   "bank_feed": "https://kledo.com/blog/rekonsiliasi-otomatis/",
+   "aset_tetap": "https://kledo.com/asset/",
+   "penyusutan_otomatis": "https://kledo.com/asset/",
+   "pelepasan_aset": "https://kledo.com/asset/",
+   "efaktur": "https://kledo.com/detail-faq/apakah-bisa-terintegrasi-otomatis-dengan-coretax/",
+   "lap_keuangan": "https://kledo.com/financial-report/",
+   "umur_piutang": "https://kledo.com/financial-report/",
+   "lap_penjualan": "https://kledo.com/financial-report/",
+   "lap_stok": "https://kledo.com/financial-report/",
+   "dasbor": "https://kledo.com/financial-report/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "e-Meterai",
+    "keterangan": "Meterai elektronik Peruri pada faktur",
+    "sumber": "https://kledo.com/system-integrations/"
+   },
+   {
+    "nama": "Laporan format PSAK 118",
+    "keterangan": "Laba rugi dan arus kas mengikuti PSAK 118",
+    "sumber": "https://kledo.com/accounting/"
+   },
+   {
+    "nama": "Poin dan keanggotaan pelanggan",
+    "keterangan": "Mengelola member, poin, dan loyalitas",
+    "sumber": "https://kledo.com/perbandingan-software-akuntansi/"
+   },
+   {
+    "nama": "Faktur proforma dan gabung faktur",
+    "keterangan": "Tersedia di paket Champion",
+    "sumber": "https://kledo.com/en/pricing-plan/"
+   },
+   {
+    "nama": "White label dan SSO",
+    "keterangan": "Merek sendiri serta login tunggal, paket Champion",
+    "sumber": "https://kledo.com/en/pricing-plan/"
+   },
+   {
+    "nama": "Hak akses per gudang, produk, dan faktur",
+    "keterangan": "Pembatasan per pengguna sampai tingkat data",
+    "sumber": "https://kledo.com/en/pricing-plan/"
+   },
+   {
+    "nama": "Diskon per kontak dan produk",
+    "keterangan": "Aturan diskon menurut periode, produk, atau pelanggan",
+    "sumber": "https://kledo.com/inventory-management/"
+   },
+   {
+    "nama": "Konektor Power BI, Slack, Discord, WooCommerce, Shopify",
+    "keterangan": "Integrasi siap pakai di luar marketplace lokal",
+    "sumber": "https://kledo.com/system-integrations/"
+   },
+   {
+    "nama": "Rencana produksi",
+    "keterangan": "Daftar produksi dengan urutan prioritas yang bisa digeser",
+    "sumber": "https://kledo.com/fitur-kledo/page/9/"
+   },
+   {
+    "nama": "Tempel gambar ke lampiran",
+    "keterangan": "Gambar dari clipboard bisa langsung dijadikan lampiran transaksi",
+    "sumber": "https://kledo.com/fitur-kledo/page/9/"
+   },
+   {
+    "nama": "Profitabilitas per faktur, produk, pelanggan",
+    "keterangan": "Laporan margin di beberapa sudut pandang",
+    "sumber": "https://kledo.com/financial-report/"
+   },
+   {
+    "nama": "POS gratis yang bisa luring",
+    "keterangan": "Kasir dengan shift, banyak toko, dan sinkron saat daring kembali",
+    "sumber": "https://kledo.com/en/point-of-sale/"
+   },
+   {
+    "nama": "Celah: Coretax belum otomatis",
+    "keterangan": "Hanya ekspor XML yang diunggah manual ke Coretax",
+    "sumber": "https://kledo.com/detail-faq/apakah-bisa-terintegrasi-otomatis-dengan-coretax/"
+   },
+   {
+    "nama": "Celah: cetak bukti potong belum ada",
+    "keterangan": "FAQ resmi menyatakan belum bisa",
+    "sumber": "https://kledo.com/detail-faq/apakah-tersedia-fitur-cetak-bukti-potong-pajak/"
+   },
+   {
+    "nama": "Celah: termin proyek, RAB, dan retensi belum khusus",
+    "keterangan": "Diakui di FAQ halaman kontraktor; penagihan bertahap memakai faktur per tahap",
+    "sumber": "https://kledo.com/contractors/"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://kledo.com/en/pricing-plan/",
+   "https://kledo.com/harga/",
+   "https://kledo.com/feature/",
+   "https://kledo.com/accounting/",
+   "https://kledo.com/invoices/",
+   "https://kledo.com/purchasing-features/",
+   "https://kledo.com/inventory-management/",
+   "https://kledo.com/financial-report/",
+   "https://kledo.com/cost-accounting/",
+   "https://kledo.com/asset/",
+   "https://kledo.com/payroll-system/",
+   "https://kledo.com/system-integrations/",
+   "https://kledo.com/perbandingan-software-akuntansi/",
+   "https://kledo.com/konsinyasi/",
+   "https://kledo.com/video/",
+   "https://kledo.com/cara-mengatur-tanggal-penguncian/",
+   "https://kledo.com/detail-faq/cara-membuat-transaksi-jurnal-umum-berulang/",
+   "https://kledo.com/detail-faq/apa-fungsi-tanggal-konversi/",
+   "https://kledo.com/detail-faq/apakah-bisa-terintegrasi-otomatis-dengan-coretax/",
+   "https://kledo.com/detail-faq/apakah-tersedia-fitur-cetak-bukti-potong-pajak/",
+   "https://kledo.com/blog/rekonsiliasi-otomatis/",
+   "https://kledo.com/laporan-detil-klaim-biaya/",
+   "https://kledo.com/contractors/",
+   "https://kledo.com/en/point-of-sale/",
+   "https://kledo.com/faktur/",
+   "https://kledo.com/fitur-kledo/page/5/",
+   "https://kledo.com/fitur-kledo/page/9/",
+   "https://kledo.com/about-kledo/"
+  ],
+  "tidak_terbaca": [
+   "https://kledo.com/hr-system/ (belum dibaca: kuota pengambilan halaman habis)",
+   "https://kledo.com/en/gajihub-integrations/ (belum dibaca: kuota pengambilan halaman habis)",
+   "https://kledo.com/laporan/ (belum dibaca: kuota pengambilan halaman habis)",
+   "https://kledo.com/distribution-management/ (belum dibaca: kuota pengambilan halaman habis)",
+   "https://kledo.com/en/restapi-integrations/ (belum dibaca: kuota pengambilan halaman habis)",
+   "https://kledo.com/en/payment-gateway-integrations/ (belum dibaca: kuota pengambilan halaman habis)"
+  ]
+ },
+ {
+  "nama": "Zahir Online",
+  "pemilik": "PT Zahir Internasional",
+  "situs": "https://www.zahironline.com/",
+  "segmen": "Usaha kecil sampai perusahaan menengah-besar (tersedia versi ERP/server sendiri); dagang, kontraktor, ritel, manufaktur, nirlaba, jasa",
+  "harga": [
+   {
+    "paket": "Small Business",
+    "harga": "Rp150.000/bulan",
+    "catatan": "Termasuk PPN, langganan 1 tahun, 1 pengguna"
+   },
+   {
+    "paket": "Professional",
+    "harga": "Rp878.750/bulan",
+    "catatan": "Termasuk PPN, langganan 1 tahun, 3 pengguna"
+   },
+   {
+    "paket": "Enterprise",
+    "harga": "Rp1.500.000/bulan",
+    "catatan": "Termasuk PPN, langganan 1 tahun, 5 pengguna; tambah anggaran dan impor transaksi"
+   },
+   {
+    "paket": "ERP Cloud",
+    "harga": "Rp150 juta/tahun",
+    "catatan": "Termasuk PPN, 10 pengguna, server khusus dan implementasi. Halaman zahiraccounting.com menulis ZahirERP Rp17 juta/tahun untuk 5 pengguna"
+   },
+   {
+    "paket": "Add-on Zahir HR",
+    "harga": "Rp2 juta/tahun untuk 10 karyawan",
+    "catatan": "Payroll dan absensi"
+   },
+   {
+    "paket": "Catatan",
+    "harga": "Harga antarhalaman resmi berbeda",
+    "catatan": "Halaman lain mencantumkan Simply Rp108.900, Essential Rp641.000, Professional Rp870.000 per bulan (https://zahiraccounting.com/id/harga-zahir-3d/); konfirmasi ke penjual"
+   }
+  ],
+  "sumber_harga": "https://www.zahironline.com/harga-produk/",
+  "platform": "Web (cloud), Android, iOS; opsi pasang di server sendiri",
+  "fitur": {
+   "jurnal_umum": "https://www.zahironline.com/fitur-lainnya/",
+   "jurnal_berulang": "https://www.zahironline.com/harga-produk/",
+   "penggajian": "https://www.zahironline.com/harga-produk/",
+   "absensi": "https://www.zahironline.com/harga-produk/",
+   "anggaran": "https://www.zahironline.com/harga-produk/",
+   "multi_mata_uang": "https://www.zahironline.com/harga-produk/",
+   "multi_user": "https://www.zahironline.com/harga-produk/",
+   "impor_data": "https://www.zahironline.com/harga-produk/",
+   "api": "https://www.zahironline.com/harga-produk/",
+   "audit_log": "https://www.zahironline.com/laporan-keuangan/",
+   "hak_akses": "https://www.zahironline.com/laporan-keuangan/",
+   "lap_keuangan": "https://www.zahironline.com/laporan-keuangan/",
+   "approval": "https://zahiraccounting.com/id/semua-produk",
+   "level_harga": "https://zahiraccounting.com/id/semua-produk",
+   "pos": "https://zahiraccounting.com/id/semua-produk",
+   "hpp_rata": "https://zahiraccounting.com/id/semua-produk",
+   "multi_satuan": "https://zahiraccounting.com/id/semua-produk",
+   "kolom_kustom": "https://zahiraccounting.com/id/semua-produk",
+   "lap_penjualan": "https://zahiraccounting.com/id/semua-produk",
+   "penawaran": "https://www.zahironline.com/invoice-faktur/",
+   "pesanan_jual": "https://www.zahironline.com/invoice-faktur/",
+   "surat_jalan": "https://www.zahironline.com/invoice-faktur/",
+   "faktur_jual": "https://www.zahironline.com/invoice-faktur/",
+   "retur_jual": "https://www.zahironline.com/invoice-faktur/",
+   "template_faktur": "https://www.zahironline.com/invoice-faktur/",
+   "pengingat_tagihan": "https://www.zahironline.com/invoice-faktur/",
+   "permintaan_beli": "https://www.zahironline.com/invoice-faktur/",
+   "pesanan_beli": "https://www.zahironline.com/invoice-faktur/",
+   "penerimaan_barang": "https://www.zahironline.com/invoice-faktur/",
+   "faktur_beli": "https://www.zahironline.com/invoice-faktur/",
+   "retur_beli": "https://www.zahironline.com/invoice-faktur/",
+   "uang_muka_jual": "https://www.zahironline.com/kas-bank/",
+   "uang_muka_beli": "https://www.zahironline.com/kas-bank/",
+   "biaya": "https://www.zahironline.com/kas-bank/",
+   "transfer_bank": "https://www.zahironline.com/kas-bank/",
+   "rekonsiliasi": "https://www.zahironline.com/kas-bank/",
+   "giro": "https://www.zahironline.com/kas-bank/",
+   "kirim_wa": "https://zahiraccounting.com/id/zahir-accounting-online/",
+   "kirim_email": "https://zahiraccounting.com/id/zahir-accounting-online/",
+   "multi_cabang": "https://zahiraccounting.com/id/zahir-accounting-online/",
+   "android_ios": "https://zahiraccounting.com/id/zahir-accounting-online/",
+   "laporan_kustom": "https://zahiraccounting.com/id/zahir-accounting-online/",
+   "konsinyasi": "https://www.zahironline.com/produk-inventory/",
+   "transfer_gudang": "https://www.zahironline.com/produk-inventory/",
+   "stok_opname": "https://www.zahironline.com/produk-inventory/",
+   "penyesuaian_stok": "https://www.zahironline.com/produk-inventory/",
+   "batch_kedaluwarsa": "https://www.zahironline.com/produk-inventory/",
+   "nomor_seri": "https://www.zahironline.com/produk-inventory/",
+   "produksi": "https://www.zahironline.com/produk-inventory/",
+   "lap_stok": "https://www.zahironline.com/produk-inventory/",
+   "marketplace": "https://www.zahironline.com/fitur-lengkap/",
+   "multi_gudang": "https://www.zahironline.com/fitur-lengkap/",
+   "aset_tetap": "https://www.zahironline.com/fitur-lengkap/",
+   "penyusutan_otomatis": "https://www.zahironline.com/fitur-lengkap/",
+   "proyek": "https://www.zahironline.com/fitur-lengkap/",
+   "departemen": "https://www.zahironline.com/fitur-lengkap/",
+   "ekspor_excel_pdf": "https://www.zahironline.com/fitur-lengkap/",
+   "notifikasi": "https://www.zahironline.com/fitur-lengkap/",
+   "perbandingan_periode": "https://www.zahironline.com/dashboard/",
+   "rasio": "https://www.zahironline.com/dashboard/",
+   "dasbor": "https://www.zahironline.com/dashboard/",
+   "web": "https://zahiraccounting.com/id/produk/zahir-online/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Permintaan penawaran ke pemasok (RFQ)",
+    "keterangan": "Membandingkan harga beberapa pemasok sebelum PO",
+    "sumber": "https://www.zahironline.com/invoice-faktur/"
+   },
+   {
+    "nama": "Laporan bisa diklik",
+    "keterangan": "Menelusuri angka laporan sampai buku besar dan jurnal",
+    "sumber": "https://www.zahironline.com/fitur-lengkap/"
+   },
+   {
+    "nama": "Alias nama akun",
+    "keterangan": "Satu akun dapat memakai nama lain di laporan",
+    "sumber": "https://www.zahironline.com/fitur-lengkap/"
+   },
+   {
+    "nama": "Anggaran per proyek dan departemen",
+    "keterangan": "Anggaran pendapatan dan biaya; tersedia di paket tertentu",
+    "sumber": "https://www.zahironline.com/harga-produk/"
+   },
+   {
+    "nama": "Pengembalian lebih bayar",
+    "keterangan": "Mencatat kelebihan bayar pelanggan maupun ke pemasok",
+    "sumber": "https://www.zahironline.com/invoice-faktur/"
+   },
+   {
+    "nama": "Katalog produk otomatis",
+    "keterangan": "Katalog dibentuk dari data barang",
+    "sumber": "https://www.zahironline.com/produk-inventory/"
+   },
+   {
+    "nama": "Amortisasi biaya dan pendapatan",
+    "keterangan": "Pengakuan bertahap/akrual",
+    "sumber": "https://zahiraccounting.com/id/semua-produk"
+   },
+   {
+    "nama": "Rencana produksi dan daftar kemas",
+    "keterangan": "Formula, rencana produksi, transit barang, dan packing list",
+    "sumber": "https://zahiraccounting.com/id/semua-produk"
+   },
+   {
+    "nama": "Batas paket Small Business",
+    "keterangan": "Dibatasi jumlah produk, transaksi, dan omzet kecuali dibuka berbayar",
+    "sumber": "https://zahiraccounting.com/id/semua-produk"
+   },
+   {
+    "nama": "On-premise",
+    "keterangan": "Dapat dipasang di server pelanggan dan diakses tanpa internet",
+    "sumber": "https://zahiraccounting.com/id/produk/zahir-online/"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.zahironline.com/harga-produk/",
+   "https://www.zahironline.com/fitur-lengkap/",
+   "https://www.zahironline.com/fitur-lainnya/",
+   "https://www.zahironline.com/akuntansi/",
+   "https://www.zahironline.com/laporan-keuangan/",
+   "https://www.zahironline.com/kas-bank/",
+   "https://www.zahironline.com/invoice-faktur/",
+   "https://www.zahironline.com/produk-inventory/",
+   "https://www.zahironline.com/dashboard/",
+   "https://zahiraccounting.com/id/zahir-accounting-online/",
+   "https://zahiraccounting.com/id/produk/zahir-online/",
+   "https://zahiraccounting.com/id/semua-produk",
+   "https://zahiraccounting.com/id/harga-zahir-3d/"
+  ],
+  "tidak_terbaca": [
+   "https://help.zahironline.com/portal/id/kb/articles/penjelasan-kolom-kolom-tabel-csv-impor-saldo-awal (belum dibaca: kuota pengambilan halaman habis)"
+  ]
+ },
+ {
+  "nama": "Zahir Accounting (desktop)",
+  "pemilik": "PT Zahir Internasional",
+  "situs": "https://zahiraccounting.com/",
+  "segmen": "Usaha kecil hingga manufaktur yang memilih lisensi beli putus di komputer Windows",
+  "harga": [
+   {
+    "paket": "Small Business",
+    "harga": "Rp5 juta (1 pengguna)",
+    "catatan": "Halaman lain menulis Rp2,5 juta (https://zahiraccounting.com/id/semua-produk) atau Rp2 juta (halaman lama)"
+   },
+   {
+    "paket": "Flexy Trade",
+    "harga": "Rp10 juta (1 pengguna)",
+    "catatan": "Halaman lama: Rp5 juta"
+   },
+   {
+    "paket": "Personal",
+    "harga": "Rp10 juta",
+    "catatan": "Halaman lama: Rp5 juta"
+   },
+   {
+    "paket": "Standard",
+    "harga": "Rp15 juta",
+    "catatan": "Halaman lama: Rp8 juta"
+   },
+   {
+    "paket": "Enterprise",
+    "harga": "Rp50 juta (2 pengguna)",
+    "catatan": "Halaman lama: Rp25 juta"
+   },
+   {
+    "paket": "Catatan",
+    "harga": "Harga tidak seragam di situs resmi",
+    "catatan": "Angka utama dari halaman Zahir Personal dan harga-zahir-3d; halaman lama masih memakai PPN 10% (https://zahiraccounting.com/en/produk/)"
+   }
+  ],
+  "sumber_harga": "https://zahiraccounting.com/id/produk/zahir-personal/",
+  "platform": "Desktop Windows 7/10/11, multi-pengguna lewat server lokal",
+  "fitur": {
+   "jurnal_berulang": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "penawaran": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "pesanan_jual": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "surat_jalan": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "faktur_jual": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "retur_jual": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "level_harga": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "komisi_sales": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "template_faktur": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "konsinyasi": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "permintaan_beli": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "pesanan_beli": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "faktur_beli": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "retur_beli": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "biaya_impor": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "multi_gudang": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "transfer_gudang": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "hpp_rata": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "hpp_fifo": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "batch_kedaluwarsa": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "nomor_seri": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "multi_satuan": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "stok_minimum": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "produksi": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "reorder_otomatis": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "transfer_bank": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "rekonsiliasi": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "giro": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "aset_tetap": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "penyusutan_otomatis": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "ppn": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "anggaran": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "proyek": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "departemen": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "multi_mata_uang": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "multi_cabang": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "multi_user": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "umur_piutang": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "lap_penjualan": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "lap_stok": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "rasio": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "laporan_kustom": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "ekspor_excel_pdf": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "notifikasi": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "mode_sederhana": "https://zahiraccounting.com/id/apa-kelebihan-zahir-accounting-dari-software-accounting-lainnya/",
+   "audit_log": "https://zahiraccounting.com/id/apa-kelebihan-zahir-accounting-dari-software-accounting-lainnya/",
+   "dasbor": "https://zahiraccounting.com/id/apa-kelebihan-zahir-accounting-dari-software-accounting-lainnya/",
+   "stok_opname": "https://zahiraccounting.com/en/produk/",
+   "pos": "https://zahiraccounting.com/en/produk/",
+   "pengingat_tagihan": "https://zahiraccounting.com/id/produk/zahir-personal/",
+   "lap_keuangan": "https://zahiraccounting.com/id/produk/zahir-personal/",
+   "proyeksi_kas": "https://zahiraccounting.com/id/produk/zahir-personal/",
+   "desktop_offline": "https://zahiraccounting.com/id/produk/zahir-personal/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Proyek multi-tahap",
+    "keterangan": "Anggaran dan realisasi per tahap pekerjaan",
+    "sumber": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang"
+   },
+   {
+    "nama": "HPP LIFO",
+    "keterangan": "Pilihan selain FIFO dan rata-rata",
+    "sumber": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang"
+   },
+   {
+    "nama": "Bongkar rakitan",
+    "keterangan": "Membalik proses perakitan",
+    "sumber": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang"
+   },
+   {
+    "nama": "Diskon bertingkat dan denda telat bayar",
+    "keterangan": "Aturan per kelompok pelanggan serta syarat jual baku",
+    "sumber": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang"
+   },
+   {
+    "nama": "Cetak faktur pajak",
+    "keterangan": "Dicetak dari transaksi dengan format pilihan",
+    "sumber": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang"
+   },
+   {
+    "nama": "Analisis titik impas",
+    "keterangan": "Grafik BEP, neraca, laba rugi, dan penjualan",
+    "sumber": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang"
+   },
+   {
+    "nama": "Entri prediktif",
+    "keterangan": "Menyarankan jurnal yang pernah dicatat",
+    "sumber": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang"
+   },
+   {
+    "nama": "Laporan bisa diklik",
+    "keterangan": "Telusur ke transaksi asal",
+    "sumber": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang"
+   },
+   {
+    "nama": "Alias akun dan produk",
+    "keterangan": "Nama kedua, misalnya untuk laporan dwibahasa",
+    "sumber": "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang"
+   },
+   {
+    "nama": "Alasan wajib saat ubah/hapus",
+    "keterangan": "Perubahan transaksi disertai alasan yang tersimpan",
+    "sumber": "https://zahiraccounting.com/id/apa-kelebihan-zahir-accounting-dari-software-accounting-lainnya/"
+   },
+   {
+    "nama": "Zahir Sales Order",
+    "keterangan": "Aplikasi pesanan bergerak untuk tenaga penjual",
+    "sumber": "https://zahiraccounting.com/en/produk/"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://help.zahironline.com/portal/id/kb/articles/fasilitas-yang",
+   "https://zahiraccounting.com/en/produk/",
+   "https://zahiraccounting.com/id/produk/zahir-personal/",
+   "https://zahiraccounting.com/id/apa-kelebihan-zahir-accounting-dari-software-accounting-lainnya/",
+   "https://zahiraccounting.com/id/semua-produk",
+   "https://zahiraccounting.com/id/harga-zahir-3d/"
+  ],
+  "tidak_terbaca": [
+   "https://zahiraccounting.com/id/perbandingan-harga-zahir-online-cloud-dan-offilne-desktop/ (belum dibaca: kuota pengambilan halaman habis)"
+  ],
+  "catatan": "Artikel fasilitas tidak menyebut edisi desktop secara eksplisit; dianggap desktop karena membahas LAN dan sinkronisasi cabang dial-up."
+ },
+ {
+  "nama": "Beecloud",
+  "pemilik": "PT BITS Miliartha (merek Bee.id)",
+  "situs": "https://www.bee.id/beecloud/",
+  "segmen": "UMKM, ritel, distributor/grosir, toko daring, manufaktur, kontraktor, F&B",
+  "harga": [
+   {
+    "paket": "Free",
+    "harga": "Gratis",
+    "catatan": "Omzet maks. Rp500 juta/tahun, 100 transaksi/hari, riwayat 45 hari, 2 pengguna"
+   },
+   {
+    "paket": "UKM",
+    "harga": "Rp130.900/bulan atau Rp1.570.800/tahun",
+    "catatan": "Omzet maks. Rp4,8 miliar/tahun, maks. 5 pengguna, 2 gudang"
+   },
+   {
+    "paket": "Gold",
+    "harga": "Rp260.700/bulan atau Rp3.128.400/tahun",
+    "catatan": "Maks. 3 cabang, 15 pengguna, 2 mata uang"
+   },
+   {
+    "paket": "Platinum",
+    "harga": "Rp421.300/bulan atau Rp5.055.600/tahun",
+    "catatan": "Cabang, pengguna, dan mata uang tanpa batas; multi departemen"
+   },
+   {
+    "paket": "Pengguna tambahan",
+    "harga": "Rp108.900/bulan",
+    "catatan": "Per pengguna"
+   },
+   {
+    "paket": "Plugin",
+    "harga": "Gratis sampai sekitar Rp100.000/bulan",
+    "catatan": "Misalnya E-Commerce, Qty Pricing, Varian & Addon, Impor transaksi"
+   }
+  ],
+  "sumber_harga": "https://www.bee.id/harga-beecloud/",
+  "platform": "Web (cloud); aplikasi dasbor Android dan iOS; aplikasi stok opname dan sales order di Android",
+  "fitur": {
+   "jurnal_umum": "https://www.bee.id/knowledgebase-beecloud-3-0/",
+   "audit_log": "https://www.bee.id/knowledgebase-beecloud-3-0/",
+   "template_faktur": "https://www.bee.id/knowledgebase-beecloud-3-0/",
+   "kasbon": "https://www.bee.id/knowledgebase-beecloud-3-0/",
+   "ekspor_excel_pdf": "https://www.bee.id/knowledgebase-beecloud-3-0/",
+   "saldo_awal": "https://www.bee.id/beecloud-3-0-get-started/",
+   "penawaran": "https://www.bee.id/beecloud-3-0-get-started/",
+   "pesanan_jual": "https://www.bee.id/beecloud-3-0-get-started/",
+   "surat_jalan": "https://www.bee.id/beecloud-3-0-get-started/",
+   "faktur_jual": "https://www.bee.id/beecloud-3-0-get-started/",
+   "retur_jual": "https://www.bee.id/beecloud-3-0-get-started/",
+   "uang_muka_jual": "https://www.bee.id/beecloud-3-0-get-started/",
+   "permintaan_beli": "https://www.bee.id/beecloud-3-0-get-started/",
+   "pesanan_beli": "https://www.bee.id/beecloud-3-0-get-started/",
+   "penerimaan_barang": "https://www.bee.id/beecloud-3-0-get-started/",
+   "faktur_beli": "https://www.bee.id/beecloud-3-0-get-started/",
+   "retur_beli": "https://www.bee.id/beecloud-3-0-get-started/",
+   "uang_muka_beli": "https://www.bee.id/beecloud-3-0-get-started/",
+   "transfer_gudang": "https://www.bee.id/beecloud-3-0-get-started/",
+   "stok_opname": "https://www.bee.id/beecloud-3-0-get-started/",
+   "penyesuaian_stok": "https://www.bee.id/beecloud-3-0-get-started/",
+   "produksi": "https://www.bee.id/beecloud-3-0-get-started/",
+   "transfer_bank": "https://www.bee.id/beecloud-3-0-get-started/",
+   "impor_data": "https://www.bee.id/beecloud-3-0-get-started/",
+   "approval": "https://www.bee.id/news/beecloud-3-0-update-desember-2024/",
+   "biaya": "https://www.bee.id/news/beecloud-3-0-update-maret-2024/",
+   "kirim_email": "https://www.bee.id/news/beecloud-3-0-update-maret-2024/",
+   "lampiran": "https://www.bee.id/harga-beecloud/",
+   "level_harga": "https://www.bee.id/harga-beecloud/",
+   "multi_gudang": "https://www.bee.id/harga-beecloud/",
+   "nomor_seri": "https://www.bee.id/harga-beecloud/",
+   "giro": "https://www.bee.id/harga-beecloud/",
+   "aset_tetap": "https://www.bee.id/harga-beecloud/",
+   "anggaran": "https://www.bee.id/harga-beecloud/",
+   "proyek": "https://www.bee.id/harga-beecloud/",
+   "departemen": "https://www.bee.id/harga-beecloud/",
+   "multi_mata_uang": "https://www.bee.id/harga-beecloud/",
+   "multi_cabang": "https://www.bee.id/harga-beecloud/",
+   "multi_user": "https://www.bee.id/harga-beecloud/",
+   "batas_kredit": "https://www.bee.id/fitur/software-distributor",
+   "stok_minimum": "https://www.bee.id/fitur/software-distributor",
+   "umur_piutang": "https://www.bee.id/fitur/software-distributor",
+   "bayar_online": "https://www.bee.id/harga-plugin-beecloud",
+   "marketplace": "https://www.bee.id/harga-plugin-beecloud",
+   "varian": "https://www.bee.id/harga-plugin-beecloud",
+   "barcode": "https://www.bee.id/harga-plugin-beecloud",
+   "efaktur": "https://www.bee.id/harga-plugin-beecloud",
+   "ppn": "https://www.bee.id/harga-plugin-beecloud",
+   "konsinyasi": "https://www.bee.id/kbc3/cara-input-konsinyasi-masuk-pada-beecloud-3-0/",
+   "pos": "https://www.bee.id/beecloud/",
+   "rekonsiliasi": "https://www.bee.id/beecloud/",
+   "lap_keuangan": "https://www.bee.id/beecloud/",
+   "lap_penjualan": "https://www.bee.id/beecloud/",
+   "lap_stok": "https://www.bee.id/beecloud/",
+   "dasbor": "https://www.bee.id/beecloud/",
+   "web": "https://www.bee.id/beecloud/",
+   "api": "https://www.bee.id/beecloud/",
+   "hak_akses": "https://www.bee.id/software-akuntansi-online/",
+   "android_ios": "https://www.bee.id/software-akuntansi-online/",
+   "backup": "https://www.bee.id/software-akuntansi-online/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Pasar plugin",
+    "keterangan": "Fungsi tambahan dipasang dan dibayar satuan sesuai kebutuhan",
+    "sumber": "https://www.bee.id/harga-plugin-beecloud"
+   },
+   {
+    "nama": "Bee Financial Analysis",
+    "keterangan": "Membedah biaya terhadap omzet dengan indikator kesehatan usaha",
+    "sumber": "https://www.bee.id/harga-plugin-beecloud"
+   },
+   {
+    "nama": "Perputaran stok (ITO)",
+    "keterangan": "Menandai barang cepat dan lambat laku",
+    "sumber": "https://www.bee.id/harga-plugin-beecloud"
+   },
+   {
+    "nama": "Sales Order Mobile",
+    "keterangan": "Tenaga penjual mencatat pesanan dan aktivitas lapangan dari Android",
+    "sumber": "https://www.bee.id/fitur/software-distributor"
+   },
+   {
+    "nama": "Tukar tanda terima",
+    "keterangan": "Mencatat serah terima faktur untuk penagihan",
+    "sumber": "https://www.bee.id/harga-plugin-beecloud"
+   },
+   {
+    "nama": "Poin loyalitas dan promosi",
+    "keterangan": "Untuk kasir Beepos",
+    "sumber": "https://www.bee.id/harga-plugin-beecloud"
+   },
+   {
+    "nama": "Persetujuan lewat dasbor seluler",
+    "keterangan": "Pemilik menyetujui PO, ubah, dan hapus transaksi dari ponsel",
+    "sumber": "https://www.bee.id/software-akuntansi-online/"
+   },
+   {
+    "nama": "Tag transaksi",
+    "keterangan": "Label bebas yang bisa dipakai menyaring laporan",
+    "sumber": "https://www.bee.id/news/beecloud-3-0-update-desember-2024/"
+   },
+   {
+    "nama": "Perbarui harga massal menurut margin",
+    "keterangan": "Harga jual dihitung dari persentase di atas HPP",
+    "sumber": "https://www.bee.id/fitur/software-distributor"
+   },
+   {
+    "nama": "Stock in transit",
+    "keterangan": "Memantau barang dalam perjalanan antargudang (plugin)",
+    "sumber": "https://www.bee.id/harga-beecloud/"
+   },
+   {
+    "nama": "De-produksi",
+    "keterangan": "Membongkar barang jadi kembali ke bahan",
+    "sumber": "https://www.bee.id/knowledgebase-beecloud-3-0/"
+   },
+   {
+    "nama": "Batas transaksi Free/omzet",
+    "keterangan": "Paket ditentukan oleh omzet tahunan, bukan hanya fitur",
+    "sumber": "https://www.bee.id/harga-beecloud/"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.bee.id/harga-beecloud/",
+   "https://www.bee.id/beecloud/",
+   "https://www.bee.id/software-akuntansi-online/",
+   "https://www.bee.id/harga-plugin-beecloud",
+   "https://www.bee.id/beecloud-3-0-get-started/",
+   "https://www.bee.id/knowledgebase-beecloud-3-0/",
+   "https://www.bee.id/news/beecloud-3-0-update-desember-2024/",
+   "https://www.bee.id/news/beecloud-3-0-update-maret-2024/",
+   "https://www.bee.id/fitur/software-distributor",
+   "https://www.bee.id/kbc3/cara-input-konsinyasi-masuk-pada-beecloud-3-0/"
+  ],
+  "tidak_terbaca": [
+   "https://www.bee.id/kbc3/rekonsiliasi-bank-beecloud-3-0/ (belum dibaca: kuota pengambilan halaman habis)",
+   "https://www.bee.id/news/beecloud-3-0-update-maret-2026/ (belum dibaca: kuota pengambilan halaman habis)",
+   "https://www.bee.id/news/beecloud-3-0-update-oktober-2025/ (belum dibaca: kuota pengambilan halaman habis)",
+   "https://www.bee.id/news/beecloud-3-0-update-agustus-2023/ (belum dibaca: kuota pengambilan halaman habis)",
+   "https://www.bee.id/fitur/so-mobile-aplikasi-order-salesman/ (belum dibaca: kuota pengambilan halaman habis)"
+  ]
+ },
+ {
+  "nama": "Beeaccounting (desktop)",
+  "pemilik": "PT BITS Miliartha (merek Bee.id)",
+  "situs": "https://www.bee.id/software-akuntansi/",
+  "segmen": "Toko ritel, minimarket, distributor, bengkel, dan pabrik yang ingin lisensi sekali bayar",
+  "harga": [
+   {
+    "paket": "UKM",
+    "harga": "Gratis",
+    "catatan": ""
+   },
+   {
+    "paket": "Lite",
+    "harga": "Rp2,9 juta sekali bayar",
+    "catatan": "Tanpa modul akuntansi menurut tabel fitur"
+   },
+   {
+    "paket": "Silver",
+    "harga": "Rp4,5 juta sekali bayar",
+    "catatan": ""
+   },
+   {
+    "paket": "Gold",
+    "harga": "Rp6 juta sekali bayar",
+    "catatan": "Tambah multi mata uang, aset tetap, nomor seri"
+   },
+   {
+    "paket": "Platinum",
+    "harga": "Rp9 juta sekali bayar",
+    "catatan": "Tambah produksi, proyek/anggaran, multi departemen"
+   },
+   {
+    "paket": "Lisensi komputer tambahan",
+    "harga": "Rp2 juta/komputer",
+    "catatan": ""
+   },
+   {
+    "paket": "Plugin",
+    "harga": "Gratis sampai Rp4 juta sekali bayar",
+    "catatan": "Sekitar 50 plugin; aktivasi Rp100.000 per komputer tambahan"
+   }
+  ],
+  "sumber_harga": "https://www.bee.id/harga-beeaccounting/",
+  "platform": "Desktop luring (Windows; Linux disebut tetapi tidak ada di daftar penginstal)",
+  "fitur": {
+   "desktop_offline": "https://www.bee.id/software-akuntansi/",
+   "faktur_jual": "https://www.bee.id/software-akuntansi/",
+   "retur_jual": "https://www.bee.id/software-akuntansi/",
+   "biaya": "https://www.bee.id/software-akuntansi/",
+   "stok_opname": "https://www.bee.id/software-akuntansi/",
+   "stok_minimum": "https://www.bee.id/software-akuntansi/",
+   "multi_user": "https://www.bee.id/software-akuntansi/",
+   "hak_akses": "https://www.bee.id/software-akuntansi/",
+   "lap_keuangan": "https://www.bee.id/software-akuntansi/",
+   "lap_stok": "https://www.bee.id/software-akuntansi/",
+   "pesanan_jual": "https://www.bee.id/harga-beeaccounting/",
+   "pesanan_beli": "https://www.bee.id/harga-beeaccounting/",
+   "faktur_beli": "https://www.bee.id/harga-beeaccounting/",
+   "pos": "https://www.bee.id/harga-beeaccounting/",
+   "multi_gudang": "https://www.bee.id/harga-beeaccounting/",
+   "multi_satuan": "https://www.bee.id/harga-beeaccounting/",
+   "nomor_seri": "https://www.bee.id/harga-beeaccounting/",
+   "produksi": "https://www.bee.id/harga-beeaccounting/",
+   "rekonsiliasi": "https://www.bee.id/harga-beeaccounting/",
+   "giro": "https://www.bee.id/harga-beeaccounting/",
+   "aset_tetap": "https://www.bee.id/harga-beeaccounting/",
+   "anggaran": "https://www.bee.id/harga-beeaccounting/",
+   "proyek": "https://www.bee.id/harga-beeaccounting/",
+   "departemen": "https://www.bee.id/harga-beeaccounting/",
+   "multi_mata_uang": "https://www.bee.id/harga-beeaccounting/",
+   "multi_perusahaan": "https://www.bee.id/harga-beeaccounting/",
+   "dasbor": "https://www.bee.id/harga-beeaccounting/",
+   "approval": "https://www.bee.id/harga-plugin-beeaccounting/",
+   "penawaran": "https://www.bee.id/harga-plugin-beeaccounting/",
+   "level_harga": "https://www.bee.id/harga-plugin-beeaccounting/",
+   "komisi_sales": "https://www.bee.id/harga-plugin-beeaccounting/",
+   "template_faktur": "https://www.bee.id/harga-plugin-beeaccounting/",
+   "konsinyasi": "https://www.bee.id/harga-plugin-beeaccounting/",
+   "permintaan_beli": "https://www.bee.id/harga-plugin-beeaccounting/",
+   "biaya_impor": "https://www.bee.id/harga-plugin-beeaccounting/",
+   "barcode": "https://www.bee.id/harga-plugin-beeaccounting/",
+   "multi_cabang": "https://www.bee.id/harga-plugin-beeaccounting/",
+   "impor_data": "https://www.bee.id/harga-plugin-beeaccounting/",
+   "lap_penjualan": "https://www.bee.id/harga-plugin-beeaccounting/",
+   "batas_kredit": "https://www.bee.id/fitur/software-distributor",
+   "umur_piutang": "https://www.bee.id/fitur/software-distributor"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Plugin bengkel",
+    "keterangan": "Antrean, riwayat servis, dan kerja mekanik",
+    "sumber": "https://www.bee.id/harga-plugin-beeaccounting/"
+   },
+   {
+    "nama": "Plugin persewaan",
+    "keterangan": "Pemesanan, peminjaman, dan pengembalian barang sewa",
+    "sumber": "https://www.bee.id/harga-plugin-beeaccounting/"
+   },
+   {
+    "nama": "Kanvas",
+    "keterangan": "Mencatat barang yang dibawa keliling oleh tenaga penjual",
+    "sumber": "https://www.bee.id/harga-plugin-beeaccounting/"
+   },
+   {
+    "nama": "Poin loyalitas",
+    "keterangan": "Poin dari nilai belanja atau barang tertentu",
+    "sumber": "https://www.bee.id/harga-plugin-beeaccounting/"
+   },
+   {
+    "nama": "Batas harga minimum/maksimum",
+    "keterangan": "Mencegah harga jual di luar rentang",
+    "sumber": "https://www.bee.id/harga-plugin-beeaccounting/"
+   },
+   {
+    "nama": "Blokir transaksi jatuh tempo",
+    "keterangan": "Penjualan/pembelian ditahan bila ada tunggakan (addon)",
+    "sumber": "https://www.bee.id/harga-plugin-beeaccounting/"
+   },
+   {
+    "nama": "Picking list dan stok dalam perjalanan",
+    "keterangan": "Daftar ambil barang gudang serta pantauan kiriman",
+    "sumber": "https://www.bee.id/harga-plugin-beeaccounting/"
+   },
+   {
+    "nama": "Koreksi HPP dan tukar guling",
+    "keterangan": "Penyesuaian nilai dan pertukaran barang",
+    "sumber": "https://www.bee.id/harga-plugin-beeaccounting/"
+   },
+   {
+    "nama": "Timbangan digital dan PDT",
+    "keterangan": "Dukungan perangkat timbang dan pemindai genggam",
+    "sumber": "https://www.bee.id/harga-plugin-beeaccounting/"
+   },
+   {
+    "nama": "Prepaid paket",
+    "keterangan": "Pelanggan membayar paket di muka lalu memakainya bertahap",
+    "sumber": "https://www.bee.id/harga-plugin-beeaccounting/"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.bee.id/software-akuntansi/",
+   "https://www.bee.id/harga-beeaccounting/",
+   "https://www.bee.id/harga-plugin-beeaccounting/",
+   "https://www.bee.id/fitur/software-distributor"
+  ],
+  "tidak_terbaca": [
+   "https://www.bee.id/kba/retur-uang-muka-penjualan/ (tidak sempat dibaca)"
+  ]
+ }
+]

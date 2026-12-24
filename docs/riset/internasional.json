@@ -1,0 +1,1765 @@
+[
+ {
+  "nama": "QuickBooks Online",
+  "pemilik": "Intuit",
+  "situs": "https://quickbooks.intuit.com/",
+  "segmen": "Pekerja lepas sampai usaha menengah; paket teratas untuk tim hingga 25 pengguna",
+  "harga": [
+   {
+    "paket": "Free",
+    "harga": "USD 0/bulan",
+    "catatan": "1 pengguna, 2 faktur per bulan, 1 rekening bank"
+   },
+   {
+    "paket": "Simple Start",
+    "harga": "USD 38/bulan",
+    "catatan": "Promo USD 19/bulan selama 3 bulan; 1 pengguna"
+   },
+   {
+    "paket": "Essentials",
+    "harga": "USD 85/bulan",
+    "catatan": "Promo USD 42,50/bulan selama 3 bulan; 3 pengguna"
+   },
+   {
+    "paket": "Plus",
+    "harga": "USD 140/bulan",
+    "catatan": "Promo USD 70/bulan selama 3 bulan; 5 pengguna; stok, proyek, anggaran"
+   },
+   {
+    "paket": "Advanced",
+    "harga": "USD 340/bulan",
+    "catatan": "Promo USD 170/bulan selama 3 bulan; 25 pengguna; alur persetujuan, peran khusus, backup"
+   }
+  ],
+  "sumber_harga": "https://quickbooks.intuit.com/pricing/",
+  "platform": "Web (cloud), aplikasi iOS dan Android",
+  "fitur": {
+   "jurnal_umum": "https://quickbooks.intuit.com/learn-support/en-us/help-article/journal-entries/reverse-delete-journal-entry-quickbooks-online/L2prlrnkh_US_en_US",
+   "jurnal_pembalik": "https://quickbooks.intuit.com/learn-support/en-us/help-article/journal-entries/reverse-delete-journal-entry-quickbooks-online/L2prlrnkh_US_en_US",
+   "tutup_buku": "https://quickbooks.intuit.com/learn-support/en-us/help-article/close-books/close-books-quickbooks-online/L59LelyPM_US_en_US",
+   "jurnal_berulang": "https://quickbooks.intuit.com/accountants/compchart/",
+   "marketplace": "https://quickbooks.intuit.com/accountants/compchart/",
+   "pesanan_beli": "https://quickbooks.intuit.com/accountants/compchart/",
+   "klaim_biaya": "https://quickbooks.intuit.com/accountants/compchart/",
+   "aset_tetap": "https://quickbooks.intuit.com/accountants/compchart/",
+   "lapor_pajak": "https://quickbooks.intuit.com/accountants/compchart/",
+   "karyawan": "https://quickbooks.intuit.com/accountants/compchart/",
+   "penggajian": "https://quickbooks.intuit.com/accountants/compchart/",
+   "anggaran": "https://quickbooks.intuit.com/accountants/compchart/",
+   "departemen": "https://quickbooks.intuit.com/accountants/compchart/",
+   "multi_cabang": "https://quickbooks.intuit.com/accountants/compchart/",
+   "laporan_kustom": "https://quickbooks.intuit.com/accountants/compchart/",
+   "impor_data": "https://quickbooks.intuit.com/accountants/compchart/",
+   "kolom_kustom": "https://quickbooks.intuit.com/accountants/compchart/",
+   "backup": "https://quickbooks.intuit.com/accountants/compchart/",
+   "approval": "https://quickbooks.intuit.com/accounting/advanced-features/",
+   "bayar_massal": "https://quickbooks.intuit.com/accounting/advanced-features/",
+   "impor_mutasi": "https://quickbooks.intuit.com/accounting/advanced-features/",
+   "ekspor_excel_pdf": "https://quickbooks.intuit.com/accounting/advanced-features/",
+   "crm": "https://quickbooks.intuit.com/accounting/advanced-features/",
+   "notifikasi": "https://quickbooks.intuit.com/accounting/advanced-features/",
+   "penawaran": "https://quickbooks.intuit.com/global/online-compare/",
+   "faktur_jual": "https://quickbooks.intuit.com/global/online-compare/",
+   "faktur_berulang": "https://quickbooks.intuit.com/global/online-compare/",
+   "faktur_beli": "https://quickbooks.intuit.com/global/online-compare/",
+   "biaya": "https://quickbooks.intuit.com/global/online-compare/",
+   "ocr": "https://quickbooks.intuit.com/global/online-compare/",
+   "bank_feed": "https://quickbooks.intuit.com/global/online-compare/",
+   "ppn": "https://quickbooks.intuit.com/global/online-compare/",
+   "proyek": "https://quickbooks.intuit.com/global/online-compare/",
+   "timesheet": "https://quickbooks.intuit.com/global/online-compare/",
+   "multi_mata_uang": "https://quickbooks.intuit.com/global/online-compare/",
+   "multi_user": "https://quickbooks.intuit.com/global/online-compare/",
+   "hak_akses": "https://quickbooks.intuit.com/global/online-compare/",
+   "dasbor": "https://quickbooks.intuit.com/global/online-compare/",
+   "web": "https://quickbooks.intuit.com/global/online-compare/",
+   "android_ios": "https://quickbooks.intuit.com/global/online-compare/",
+   "pengingat_tagihan": "https://quickbooks.intuit.com/pricing/",
+   "bayar_online": "https://quickbooks.intuit.com/pricing/",
+   "rekonsiliasi": "https://quickbooks.intuit.com/pricing/",
+   "aturan_bank": "https://quickbooks.intuit.com/pricing/",
+   "lap_keuangan": "https://quickbooks.intuit.com/pricing/",
+   "proyeksi_kas": "https://quickbooks.intuit.com/pricing/",
+   "asisten_ai": "https://quickbooks.intuit.com/pricing/",
+   "level_harga": "https://quickbooks.intuit.com/learn-support/en-us/help-article/inventory-management/set-track-inventory-quickbooks-online/L22FZLBGN_US_en_US",
+   "penerimaan_barang": "https://quickbooks.intuit.com/learn-support/en-us/help-article/inventory-management/set-track-inventory-quickbooks-online/L22FZLBGN_US_en_US",
+   "penyesuaian_stok": "https://quickbooks.intuit.com/learn-support/en-us/help-article/inventory-management/set-track-inventory-quickbooks-online/L22FZLBGN_US_en_US",
+   "bundel": "https://quickbooks.intuit.com/global/inventory-management/",
+   "stok_minimum": "https://quickbooks.intuit.com/global/inventory-management/",
+   "lap_penjualan": "https://quickbooks.intuit.com/global/inventory-management/",
+   "lap_stok": "https://quickbooks.intuit.com/global/inventory-management/",
+   "penyusutan_otomatis": "https://quickbooks.intuit.com/learn-support/en-us/help-article/fixed-assets/add-manage-fixed-assets-quickbooks-online-advanced/L19788yU0_US_en_US",
+   "pelepasan_aset": "https://quickbooks.intuit.com/learn-support/en-us/help-article/fixed-assets/add-manage-fixed-assets-quickbooks-online-advanced/L19788yU0_US_en_US",
+   "saldo_awal": "https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-deposits/enter-opening-balance-account-quickbooks-online/L7NcxTbuu_US_en_US",
+   "audit_log": "https://quickbooks.intuit.com/learn-support/en-us/help-article/purchase-orders/reports-included-quickbooks-online-subscription/L0s4KrGgr_US_en_US",
+   "perbandingan_periode": "https://quickbooks.intuit.com/learn-support/en-us/help-article/purchase-orders/reports-included-quickbooks-online-subscription/L0s4KrGgr_US_en_US",
+   "umur_piutang": "https://quickbooks.intuit.com/learn-support/en-us/help-article/purchase-orders/reports-included-quickbooks-online-subscription/L0s4KrGgr_US_en_US",
+   "stok_opname": "https://quickbooks.intuit.com/learn-support/en-us/help-article/purchase-orders/reports-included-quickbooks-online-subscription/L0s4KrGgr_US_en_US",
+   "termin": "https://quickbooks.intuit.com/oidam/intuit/sbseg/en_us/quickbooks-online/QuickBooks-Online-Level-2-Manual-%20(2).pdf",
+   "retur_jual": "https://quickbooks.intuit.com/oidam/intuit/sbseg/en_us/quickbooks-online/QuickBooks-Online-Level-2-Manual-%20(2).pdf",
+   "retur_beli": "https://quickbooks.intuit.com/oidam/intuit/sbseg/en_us/quickbooks-online/QuickBooks-Online-Level-2-Manual-%20(2).pdf",
+   "uang_muka_jual": "https://quickbooks.intuit.com/oidam/intuit/sbseg/en_us/quickbooks-online/QuickBooks-Online-Level-2-Manual-%20(2).pdf",
+   "kas_kecil": "https://quickbooks.intuit.com/oidam/intuit/sbseg/en_us/quickbooks-online/QuickBooks-Online-Level-2-Manual-%20(2).pdf",
+   "jadwal_laporan": "https://quickbooks.intuit.com/learn-support/en-us/help-article/email-reports/set-schedule-email-information-memorized-report/L0pQ4ifGJ_US_en_US",
+   "tautan_faktur": "https://quickbooks.intuit.com/learn-support/en-us/help-article/invoicing/create-invoices-quickbooks-online/L7gSzvCld_US_en_US",
+   "kirim_email": "https://quickbooks.intuit.com/learn-support/en-us/help-article/invoicing/create-invoices-quickbooks-online/L7gSzvCld_US_en_US",
+   "lampiran": "https://quickbooks.intuit.com/learn-support/en-us/help-article/invoicing/create-invoices-quickbooks-online/L7gSzvCld_US_en_US",
+   "template_faktur": "https://quickbooks.intuit.com/learn-support/en-us/help-article/invoicing/create-invoices-quickbooks-online/L7gSzvCld_US_en_US",
+   "hpp_fifo": "https://quickbooks.intuit.com/learn-support/en-us/help-article/inventory-management/fifo-used-inventory-cost-accounting/L1x3hkunE_US_en_US",
+   "hpp_rata": "https://quickbooks.intuit.com/learn-support/en-us/help-article/inventory-management/fifo-used-inventory-cost-accounting/L1x3hkunE_US_en_US"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Rekonsiliasi dan pembersihan pembukuan oleh AI",
+    "keterangan": "AI mencocokkan mutasi, menandai anomali, dan mengecek mutu pembukuan secara berkala",
+    "sumber": "https://quickbooks.intuit.com/pricing/"
+   },
+   {
+    "nama": "Koneksi ke Claude",
+    "keterangan": "Data pembukuan bisa ditanyakan lewat asisten Claude di semua paket",
+    "sumber": "https://quickbooks.intuit.com/pricing/"
+   },
+   {
+    "nama": "Pencatatan jarak tempuh",
+    "keterangan": "Mencatat perjalanan usaha lewat ponsel untuk biaya",
+    "sumber": "https://quickbooks.intuit.com/accountants/compchart/"
+   },
+   {
+    "nama": "Pengakuan pendapatan",
+    "keterangan": "Pendapatan dibagi otomatis ke periode yang sesuai",
+    "sumber": "https://quickbooks.intuit.com/accountants/compchart/"
+   },
+   {
+    "nama": "Sinkron dua arah dengan Excel",
+    "keterangan": "Data dan laporan ditarik atau didorong massal lewat Excel, termasuk laporan beberapa perusahaan",
+    "sumber": "https://quickbooks.intuit.com/accounting/advanced-features/"
+   },
+   {
+    "nama": "Pulihkan ke titik waktu tertentu",
+    "keterangan": "Backup berjalan terus dan data dapat dikembalikan ke tanggal dan jam tertentu",
+    "sumber": "https://quickbooks.intuit.com/accounting/advanced-features/"
+   },
+   {
+    "nama": "Dasbor tolok ukur industri",
+    "keterangan": "Kinerja usaha dibandingkan dengan usaha sejenis",
+    "sumber": "https://quickbooks.intuit.com/accounting/advanced-features/"
+   },
+   {
+    "nama": "Kontrak dengan tanda tangan elektronik",
+    "keterangan": "Pelanggan menandatangani kontrak secara digital dari modul pelanggan",
+    "sumber": "https://quickbooks.intuit.com/accounting/advanced-features/"
+   },
+   {
+    "nama": "Cetak cek",
+    "keterangan": "Cek pembayaran dicetak langsung dari transaksi",
+    "sumber": "https://quickbooks.intuit.com/accountants/compchart/"
+   },
+   {
+    "nama": "Formulir 1099",
+    "keterangan": "Menyiapkan dan mengirim laporan pembayaran kontraktor ke otoritas pajak AS",
+    "sumber": "https://quickbooks.intuit.com/accountants/compchart/"
+   },
+   {
+    "nama": "Simulasi skenario",
+    "keterangan": "Membuat perkiraan bagaimana-jika lewat percakapan",
+    "sumber": "https://quickbooks.intuit.com/pricing/"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://quickbooks.intuit.com/pricing/",
+   "https://quickbooks.intuit.com/global/online-compare/",
+   "https://quickbooks.intuit.com/accountants/compchart/",
+   "https://quickbooks.intuit.com/accounting/advanced-features/",
+   "https://quickbooks.intuit.com/global/inventory-management/",
+   "https://quickbooks.intuit.com/learn-support/en-us/help-article/inventory-management/set-track-inventory-quickbooks-online/L22FZLBGN_US_en_US",
+   "https://quickbooks.intuit.com/learn-support/en-us/help-article/journal-entries/reverse-delete-journal-entry-quickbooks-online/L2prlrnkh_US_en_US",
+   "https://quickbooks.intuit.com/learn-support/en-us/help-article/close-books/close-books-quickbooks-online/L59LelyPM_US_en_US",
+   "https://quickbooks.intuit.com/learn-support/en-us/help-article/fixed-assets/add-manage-fixed-assets-quickbooks-online-advanced/L19788yU0_US_en_US",
+   "https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-deposits/enter-opening-balance-account-quickbooks-online/L7NcxTbuu_US_en_US",
+   "https://quickbooks.intuit.com/learn-support/en-us/help-article/purchase-orders/reports-included-quickbooks-online-subscription/L0s4KrGgr_US_en_US",
+   "https://quickbooks.intuit.com/oidam/intuit/sbseg/en_us/quickbooks-online/QuickBooks-Online-Level-2-Manual-%20(2).pdf",
+   "https://quickbooks.intuit.com/learn-support/en-us/help-article/email-reports/set-schedule-email-information-memorized-report/L0pQ4ifGJ_US_en_US",
+   "https://quickbooks.intuit.com/learn-support/en-us/help-article/invoicing/create-invoices-quickbooks-online/L7gSzvCld_US_en_US",
+   "https://quickbooks.intuit.com/learn-support/en-us/help-article/inventory-management/fifo-used-inventory-cost-accounting/L1x3hkunE_US_en_US"
+  ],
+  "tidak_terbaca": []
+ },
+ {
+  "nama": "Xero",
+  "pemilik": "Xero Limited",
+  "situs": "https://www.xero.com/",
+  "segmen": "Usaha kecil dan kantor akuntan",
+  "harga": [
+   {
+    "paket": "Early (AS)",
+    "harga": "USD 27/bulan",
+    "catatan": "Promo USD 5,40; dibatasi 20 faktur dan 5 tagihan"
+   },
+   {
+    "paket": "Growing (AS)",
+    "harga": "USD 59/bulan",
+    "catatan": "Promo USD 11,80; faktur dan tagihan tanpa batas, rekonsiliasi otomatis"
+   },
+   {
+    "paket": "Established (AS)",
+    "harga": "USD 97/bulan",
+    "catatan": "Promo USD 19,40 selama 3 bulan; multi mata uang, proyek, klaim biaya"
+   },
+   {
+    "paket": "Starter (Irlandia)",
+    "harga": "USD 32/bulan",
+    "catatan": "Harga kawasan lain sebagai pembanding"
+   },
+   {
+    "paket": "Standard (Irlandia)",
+    "harga": "USD 54/bulan",
+    "catatan": ""
+   },
+   {
+    "paket": "Premium (Irlandia)",
+    "harga": "USD 82/bulan",
+    "catatan": "Add-on klaim biaya mulai USD 4 dan proyek mulai USD 7 per bulan"
+   }
+  ],
+  "sumber_harga": "https://www.xero.com/us/accounting-software/all-features/",
+  "platform": "Web (cloud), aplikasi iOS dan Android",
+  "fitur": {
+   "bayar_online": "https://www.xero.com/us/accounting-software/all-features/",
+   "bank_feed": "https://www.xero.com/us/accounting-software/all-features/",
+   "biaya": "https://www.xero.com/us/accounting-software/all-features/",
+   "penggajian": "https://www.xero.com/us/accounting-software/all-features/",
+   "multi_mata_uang": "https://www.xero.com/us/accounting-software/all-features/",
+   "dasbor": "https://www.xero.com/us/accounting-software/all-features/",
+   "android_ios": "https://www.xero.com/us/accounting-software/all-features/",
+   "web": "https://www.xero.com/us/accounting-software/all-features/",
+   "ppn": "https://www.xero.com/us/accounting-software/all-features/",
+   "lapor_pajak": "https://www.xero.com/us/accounting-software/all-features/",
+   "jurnal_umum": "https://developer.xero.com/documentation/api/accounting/manualjournals",
+   "audit_log": "https://developer.xero.com/documentation/api/accounting/manualjournals",
+   "api": "https://developer.xero.com/documentation/api/accounting/manualjournals",
+   "faktur_jual": "https://www.xero.com/us/accounting-software/send-invoices/",
+   "faktur_berulang": "https://www.xero.com/us/accounting-software/send-invoices/",
+   "template_faktur": "https://www.xero.com/us/accounting-software/send-invoices/",
+   "tautan_faktur": "https://www.xero.com/us/accounting-software/send-invoices/",
+   "pengingat_tagihan": "https://www.xero.com/us/accounting-software/send-invoices/",
+   "kirim_email": "https://www.xero.com/us/accounting-software/send-invoices/",
+   "penawaran": "https://www.xero.com/us/accounting-software/send-invoices/",
+   "notifikasi": "https://www.xero.com/us/accounting-software/send-invoices/",
+   "asisten_ai": "https://www.xero.com/us/accounting-software/send-invoices/",
+   "hpp_rata": "https://www.xero.com/us/accounting-software/manage-inventory/",
+   "lap_stok": "https://www.xero.com/us/accounting-software/manage-inventory/",
+   "lap_penjualan": "https://www.xero.com/us/accounting-software/manage-inventory/",
+   "impor_data": "https://www.xero.com/us/accounting-software/manage-inventory/",
+   "rekonsiliasi": "https://www.xero.com/us/accounting-software/reconcile-bank-transactions/",
+   "impor_mutasi": "https://www.xero.com/us/accounting-software/reconcile-bank-transactions/",
+   "aturan_bank": "https://www.xero.com/us/accounting-software/reconcile-bank-transactions/",
+   "lampiran": "https://www.xero.com/us/accounting-software/reconcile-bank-transactions/",
+   "tutup_buku": "https://www.xero.com/us/accounting-software/run-financial-reports/",
+   "lap_keuangan": "https://www.xero.com/us/accounting-software/run-financial-reports/",
+   "umur_piutang": "https://www.xero.com/us/accounting-software/run-financial-reports/",
+   "anggaran": "https://www.xero.com/us/accounting-software/run-financial-reports/",
+   "perbandingan_periode": "https://www.xero.com/us/accounting-software/run-financial-reports/",
+   "laporan_kustom": "https://www.xero.com/us/accounting-software/run-financial-reports/",
+   "departemen": "https://www.xero.com/us/accounting-software/run-financial-reports/",
+   "ekspor_excel_pdf": "https://www.xero.com/us/accounting-software/run-financial-reports/",
+   "jurnal_berulang": "https://www.xero.com/us/accounting-software/pay-bills/",
+   "faktur_beli": "https://www.xero.com/us/accounting-software/pay-bills/",
+   "bayar_massal": "https://www.xero.com/us/accounting-software/pay-bills/",
+   "ocr": "https://www.xero.com/us/accounting-software/pay-bills/",
+   "hak_akses": "https://www.xero.com/us/accounting-software/pay-bills/",
+   "multi_user": "https://www.xero.com/us/accounting-software/pay-bills/",
+   "aset_tetap": "https://www.xero.com/us/accounting-software/manage-fixed-assets/",
+   "penyusutan_otomatis": "https://www.xero.com/us/accounting-software/manage-fixed-assets/",
+   "pelepasan_aset": "https://www.xero.com/us/accounting-software/manage-fixed-assets/",
+   "penyusutan_fiskal": "https://www.xero.com/us/accounting-software/manage-fixed-assets/",
+   "klaim_biaya": "https://www.xero.com/us/accounting-software/claim-expenses/",
+   "proyek": "https://www.xero.com/us/accounting-software/track-projects/",
+   "timesheet": "https://www.xero.com/us/accounting-software/track-projects/",
+   "termin": "https://www.xero.com/us/accounting-software/track-projects/",
+   "uang_muka_jual": "https://www.xero.com/us/accounting-software/track-projects/",
+   "pesanan_beli": "https://www.xero.com/us/accounting-software/create-purchase-orders/",
+   "approval": "https://www.xero.com/us/accounting-software/create-purchase-orders/",
+   "retur_jual": "https://developer.xero.com/documentation/api/accounting/types",
+   "uang_muka_beli": "https://developer.xero.com/documentation/api/accounting/types",
+   "proyeksi_kas": "https://www.xero.com/ie/pricing-plans/",
+   "rasio": "https://www.xero.com/ie/pricing-plans/",
+   "karyawan": "https://www.xero.com/us/accounting-software/payroll/",
+   "slip_gaji": "https://www.xero.com/us/accounting-software/payroll/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Faktur lewat percakapan",
+    "keterangan": "Asisten JAX membuat dan mengirim faktur dari perintah bahasa sehari-hari, termasuk lewat WhatsApp atau SMS",
+    "sumber": "https://www.xero.com/us/accounting-software/send-invoices/"
+   },
+   {
+    "nama": "Rekonsiliasi otomatis dengan alasan",
+    "keterangan": "AI mencocokkan mutasi bila yakin dan menampilkan alasan tiap pencocokan",
+    "sumber": "https://www.xero.com/us/accounting-software/reconcile-bank-transactions/"
+   },
+   {
+    "nama": "Deteksi tagihan ganda",
+    "keterangan": "Sistem memberi tanda pada tagihan pemasok yang tampak dobel",
+    "sumber": "https://www.xero.com/us/accounting-software/pay-bills/"
+   },
+   {
+    "nama": "Tolok ukur industri",
+    "keterangan": "Kinerja dibandingkan dengan usaha sejenis pada paket teratas",
+    "sumber": "https://www.xero.com/ie/pricing-plans/"
+   },
+   {
+    "nama": "Kartu nilai kesehatan keuangan",
+    "keterangan": "Ringkasan sehat atau tidaknya usaha berdasarkan metrik pilihan",
+    "sumber": "https://www.xero.com/ie/pricing-plans/"
+   },
+   {
+    "nama": "Klaim jarak tempuh",
+    "keterangan": "Karyawan mencatat perjalanan kendaraan pribadi lewat aplikasi terpisah",
+    "sumber": "https://www.xero.com/us/accounting-software/claim-expenses/"
+   },
+   {
+    "nama": "Tap to Pay",
+    "keterangan": "Ponsel menerima pembayaran kartu tanpa mesin EDC",
+    "sumber": "https://www.xero.com/us/accounting-software/send-invoices/"
+   },
+   {
+    "nama": "Pelacakan faktur dibuka",
+    "keterangan": "Terlihat kapan pelanggan membuka faktur",
+    "sumber": "https://www.xero.com/us/accounting-software/send-invoices/"
+   },
+   {
+    "nama": "Cash coding",
+    "keterangan": "Banyak mutasi kas diberi akun sekaligus dalam satu layar",
+    "sumber": "https://www.xero.com/us/accounting-software/reconcile-bank-transactions/"
+   },
+   {
+    "nama": "Laporan terbit hanya-baca",
+    "keterangan": "Versi laporan dibekukan dan dibagikan",
+    "sumber": "https://www.xero.com/us/accounting-software/run-financial-reports/"
+   },
+   {
+    "nama": "Arsip dokumen daring",
+    "keterangan": "Berkas disimpan, dicari, dan dicocokkan dengan mutasi bank; unggahan dobel diberi tanda",
+    "sumber": "https://www.xero.com/us/accounting-software/store-files/"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.xero.com/us/accounting-software/all-features/",
+   "https://www.xero.com/ie/pricing-plans/",
+   "https://www.xero.com/us/accounting-software/send-invoices/",
+   "https://www.xero.com/us/accounting-software/manage-inventory/",
+   "https://www.xero.com/us/accounting-software/reconcile-bank-transactions/",
+   "https://www.xero.com/us/accounting-software/run-financial-reports/",
+   "https://www.xero.com/us/accounting-software/pay-bills/",
+   "https://www.xero.com/us/accounting-software/manage-fixed-assets/",
+   "https://www.xero.com/us/accounting-software/claim-expenses/",
+   "https://www.xero.com/us/accounting-software/track-projects/",
+   "https://www.xero.com/us/accounting-software/create-purchase-orders/",
+   "https://developer.xero.com/documentation/api/accounting/types",
+   "https://developer.xero.com/documentation/api/accounting/manualjournals",
+   "https://www.xero.com/us/accounting-software/payroll/",
+   "https://www.xero.com/us/accounting-software/store-files/"
+  ],
+  "tidak_terbaca": [
+   "https://central.xero.com (artikel bantuan terbuka tanpa isi)",
+   "https://developer.xero.com/documentation/api/accounting/releasenotes (isi tidak termuat)"
+  ]
+ },
+ {
+  "nama": "Zoho Books",
+  "pemilik": "Zoho Corporation",
+  "situs": "https://www.zoho.com/books/",
+  "segmen": "Usaha mikro sampai menengah; ada edisi per negara",
+  "harga": [
+   {
+    "paket": "Free (AS)",
+    "harga": "USD 0",
+    "catatan": "1 pengguna dan 1 akuntan; 1.000 faktur per tahun"
+   },
+   {
+    "paket": "Standard (AS)",
+    "harga": "USD 20/bulan atau USD 15/bulan bila tahunan",
+    "catatan": "3 pengguna"
+   },
+   {
+    "paket": "Professional (AS)",
+    "harga": "USD 50/bulan atau USD 40/bulan bila tahunan",
+    "catatan": "5 pengguna"
+   },
+   {
+    "paket": "Premium (AS)",
+    "harga": "USD 70/bulan atau USD 60/bulan bila tahunan",
+    "catatan": "10 pengguna"
+   },
+   {
+    "paket": "Elite (AS)",
+    "harga": "USD 150/bulan atau USD 120/bulan bila tahunan",
+    "catatan": "10 pengguna; stok lanjutan"
+   },
+   {
+    "paket": "Ultimate (AS)",
+    "harga": "USD 275/bulan atau USD 240/bulan bila tahunan",
+    "catatan": "15 pengguna; analitik lanjutan"
+   },
+   {
+    "paket": "Standard sampai Ultimate (India)",
+    "harga": "INR 899 sampai 9.599/bulan",
+    "catatan": "Edisi India, sebagai pembanding harga kawasan"
+   }
+  ],
+  "sumber_harga": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+  "platform": "Web (cloud), iOS, Android, aplikasi desktop Windows",
+  "fitur": {
+   "kirim_email": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "jurnal_umum": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "jurnal_berulang": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "tutup_buku": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "approval": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "audit_log": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "lampiran": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "penawaran": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "pesanan_jual": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "faktur_jual": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "retur_jual": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "uang_muka_jual": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "faktur_berulang": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "termin": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "level_harga": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "template_faktur": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "tautan_faktur": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "portal_pelanggan": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "pengingat_tagihan": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "bayar_online": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "marketplace": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "pesanan_beli": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "faktur_beli": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "retur_beli": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "biaya": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "ocr": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "biaya_impor": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "portal_pemasok": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "multi_gudang": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "batch_kedaluwarsa": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "nomor_seri": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "bundel": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "barcode": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "stok_minimum": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "rekonsiliasi": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "impor_mutasi": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "bank_feed": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "aturan_bank": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "aset_tetap": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "ppn": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "lapor_pajak": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "anggaran": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "proyek": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "departemen": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "timesheet": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "multi_mata_uang": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "multi_cabang": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "multi_user": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "hak_akses": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "lap_keuangan": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "laporan_kustom": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "jadwal_laporan": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "ekspor_excel_pdf": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "dasbor": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "proyeksi_kas": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "web": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "api": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "webhook": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "kolom_kustom": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "asisten_ai": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "notifikasi": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "kirim_wa": "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "saldo_awal": "https://www.zoho.com/us/books/help/getting-started/zoho-books.md",
+   "impor_data": "https://www.zoho.com/us/books/help/getting-started/zoho-books.md",
+   "backup": "https://www.zoho.com/us/books/help/getting-started/zoho-books.md",
+   "batas_kredit": "https://www.zoho.com/in/books/help/settings/preferences.html",
+   "surat_jalan": "https://www.zoho.com/in/books/",
+   "android_ios": "https://www.zoho.com/in/books/",
+   "multi_bahasa": "https://www.zoho.com/in/books/",
+   "lap_penjualan": "https://www.zoho.com/in/books/",
+   "penggajian": "https://www.zoho.com/in/books/",
+   "transfer_gudang": "https://www.zoho.com/in/books/whats-new.html",
+   "penyesuaian_stok": "https://www.zoho.com/in/books/whats-new.html",
+   "multi_satuan": "https://www.zoho.com/in/books/whats-new.html",
+   "pph_potput": "https://www.zoho.com/in/books/whats-new.html",
+   "bayar_massal": "https://www.zoho.com/in/books/whats-new.html",
+   "lap_stok": "https://www.zoho.com/in/books/whats-new.html",
+   "jurnal_pembalik": "https://www.zoho.com/us/books/help/accountant/reverse-journals.html",
+   "hpp_fifo": "https://www.zoho.com/en-my/books/help/items/",
+   "hpp_rata": "https://www.zoho.com/en-my/books/help/items/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Pengakuan pendapatan",
+    "keterangan": "Aturan pembagian pendapatan ke beberapa periode",
+    "sumber": "https://www.zoho.com/us/books/pricing/pricing-comparison.html"
+   },
+   {
+    "nama": "Retensi pembayaran",
+    "keterangan": "Sebagian nilai faktur ditahan sampai pekerjaan selesai",
+    "sumber": "https://www.zoho.com/us/books/pricing/pricing-comparison.html"
+   },
+   {
+    "nama": "Alur kerja dan fungsi khusus",
+    "keterangan": "Pemicu otomatis untuk email, ubah data, webhook, dan skrip",
+    "sumber": "https://www.zoho.com/us/books/pricing/pricing-comparison.html"
+   },
+   {
+    "nama": "Modul khusus",
+    "keterangan": "Pengguna membuat jenis data sendiri di dalam aplikasi",
+    "sumber": "https://www.zoho.com/us/books/pricing/pricing-comparison.html"
+   },
+   {
+    "nama": "Deteksi anomali dan perkiraan",
+    "keterangan": "AI menandai angka tidak wajar dan membuat proyeksi",
+    "sumber": "https://www.zoho.com/us/books/pricing/pricing-comparison.html"
+   },
+   {
+    "nama": "Akses untuk asisten AI luar",
+    "keterangan": "Data dapat dihubungkan ke klien MCP",
+    "sumber": "https://www.zoho.com/us/books/pricing/pricing-comparison.html"
+   },
+   {
+    "nama": "Teruskan struk lewat email",
+    "keterangan": "Struk dan rekening koran yang diteruskan ke alamat khusus masuk otomatis",
+    "sumber": "https://www.zoho.com/us/books/pricing/pricing-comparison.html"
+   },
+   {
+    "nama": "Denda keterlambatan",
+    "keterangan": "Biaya telat bayar ditambahkan ke faktur",
+    "sumber": "https://www.zoho.com/us/books/pricing/pricing-comparison.html"
+   },
+   {
+    "nama": "Lokasi rak",
+    "keterangan": "Stok dilacak sampai posisi rak di gudang",
+    "sumber": "https://www.zoho.com/us/books/pricing/pricing-comparison.html"
+   },
+   {
+    "nama": "Label dan pelacakan kiriman",
+    "keterangan": "Cetak label kirim dan pantau paket",
+    "sumber": "https://www.zoho.com/us/books/pricing/pricing-comparison.html"
+   },
+   {
+    "nama": "Faktur elektronik pemerintah",
+    "keterangan": "Faktur divalidasi ke portal pajak India beserta surat jalan elektronik",
+    "sumber": "https://www.zoho.com/in/books/"
+   },
+   {
+    "nama": "Perjumpaan utang piutang",
+    "keterangan": "Saldo pelanggan dan pemasok yang sama dapat saling dihapus",
+    "sumber": "https://www.zoho.com/in/books/whats-new.html"
+   },
+   {
+    "nama": "Satu tautan bayar banyak faktur",
+    "keterangan": "Satu tautan melunasi sampai 25 faktur",
+    "sumber": "https://www.zoho.com/in/books/whats-new.html"
+   },
+   {
+    "nama": "Kunci isi rekaman",
+    "keterangan": "Aturan validasi dan penguncian per rekaman",
+    "sumber": "https://www.zoho.com/us/books/pricing/pricing-comparison.html"
+   },
+   {
+    "nama": "Analisis stok ABC dan umur stok",
+    "keterangan": "Barang dikelompokkan menurut kontribusi, ditambah laporan lama simpan dan perputaran",
+    "sumber": "https://www.zoho.com/us/books/help/reports/inventory.html"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.zoho.com/us/books/pricing/pricing-comparison.html",
+   "https://www.zoho.com/in/books/pricing/pricing-comparison.html",
+   "https://www.zoho.com/in/books/",
+   "https://www.zoho.com/us/books/help/getting-started/zoho-books.md",
+   "https://www.zoho.com/in/books/whats-new.html",
+   "https://www.zoho.com/in/books/help/settings/preferences.html",
+   "https://www.zoho.com/us/books/help/accountant/reverse-journals.html",
+   "https://www.zoho.com/en-my/books/help/items/",
+   "https://www.zoho.com/us/books/help/reports/inventory.html"
+  ],
+  "tidak_terbaca": [
+   "Sebagian kecil bagian akhir tabel harga (AS dan India) serta catatan rilis tidak terbaca karena halaman terlalu panjang"
+  ]
+ },
+ {
+  "nama": "Odoo Accounting",
+  "pemilik": "Odoo S.A.",
+  "situs": "https://www.odoo.com/app/accounting",
+  "segmen": "Usaha kecil sampai menengah; bagian dari rangkaian ERP, jadi beberapa kunci berasal dari aplikasi Odoo lain (Inventory, POS, Manufacturing, Payroll)",
+  "harga": [],
+  "sumber_harga": null,
+  "platform": "Web (cloud atau dipasang sendiri); kasir tetap jalan saat offline di peramban",
+  "fitur": {
+   "coa_template": "https://www.odoo.com/app/accounting-features",
+   "jurnal_umum": "https://www.odoo.com/app/accounting-features",
+   "tutup_buku": "https://www.odoo.com/app/accounting-features",
+   "faktur_jual": "https://www.odoo.com/app/accounting-features",
+   "retur_jual": "https://www.odoo.com/app/accounting-features",
+   "retur_beli": "https://www.odoo.com/app/accounting-features",
+   "batas_kredit": "https://www.odoo.com/app/accounting-features",
+   "template_faktur": "https://www.odoo.com/app/accounting-features",
+   "portal_pelanggan": "https://www.odoo.com/app/accounting-features",
+   "pengingat_tagihan": "https://www.odoo.com/app/accounting-features",
+   "bayar_online": "https://www.odoo.com/app/accounting-features",
+   "kirim_email": "https://www.odoo.com/app/accounting-features",
+   "faktur_beli": "https://www.odoo.com/app/accounting-features",
+   "ocr": "https://www.odoo.com/app/accounting-features",
+   "bayar_massal": "https://www.odoo.com/app/accounting-features",
+   "rekonsiliasi": "https://www.odoo.com/app/accounting-features",
+   "impor_mutasi": "https://www.odoo.com/app/accounting-features",
+   "bank_feed": "https://www.odoo.com/app/accounting-features",
+   "aset_tetap": "https://www.odoo.com/app/accounting-features",
+   "penyusutan_otomatis": "https://www.odoo.com/app/accounting-features",
+   "lapor_pajak": "https://www.odoo.com/app/accounting-features",
+   "ppn": "https://www.odoo.com/app/accounting-features",
+   "anggaran": "https://www.odoo.com/app/accounting-features",
+   "proyek": "https://www.odoo.com/app/accounting-features",
+   "departemen": "https://www.odoo.com/app/accounting-features",
+   "multi_mata_uang": "https://www.odoo.com/app/accounting-features",
+   "multi_perusahaan": "https://www.odoo.com/app/accounting-features",
+   "konsolidasi": "https://www.odoo.com/app/accounting-features",
+   "lap_keuangan": "https://www.odoo.com/app/accounting-features",
+   "ekspor_excel_pdf": "https://www.odoo.com/app/accounting-features",
+   "impor_data": "https://www.odoo.com/app/accounting-features",
+   "api": "https://www.odoo.com/app/accounting-features",
+   "asisten_ai": "https://www.odoo.com/app/accounting-features",
+   "efaktur": "https://www.odoo.com/documentation/18.0/applications/finance/fiscal_localizations/indonesia.html",
+   "audit_log": "https://www.odoo.com/documentation/19.0/applications/finance/accounting.html",
+   "umur_piutang": "https://www.odoo.com/documentation/19.0/applications/finance/accounting.html",
+   "multi_cabang": "https://www.odoo.com/documentation/19.0/applications/finance/accounting.html",
+   "laporan_kustom": "https://www.odoo.com/documentation/19.0/applications/finance/accounting.html",
+   "hak_akses": "https://www.odoo.com/documentation/19.0/applications/finance/accounting.html",
+   "multi_user": "https://www.odoo.com/documentation/19.0/applications/finance/accounting.html",
+   "saldo_awal": "https://www.odoo.com/documentation/19.0/applications/finance.html",
+   "transfer_bank": "https://www.odoo.com/documentation/19.0/applications/finance.html",
+   "pinjaman": "https://www.odoo.com/documentation/19.0/applications/finance.html",
+   "biaya": "https://www.odoo.com/documentation/19.0/applications/finance.html",
+   "pph_potput": "https://www.odoo.com/documentation/19.0/applications/finance.html",
+   "aturan_bank": "https://www.odoo.com/documentation/19.0/applications/finance/accounting/bank/reconciliation_models.html",
+   "multi_gudang": "https://www.odoo.com/app/inventory-features",
+   "transfer_gudang": "https://www.odoo.com/app/inventory-features",
+   "stok_opname": "https://www.odoo.com/app/inventory-features",
+   "penyesuaian_stok": "https://www.odoo.com/app/inventory-features",
+   "hpp_rata": "https://www.odoo.com/app/inventory-features",
+   "hpp_fifo": "https://www.odoo.com/app/inventory-features",
+   "batch_kedaluwarsa": "https://www.odoo.com/app/inventory-features",
+   "nomor_seri": "https://www.odoo.com/app/inventory-features",
+   "multi_satuan": "https://www.odoo.com/app/inventory-features",
+   "varian": "https://www.odoo.com/app/inventory-features",
+   "barcode": "https://www.odoo.com/app/inventory-features",
+   "stok_minimum": "https://www.odoo.com/app/inventory-features",
+   "reorder_otomatis": "https://www.odoo.com/app/inventory-features",
+   "biaya_impor": "https://www.odoo.com/app/inventory-features",
+   "pesanan_beli": "https://www.odoo.com/app/inventory-features",
+   "penerimaan_barang": "https://www.odoo.com/app/inventory-features",
+   "lap_stok": "https://www.odoo.com/app/inventory-features",
+   "kolom_kustom": "https://www.odoo.com/app/inventory-features",
+   "surat_jalan": "https://www.odoo.com/app/inventory-features",
+   "kirim_wa": "https://www.odoo.com/app/whatsapp-features",
+   "produksi": "https://www.odoo.com/app/manufacturing-features",
+   "bundel": "https://www.odoo.com/app/manufacturing-features",
+   "penawaran": "https://www.odoo.com/documentation/18.0/applications/sales.html",
+   "marketplace": "https://www.odoo.com/documentation/18.0/applications/sales.html",
+   "faktur_berulang": "https://www.odoo.com/documentation/18.0/applications/sales.html",
+   "crm": "https://www.odoo.com/documentation/18.0/applications/sales.html",
+   "komisi_sales": "https://www.odoo.com/documentation/18.0/applications/sales.html",
+   "pesanan_jual": "https://www.odoo.com/documentation/18.0/applications/sales.html",
+   "pos": "https://www.odoo.com/app/point-of-sale-features",
+   "level_harga": "https://www.odoo.com/app/point-of-sale-features",
+   "lap_penjualan": "https://www.odoo.com/app/point-of-sale-features",
+   "penggajian": "https://www.odoo.com/documentation/19.0/applications/hr/payroll/commissions.html",
+   "slip_gaji": "https://www.odoo.com/documentation/19.0/applications/hr/payroll/commissions.html",
+   "karyawan": "https://www.odoo.com/documentation/19.0/applications/hr/payroll/commissions.html",
+   "klaim_biaya": "https://www.odoo.com/documentation/18.0/applications/finance/expenses/reimburse.html",
+   "web": "https://www.odoo.com/app/point-of-sale-features"
+  },
+  "fitur_lain": [
+   {
+    "nama": "QRIS pada faktur",
+    "keterangan": "Kode QRIS dinamis tampil di portal pelanggan untuk faktur Indonesia",
+    "sumber": "https://www.odoo.com/documentation/18.0/applications/finance/fiscal_localizations/indonesia.html"
+   },
+   {
+    "nama": "Ekspor XML Coretax massal",
+    "keterangan": "Banyak faktur diekspor sekaligus menjadi satu berkas XML Coretax",
+    "sumber": "https://www.odoo.com/documentation/18.0/applications/finance/fiscal_localizations/indonesia.html"
+   },
+   {
+    "nama": "Transaksi antarperusahaan",
+    "keterangan": "Dokumen lawan dibuat otomatis di perusahaan terkait dalam satu grup",
+    "sumber": "https://www.odoo.com/app/accounting-features"
+   },
+   {
+    "nama": "Pendapatan dan beban ditangguhkan",
+    "keterangan": "Jurnal penangguhan dibuat otomatis untuk kontrak lintas periode",
+    "sumber": "https://www.odoo.com/app/accounting-features"
+   },
+   {
+    "nama": "Laporan dapat ditelusuri",
+    "keterangan": "Tiap angka laporan bisa dibuka sampai ke jurnal asalnya",
+    "sumber": "https://www.odoo.com/app/accounting-features"
+   },
+   {
+    "nama": "Debit langsung SEPA",
+    "keterangan": "Penagihan rutin menarik dana dari rekening pelanggan Eropa",
+    "sumber": "https://www.odoo.com/app/accounting-features"
+   },
+   {
+    "nama": "Unit pajak grup dan verifikasi nomor VAT",
+    "keterangan": "Beberapa perusahaan dilaporkan sebagai satu unit pajak dan nomor VAT Eropa dicek",
+    "sumber": "https://www.odoo.com/documentation/19.0/applications/finance.html"
+   },
+   {
+    "nama": "Kasir offline",
+    "keterangan": "Penjualan tetap berjalan tanpa internet lalu disinkronkan",
+    "sumber": "https://www.odoo.com/app/point-of-sale-features"
+   },
+   {
+    "nama": "Poin loyalitas dan dompet elektronik",
+    "keterangan": "Pelanggan mengumpulkan poin dan menyimpan saldo di kasir",
+    "sumber": "https://www.odoo.com/app/point-of-sale-features"
+   },
+   {
+    "nama": "Rute stok lanjutan",
+    "keterangan": "Dropship, cross-dock, subkontrak, dan strategi ambil FEFO",
+    "sumber": "https://www.odoo.com/app/inventory-features"
+   },
+   {
+    "nama": "PLM, mutu, dan perawatan mesin",
+    "keterangan": "Versi produk, cek mutu, dan jadwal perawatan pabrik",
+    "sumber": "https://www.odoo.com/app/manufacturing-features"
+   },
+   {
+    "nama": "Konektor Shopee dan Amazon",
+    "keterangan": "Pesanan lokapasar masuk otomatis ke modul penjualan",
+    "sumber": "https://www.odoo.com/documentation/18.0/applications/sales.html"
+   },
+   {
+    "nama": "Mode kantor akuntan",
+    "keterangan": "Input cepat faktur dan tagihan untuk banyak klien",
+    "sumber": "https://www.odoo.com/documentation/19.0/applications/finance/accounting.html"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.odoo.com/app/accounting-features",
+   "https://www.odoo.com/documentation/18.0/applications/finance/fiscal_localizations/indonesia.html",
+   "https://www.odoo.com/documentation/19.0/applications/finance/accounting.html",
+   "https://www.odoo.com/documentation/19.0/applications/finance.html",
+   "https://www.odoo.com/documentation/19.0/applications/finance/accounting/bank/reconciliation_models.html",
+   "https://www.odoo.com/app/inventory-features",
+   "https://www.odoo.com/app/whatsapp-features",
+   "https://www.odoo.com/app/manufacturing-features",
+   "https://www.odoo.com/documentation/18.0/applications/sales.html",
+   "https://www.odoo.com/app/point-of-sale-features",
+   "https://www.odoo.com/documentation/19.0/applications/hr/payroll/commissions.html",
+   "https://www.odoo.com/documentation/18.0/applications/finance/expenses/reimburse.html",
+   "https://www.odoo.com/app/payroll-features",
+   "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp.html"
+  ],
+  "tidak_terbaca": [
+   "https://www.odoo.com/pricing (ditolak situs, harga dikosongkan)",
+   "https://www.odoo.com/app/accounting",
+   "https://www.odoo.com/app/sales-features",
+   "https://www.odoo.com/odoo-19-release-notes",
+   "https://www.odoo.com/page/all-apps",
+   "https://www.odoo.com/documentation/19.0/applications/finance/accounting/bank/loans.html",
+   "https://www.odoo.com/documentation/19.0/applications/sales/sales/invoicing/down_payment.html",
+   "https://www.odoo.com/documentation/19.0/applications/sales/sales/products_prices/prices/pricing.html",
+   "Dua artikel blog Odoo yang memuat harga"
+  ]
+ },
+ {
+  "nama": "ERPNext",
+  "pemilik": "Frappe Technologies",
+  "situs": "https://frappe.io/erpnext",
+  "segmen": "Usaha kecil sampai menengah termasuk manufaktur; sumber terbuka",
+  "harga": [
+   {
+    "paket": "Pasang sendiri",
+    "harga": "Gratis",
+    "catatan": "Lisensi AGPL-3.0, server disediakan sendiri"
+   },
+   {
+    "paket": "Frappe Cloud, Sites",
+    "harga": "mulai USD 5/bulan",
+    "catatan": "Server bersama, tidak dihitung per pengguna"
+   },
+   {
+    "paket": "Frappe Cloud, Servers",
+    "harga": "mulai USD 20/bulan",
+    "catatan": "Tingkat dengan isolasi dan dukungan penuh mulai USD 125/bulan"
+   },
+   {
+    "paket": "Enterprise",
+    "harga": "Hubungi penjualan",
+    "catatan": "Harga tidak dicantumkan"
+   }
+  ],
+  "sumber_harga": "https://frappe.io/erpnext/pricing",
+  "platform": "Web (cloud atau server sendiri), tampilan ramah ponsel",
+  "fitur": {
+   "jurnal_umum": "https://docs.frappe.io/erpnext/journal-entry",
+   "jurnal_pembalik": "https://docs.frappe.io/erpnext/journal-entry",
+   "multi_cabang": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "jurnal_berulang": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "tutup_buku": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "saldo_awal": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "faktur_jual": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "retur_jual": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "uang_muka_jual": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "termin": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "faktur_berulang": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "pengingat_tagihan": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "faktur_beli": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "retur_beli": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "uang_muka_beli": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "bayar_massal": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "rekonsiliasi": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "giro": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "kas_kecil": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "pph_potput": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "anggaran": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "departemen": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "multi_mata_uang": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "konsolidasi": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "umur_piutang": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "laporan_kustom": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "lap_keuangan": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "ppn": "https://docs.frappe.io/erpnext/accounting-introduction",
+   "approval": "https://frappe.io/erpnext/open-source-accounting",
+   "hak_akses": "https://frappe.io/erpnext/open-source-accounting",
+   "aset_tetap": "https://frappe.io/erpnext/open-source-accounting",
+   "penyusutan_otomatis": "https://frappe.io/erpnext/open-source-accounting",
+   "pelepasan_aset": "https://frappe.io/erpnext/open-source-accounting",
+   "impor_mutasi": "https://frappe.io/erpnext/open-source-accounting",
+   "multi_perusahaan": "https://frappe.io/erpnext/open-source-accounting",
+   "rasio": "https://frappe.io/erpnext/open-source-accounting",
+   "ekspor_excel_pdf": "https://frappe.io/erpnext/open-source-accounting",
+   "dasbor": "https://frappe.io/erpnext/open-source-accounting",
+   "api": "https://frappe.io/erpnext/open-source-accounting",
+   "template_faktur": "https://frappe.io/erpnext/open-source-accounting",
+   "penawaran": "https://docs.frappe.io/erpnext/selling",
+   "pesanan_jual": "https://docs.frappe.io/erpnext/selling",
+   "surat_jalan": "https://docs.frappe.io/erpnext/selling",
+   "level_harga": "https://docs.frappe.io/erpnext/selling",
+   "batas_kredit": "https://docs.frappe.io/erpnext/selling",
+   "komisi_sales": "https://docs.frappe.io/erpnext/selling",
+   "portal_pelanggan": "https://docs.frappe.io/erpnext/selling",
+   "permintaan_beli": "https://docs.frappe.io/erpnext/selling",
+   "pesanan_beli": "https://docs.frappe.io/erpnext/selling",
+   "penerimaan_barang": "https://docs.frappe.io/erpnext/selling",
+   "biaya_impor": "https://docs.frappe.io/erpnext/selling",
+   "bundel": "https://docs.frappe.io/erpnext/selling",
+   "batch_kedaluwarsa": "https://docs.frappe.io/erpnext/selling",
+   "nomor_seri": "https://docs.frappe.io/erpnext/selling",
+   "multi_satuan": "https://docs.frappe.io/erpnext/selling",
+   "barcode": "https://docs.frappe.io/erpnext/selling",
+   "reorder_otomatis": "https://docs.frappe.io/erpnext/selling",
+   "proyek": "https://docs.frappe.io/erpnext/selling",
+   "timesheet": "https://docs.frappe.io/erpnext/selling",
+   "multi_user": "https://docs.frappe.io/erpnext/selling",
+   "lap_penjualan": "https://docs.frappe.io/erpnext/selling",
+   "stok_opname": "https://docs.frappe.io/erpnext/selling",
+   "pos": "https://docs.frappe.io/erpnext/stock",
+   "marketplace": "https://docs.frappe.io/erpnext/stock",
+   "bayar_online": "https://docs.frappe.io/erpnext/stock",
+   "bank_feed": "https://docs.frappe.io/erpnext/stock",
+   "multi_gudang": "https://docs.frappe.io/erpnext/stock",
+   "produksi": "https://docs.frappe.io/erpnext/stock",
+   "crm": "https://docs.frappe.io/erpnext/stock",
+   "impor_data": "https://docs.frappe.io/erpnext/stock",
+   "kolom_kustom": "https://docs.frappe.io/erpnext/stock",
+   "lap_stok": "https://docs.frappe.io/erpnext/stock",
+   "web": "https://frappe.io/erpnext/pricing",
+   "backup": "https://frappe.io/erpnext/pricing",
+   "penggajian": "https://frappe.io/hr/payroll",
+   "slip_gaji": "https://frappe.io/hr/payroll",
+   "karyawan": "https://frappe.io/hr/payroll",
+   "hpp_fifo": "https://docs.frappe.io/erpnext/fifo-and-moving-average",
+   "hpp_rata": "https://docs.frappe.io/erpnext/fifo-and-moving-average",
+   "varian": "https://docs.frappe.io/erpnext/item-variants",
+   "stok_minimum": "https://docs.frappe.io/erpnext/stock-settings",
+   "notifikasi": "https://docs.frappe.io/erpnext/notifications",
+   "absensi": "https://frappe.io/erpnext/hrms/employee-management-software",
+   "kasbon": "https://frappe.io/erpnext/hrms/employee-management-software",
+   "klaim_biaya": "https://frappe.io/erpnext/hrms/employee-management-software",
+   "jadwal_laporan": "https://frappe.io/erpnext/framework"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Buku besar tidak dapat diubah",
+    "keterangan": "Koreksi dilakukan lewat entri baru sehingga jejak asli tetap ada",
+    "sumber": "https://docs.frappe.io/erpnext/accounting-introduction"
+   },
+   {
+    "nama": "Pengelolaan pemegang saham",
+    "keterangan": "Mencatat pemegang saham dan perpindahan saham",
+    "sumber": "https://docs.frappe.io/erpnext/accounting-introduction"
+   },
+   {
+    "nama": "Garansi bank",
+    "keterangan": "Pencatatan jaminan bank yang diterima atau diberikan",
+    "sumber": "https://docs.frappe.io/erpnext/accounting-introduction"
+   },
+   {
+    "nama": "Diskonto faktur",
+    "keterangan": "Pendanaan dengan menjaminkan faktur piutang",
+    "sumber": "https://docs.frappe.io/erpnext/accounting-introduction"
+   },
+   {
+    "nama": "Dimensi akuntansi bebas",
+    "keterangan": "Dimensi analisis dapat ditambah sesuai kebutuhan, termasuk alokasi pusat biaya",
+    "sumber": "https://docs.frappe.io/erpnext/accounting-introduction"
+   },
+   {
+    "nama": "Beberapa buku keuangan",
+    "keterangan": "Pembukuan paralel untuk standar berbeda, misalnya penyusutan komersial dan lainnya",
+    "sumber": "https://docs.frappe.io/erpnext/accounting-introduction"
+   },
+   {
+    "nama": "Kunci periode per jenis dokumen dan bekukan akun",
+    "keterangan": "Akun dan periode dapat dibekukan terpisah",
+    "sumber": "https://docs.frappe.io/erpnext/accounting-introduction"
+   },
+   {
+    "nama": "Permintaan penawaran pemasok",
+    "keterangan": "Meminta dan membandingkan penawaran dari beberapa pemasok",
+    "sumber": "https://docs.frappe.io/erpnext/stock"
+   },
+   {
+    "nama": "Promo, kupon, dan loyalitas",
+    "keterangan": "Skema promosi, kode kupon, dan program poin",
+    "sumber": "https://docs.frappe.io/erpnext/selling"
+   },
+   {
+    "nama": "Perencanaan kebutuhan material",
+    "keterangan": "Rencana beli dan produksi dihitung dari perkiraan dan waktu tunggu",
+    "sumber": "https://frappe.io/erpnext/version-16"
+   },
+   {
+    "nama": "Template laporan berbasis rumus",
+    "keterangan": "Laba rugi dan neraca disusun dengan rumus sendiri",
+    "sumber": "https://frappe.io/erpnext/version-16"
+   },
+   {
+    "nama": "Migrasi dari QuickBooks",
+    "keterangan": "Alat bantu memindahkan data dari QuickBooks",
+    "sumber": "https://docs.frappe.io/erpnext/accounting-introduction"
+   },
+   {
+    "nama": "Kontrol mutu dan subkontrak",
+    "keterangan": "Inspeksi mutu serta pengerjaan oleh pihak luar",
+    "sumber": "https://docs.frappe.io/erpnext/accounting-introduction"
+   },
+   {
+    "nama": "Pemberitahuan ke WhatsApp dan Slack",
+    "keterangan": "Peringatan otomatis dapat dikirim ke beberapa saluran",
+    "sumber": "https://frappe.io/erpnext/framework"
+   },
+   {
+    "nama": "Pembuat aplikasi tanpa kode",
+    "keterangan": "Formulir dan alur baru dibuat tanpa menulis program",
+    "sumber": "https://frappe.io/erpnext/framework"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://docs.frappe.io/erpnext/accounting-introduction",
+   "https://frappe.io/erpnext/open-source-accounting",
+   "https://frappe.io/erpnext/pricing",
+   "https://frappe.io/erpnext/version-16",
+   "https://docs.frappe.io/erpnext/stock",
+   "https://docs.frappe.io/erpnext/selling",
+   "https://docs.frappe.io/erpnext/journal-entry",
+   "https://frappe.io/hr/payroll",
+   "https://docs.frappe.io/erpnext/fifo-and-moving-average",
+   "https://docs.frappe.io/erpnext/item-variants",
+   "https://docs.frappe.io/erpnext/stock-settings",
+   "https://docs.frappe.io/erpnext/notifications",
+   "https://frappe.io/erpnext/hrms/employee-management-software",
+   "https://frappe.io/erpnext/framework"
+  ],
+  "tidak_terbaca": [
+   "Bagian akhir menu dokumentasi akuntansi tidak terbaca karena halaman terlalu panjang"
+  ]
+ },
+ {
+  "nama": "FreshBooks",
+  "pemilik": "FreshBooks",
+  "situs": "https://www.freshbooks.com/",
+  "segmen": "Pekerja lepas dan usaha jasa kecil",
+  "harga": [
+   {
+    "paket": "Lite",
+    "harga": "USD 23/bulan",
+    "catatan": "Promo USD 4,60 selama 3 bulan; 5 klien"
+   },
+   {
+    "paket": "Plus",
+    "harga": "USD 43/bulan",
+    "catatan": "Promo USD 8,60 selama 3 bulan; 50 klien"
+   },
+   {
+    "paket": "Premium",
+    "harga": "USD 70/bulan",
+    "catatan": "Promo USD 14 selama 3 bulan; klien tanpa batas"
+   },
+   {
+    "paket": "Select",
+    "harga": "Hubungi penjualan",
+    "catatan": "Termasuk 2 akun anggota tim"
+   },
+   {
+    "paket": "Tambahan",
+    "harga": "USD 11/bulan per anggota tim",
+    "catatan": "Payroll USD 40/bulan + USD 6 per pengguna; Advanced Payments USD 20/bulan"
+   }
+  ],
+  "sumber_harga": "https://www.freshbooks.com/pricing",
+  "platform": "Web (cloud), aplikasi iOS dan Android",
+  "fitur": {
+   "tutup_buku": "https://support.freshbooks.com/hc/en-us/articles/360061299751-What-is-financial-lock",
+   "jurnal_umum": "https://support.freshbooks.com/hc/en-us/articles/360001212251-What-are-journal-entries",
+   "tautan_faktur": "https://support.freshbooks.com/hc/en-us/articles/216631328-How-do-I-create-an-invoice",
+   "termin": "https://support.freshbooks.com/hc/en-us/articles/216631328-How-do-I-create-an-invoice",
+   "lampiran": "https://support.freshbooks.com/hc/en-us/articles/216631328-How-do-I-create-an-invoice",
+   "multi_mata_uang": "https://support.freshbooks.com/hc/en-us/articles/216631328-How-do-I-create-an-invoice",
+   "kirim_email": "https://support.freshbooks.com/hc/en-us/articles/216631328-How-do-I-create-an-invoice",
+   "hak_akses": "https://support.freshbooks.com/hc/en-us/articles/115002261367-What-permissions-can-I-assign-to-my-team-member",
+   "webhook": "https://www.freshbooks.com/api/webhooks",
+   "api": "https://www.freshbooks.com/api/webhooks",
+   "penawaran": "https://www.freshbooks.com/pricing",
+   "faktur_jual": "https://www.freshbooks.com/pricing",
+   "uang_muka_jual": "https://www.freshbooks.com/pricing",
+   "faktur_berulang": "https://www.freshbooks.com/pricing",
+   "template_faktur": "https://www.freshbooks.com/pricing",
+   "portal_pelanggan": "https://www.freshbooks.com/pricing",
+   "pengingat_tagihan": "https://www.freshbooks.com/pricing",
+   "bayar_online": "https://www.freshbooks.com/pricing",
+   "faktur_beli": "https://www.freshbooks.com/pricing",
+   "biaya": "https://www.freshbooks.com/pricing",
+   "ocr": "https://www.freshbooks.com/pricing",
+   "rekonsiliasi": "https://www.freshbooks.com/pricing",
+   "bank_feed": "https://www.freshbooks.com/pricing",
+   "proyek": "https://www.freshbooks.com/pricing",
+   "timesheet": "https://www.freshbooks.com/pricing",
+   "penggajian": "https://www.freshbooks.com/pricing",
+   "multi_user": "https://www.freshbooks.com/pricing",
+   "lap_keuangan": "https://www.freshbooks.com/pricing",
+   "dasbor": "https://www.freshbooks.com/pricing",
+   "web": "https://www.freshbooks.com/pricing",
+   "android_ios": "https://www.freshbooks.com/pricing",
+   "impor_data": "https://www.freshbooks.com/pricing",
+   "backup": "https://www.freshbooks.com/pricing",
+   "ppn": "https://www.freshbooks.com/pricing",
+   "multi_perusahaan": "https://support.freshbooks.com/hc/en-us/articles/115011801007-How-do-I-get-started-in-FreshBooks",
+   "retur_jual": "https://www.freshbooks.com/en-gb/accounting",
+   "ekspor_excel_pdf": "https://support.freshbooks.com/hc/en-us/articles/360032628152-How-do-I-export-my-data",
+   "perbandingan_periode": "https://support.freshbooks.com/hc/en-us/articles/219089507-What-is-a-Profit-and-Loss-report",
+   "umur_piutang": "https://support.freshbooks.com/hc/en-us/articles/219118308-What-is-an-Accounts-Aging-report"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Proposal dengan tanda tangan elektronik",
+    "keterangan": "Klien menyetujui penawaran proyek secara digital",
+    "sumber": "https://www.freshbooks.com/pricing"
+   },
+   {
+    "nama": "Retainer klien",
+    "keterangan": "Jasa berlangganan dengan jatah jam atau nilai tetap",
+    "sumber": "https://www.freshbooks.com/pricing"
+   },
+   {
+    "nama": "Denda telat otomatis",
+    "keterangan": "Denda dijadwalkan pada faktur yang lewat jatuh tempo",
+    "sumber": "https://www.freshbooks.com/pricing"
+   },
+   {
+    "nama": "Bayar nanti untuk klien",
+    "keterangan": "Klien dapat memilih Affirm, Afterpay, atau Klarna",
+    "sumber": "https://www.freshbooks.com/pricing"
+   },
+   {
+    "nama": "Pencatatan jarak tempuh",
+    "keterangan": "Perjalanan dicatat lewat aplikasi ponsel",
+    "sumber": "https://www.freshbooks.com/pricing"
+   },
+   {
+    "nama": "Struk lewat email",
+    "keterangan": "Struk yang dikirim ke alamat khusus menjadi pengeluaran",
+    "sumber": "https://www.freshbooks.com/pricing"
+   },
+   {
+    "nama": "Pencairan instan",
+    "keterangan": "Dana pembayaran online dapat dicairkan segera",
+    "sumber": "https://www.freshbooks.com/pricing"
+   },
+   {
+    "nama": "Koneksi ChatGPT dan Claude",
+    "keterangan": "Data usaha dapat ditanyakan lewat asisten AI luar",
+    "sumber": "https://www.freshbooks.com/pricing"
+   },
+   {
+    "nama": "Jumlah stok sederhana",
+    "keterangan": "Barang menyimpan sisa stok dan kode SKU",
+    "sumber": "https://www.freshbooks.com/api/items"
+   },
+   {
+    "nama": "Bahasa faktur per klien",
+    "keterangan": "Bahasa dan mata uang diatur untuk tiap klien",
+    "sumber": "https://support.freshbooks.com/hc/en-us/articles/216631328-How-do-I-create-an-invoice"
+   },
+   {
+    "nama": "Akun gratis untuk akuntan",
+    "keterangan": "Sampai 10 akuntan diundang per usaha pada paket Plus ke atas",
+    "sumber": "https://support.freshbooks.com/hc/en-us/articles/115002261367-What-permissions-can-I-assign-to-my-team-member"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.freshbooks.com/pricing",
+   "https://support.freshbooks.com/hc/en-us/articles/360061299751-What-is-financial-lock",
+   "https://support.freshbooks.com/hc/en-us/articles/360001212251-What-are-journal-entries",
+   "https://support.freshbooks.com/hc/en-us/articles/216631328-How-do-I-create-an-invoice",
+   "https://support.freshbooks.com/hc/en-us/articles/115002261367-What-permissions-can-I-assign-to-my-team-member",
+   "https://www.freshbooks.com/api/items",
+   "https://www.freshbooks.com/api/webhooks",
+   "https://support.freshbooks.com/hc/en-us/articles/115011801007-How-do-I-get-started-in-FreshBooks",
+   "https://www.freshbooks.com/en-gb/accounting",
+   "https://support.freshbooks.com/hc/en-us/articles/360032628152-How-do-I-export-my-data",
+   "https://support.freshbooks.com/hc/en-us/articles/219089507-What-is-a-Profit-and-Loss-report",
+   "https://support.freshbooks.com/hc/en-us/articles/219118308-What-is-an-Accounts-Aging-report"
+  ],
+  "tidak_terbaca": []
+ },
+ {
+  "nama": "Wave",
+  "pemilik": "Wave Financial",
+  "situs": "https://www.waveapps.com/",
+  "segmen": "Usaha mikro dan pekerja lepas di AS dan Kanada",
+  "harga": [
+   {
+    "paket": "Starter",
+    "harga": "USD 0",
+    "catatan": "Faktur, penawaran, dan pembukuan tanpa batas"
+   },
+   {
+    "paket": "Pro",
+    "harga": "USD 19/bulan atau USD 190/tahun",
+    "catatan": "Promo USD 9,50/bulan selama 3 bulan; CAD 25/bulan di Kanada"
+   },
+   {
+    "paket": "Payroll (AS)",
+    "harga": "USD 40/bulan + USD 6 per orang",
+    "catatan": "Kanada CAD 25/bulan + CAD 6 per orang"
+   },
+   {
+    "paket": "Wave Advisors",
+    "harga": "mulai USD 149/bulan",
+    "catatan": "Jasa pembukuan oleh staf"
+   },
+   {
+    "paket": "Pembayaran online",
+    "harga": "mulai 2,9% + USD 0,60 per transaksi kartu",
+    "catatan": "Pro: tanpa biaya tetap untuk 10 transaksi pertama tiap bulan"
+   }
+  ],
+  "sumber_harga": "https://www.waveapps.com/pricing",
+  "platform": "Web (cloud), aplikasi iOS dan Android",
+  "fitur": {
+   "jurnal_umum": "https://support.waveapps.com/hc/en-us/articles/360039436812-Record-a-journal-transaction",
+   "multi_mata_uang": "https://support.waveapps.com/hc/en-us/articles/360035158192-Foreign-Currency-Invoices-and-Bills",
+   "faktur_beli": "https://support.waveapps.com/hc/en-us/articles/360035158192-Foreign-Currency-Invoices-and-Bills",
+   "lap_keuangan": "https://support.waveapps.com/hc/en-us/articles/115005085723-Overview-of-the-Reports-page",
+   "umur_piutang": "https://support.waveapps.com/hc/en-us/articles/115005085723-Overview-of-the-Reports-page",
+   "lap_penjualan": "https://support.waveapps.com/hc/en-us/articles/115005085723-Overview-of-the-Reports-page",
+   "proyek": "https://support.waveapps.com/hc/en-us/articles/115005085723-Overview-of-the-Reports-page",
+   "penawaran": "https://www.waveapps.com/pricing",
+   "faktur_jual": "https://www.waveapps.com/pricing",
+   "tautan_faktur": "https://www.waveapps.com/pricing",
+   "lampiran": "https://www.waveapps.com/pricing",
+   "template_faktur": "https://www.waveapps.com/pricing",
+   "hak_akses": "https://www.waveapps.com/pricing",
+   "multi_user": "https://www.waveapps.com/pricing",
+   "kirim_email": "https://www.waveapps.com/pricing",
+   "biaya": "https://www.waveapps.com/accounting",
+   "ocr": "https://www.waveapps.com/accounting",
+   "bank_feed": "https://www.waveapps.com/accounting",
+   "impor_mutasi": "https://www.waveapps.com/accounting",
+   "aturan_bank": "https://www.waveapps.com/accounting",
+   "rekonsiliasi": "https://www.waveapps.com/accounting",
+   "ppn": "https://www.waveapps.com/accounting",
+   "perbandingan_periode": "https://www.waveapps.com/accounting",
+   "departemen": "https://www.waveapps.com/accounting",
+   "dasbor": "https://www.waveapps.com/accounting",
+   "web": "https://www.waveapps.com/accounting",
+   "android_ios": "https://www.waveapps.com/accounting",
+   "impor_data": "https://www.waveapps.com/accounting",
+   "faktur_berulang": "https://www.waveapps.com/invoicing",
+   "pengingat_tagihan": "https://www.waveapps.com/invoicing",
+   "bayar_online": "https://www.waveapps.com/invoicing",
+   "uang_muka_jual": "https://www.waveapps.com/invoicing",
+   "notifikasi": "https://www.waveapps.com/invoicing",
+   "penggajian": "https://www.waveapps.com/payroll",
+   "slip_gaji": "https://www.waveapps.com/payroll",
+   "lapor_pajak": "https://www.waveapps.com/payroll",
+   "karyawan": "https://www.waveapps.com/payroll",
+   "marketplace": "https://support.waveapps.com/hc/en-us/categories/360000913271-Manage-Your-Account",
+   "multi_perusahaan": "https://support.waveapps.com/hc/en-us/categories/360000913271-Manage-Your-Account"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Dana gaji dan pajak otomatis",
+    "keterangan": "Pajak gaji disetor dan dilaporkan otomatis ke otoritas",
+    "sumber": "https://www.waveapps.com/payroll"
+   },
+   {
+    "nama": "Portal karyawan",
+    "keterangan": "Karyawan melihat slip gaji, formulir pajak, dan sisa cuti sendiri",
+    "sumber": "https://www.waveapps.com/payroll"
+   },
+   {
+    "nama": "Tagih kartu otomatis",
+    "keterangan": "Faktur berulang menarik pembayaran kartu pelanggan tetap",
+    "sumber": "https://www.waveapps.com/invoicing"
+   },
+   {
+    "nama": "Jasa pembukuan",
+    "keterangan": "Staf Wave mengerjakan pembukuan bulanan",
+    "sumber": "https://www.waveapps.com/pricing"
+   },
+   {
+    "nama": "Laba rugi selisih kurs belum terealisasi",
+    "keterangan": "Selisih kurs dihitung sampai faktur dibayar",
+    "sumber": "https://support.waveapps.com/hc/en-us/articles/360035158192-Foreign-Currency-Invoices-and-Bills"
+   },
+   {
+    "nama": "Unggah jurnal lewat spreadsheet",
+    "keterangan": "Alat Wave Connect mengunggah jurnal secara massal",
+    "sumber": "https://support.waveapps.com/hc/en-us/articles/360039436812-Record-a-journal-transaction"
+   },
+   {
+    "nama": "Refund pembayaran online",
+    "keterangan": "Dana pelanggan dapat dikembalikan dari aplikasi",
+    "sumber": "https://support.waveapps.com/"
+   },
+   {
+    "nama": "Sambungan Amazon dan eBay",
+    "keterangan": "Penjualan lokapasar masuk pembukuan (AS)",
+    "sumber": "https://support.waveapps.com/hc/en-us/categories/360000913271-Manage-Your-Account"
+   },
+   {
+    "nama": "Ekspor ke Google Sheets",
+    "keterangan": "Data pelanggan, produk, dan bagan akun diekspor lewat Wave Connect",
+    "sumber": "https://support.waveapps.com/hc/en-us/articles/360020768272"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.waveapps.com/accounting",
+   "https://www.waveapps.com/pricing",
+   "https://www.waveapps.com/payroll",
+   "https://www.waveapps.com/invoicing",
+   "https://support.waveapps.com/hc/en-us/articles/360039436812-Record-a-journal-transaction",
+   "https://support.waveapps.com/hc/en-us/articles/360035158192-Foreign-Currency-Invoices-and-Bills",
+   "https://support.waveapps.com/hc/en-us/articles/115005085723-Overview-of-the-Reports-page",
+   "https://support.waveapps.com/hc/en-us/categories/360000885491-Accounting",
+   "https://support.waveapps.com/hc/en-us/categories/360000894052-Invoices-Estimates",
+   "https://support.waveapps.com/hc/en-us/categories/360000913271-Manage-Your-Account",
+   "https://support.waveapps.com/",
+   "https://support.waveapps.com/hc/en-us/articles/360020768272"
+  ],
+  "tidak_terbaca": []
+ },
+ {
+  "nama": "Sage Accounting (Sage Business Cloud)",
+  "pemilik": "The Sage Group plc",
+  "situs": "https://www.sage.com/en-ca/sage-business-cloud/accounting/",
+  "segmen": "Pekerja mandiri sampai usaha kecil",
+  "harga": [
+   {
+    "paket": "Start (Kanada)",
+    "harga": "CAD 23/bulan",
+    "catatan": "Halaman hanya menulis tanda $; gratis 3 bulan untuk pelanggan baru; 1 pengguna"
+   },
+   {
+    "paket": "Standard (Kanada)",
+    "harga": "CAD 50/bulan",
+    "catatan": "Pengguna tanpa batas, penawaran, tagihan pemasok, proyeksi kas"
+   },
+   {
+    "paket": "Plus (Kanada)",
+    "harga": "CAD 72/bulan",
+    "catatan": "Tambah stok dan multi mata uang"
+   },
+   {
+    "paket": "Payroll",
+    "harga": "Tambahan berbayar",
+    "catatan": "Harga tidak tercantum di halaman yang dibaca"
+   }
+  ],
+  "sumber_harga": "https://www.sage.com/en-ca/sage-business-cloud/accounting/pricing/",
+  "platform": "Web (cloud), aplikasi iOS dan Android",
+  "fitur": {
+   "jurnal_umum": "https://ca-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=240304191534673",
+   "jurnal_pembalik": "https://ca-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=240304191534673",
+   "tutup_buku": "https://ca-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=240816144327840&page=1&position=0&q=fiscal+year+end",
+   "coa_template": "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=222001000100863",
+   "saldo_awal": "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=222001000100863",
+   "faktur_berulang": "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=222001000100993",
+   "departemen": "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=222001000101102",
+   "penawaran": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/invoicing/",
+   "faktur_jual": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/invoicing/",
+   "bayar_online": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/invoicing/",
+   "kirim_email": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-receivable/",
+   "pengingat_tagihan": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-receivable/",
+   "umur_piutang": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-receivable/",
+   "dasbor": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-receivable/",
+   "penggajian": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-receivable/",
+   "slip_gaji": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-receivable/",
+   "karyawan": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-receivable/",
+   "klaim_biaya": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-receivable/",
+   "timesheet": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-receivable/",
+   "stok_minimum": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/stock-management/",
+   "level_harga": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/stock-management/",
+   "lap_penjualan": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/stock-management/",
+   "lap_stok": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/stock-management/",
+   "lap_keuangan": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/reporting/",
+   "perbandingan_periode": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/reporting/",
+   "laporan_kustom": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/reporting/",
+   "bank_feed": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/connect-my-bank/",
+   "aturan_bank": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/connect-my-bank/",
+   "rekonsiliasi": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/connect-my-bank/",
+   "multi_mata_uang": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/connect-my-bank/",
+   "faktur_beli": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-payable/",
+   "retur_beli": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-payable/",
+   "ocr": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-payable/",
+   "biaya": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-payable/",
+   "ppn": "https://www.sage.com/en-ca/sage-business-cloud/accounting/pricing/",
+   "multi_user": "https://www.sage.com/en-ca/sage-business-cloud/accounting/pricing/",
+   "proyeksi_kas": "https://www.sage.com/en-ca/sage-business-cloud/accounting/pricing/",
+   "multi_bahasa": "https://www.sage.com/en-ca/sage-business-cloud/accounting/pricing/",
+   "impor_data": "https://www.sage.com/en-ca/sage-business-cloud/accounting/pricing/",
+   "impor_mutasi": "https://www.sage.com/en-ca/sage-business-cloud/accounting/pricing/",
+   "backup": "https://www.sage.com/en-ca/sage-business-cloud/accounting/pricing/",
+   "web": "https://www.sage.com/en-ca/sage-business-cloud/accounting/pricing/",
+   "android_ios": "https://www.sage.com/en-ca/sage-business-cloud/accounting/pricing/",
+   "lampiran": "https://www.sage.com/en-gb/sage-business-cloud/sage-accounting/features/app/",
+   "penyesuaian_stok": "https://www.sage.com/en-gb/sage-business-cloud/sage-accounting/features/app/",
+   "lapor_pajak": "https://www.sage.com/en-ca/sage-business-cloud/accounting/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "AutoEntry",
+    "keterangan": "Aplikasi tambahan yang membaca faktur, rekening koran, dan rekap pemasok sampai rincian barang",
+    "sumber": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-payable/"
+   },
+   {
+    "nama": "Deteksi faktur ganda",
+    "keterangan": "Tagihan pemasok yang mirip diberi tanda",
+    "sumber": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-payable/"
+   },
+   {
+    "nama": "Tanda sengketa",
+    "keterangan": "Tagihan yang dipersoalkan dapat ditandai",
+    "sumber": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-payable/"
+   },
+   {
+    "nama": "Akses data saat tanpa sinyal",
+    "keterangan": "Aplikasi ponsel tetap menampilkan informasi utama",
+    "sumber": "https://www.sage.com/en-gb/sage-business-cloud/sage-accounting/features/app/"
+   },
+   {
+    "nama": "Laporan laba rugi selisih kurs",
+    "keterangan": "Kurs diperbarui otomatis dan selisihnya dilaporkan",
+    "sumber": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-receivable/"
+   },
+   {
+    "nama": "Lisensi gratis untuk kantor akuntan",
+    "keterangan": "Praktik akuntansi memperoleh lisensi lewat program Sage",
+    "sumber": "https://www.sage.com/en-ca/sage-business-cloud/accounting/pricing/"
+   },
+   {
+    "nama": "Penjadwalan sif",
+    "keterangan": "Tersedia pada tambahan payroll",
+    "sumber": "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-receivable/"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.sage.com/en-ca/sage-business-cloud/accounting/pricing/",
+   "https://www.sage.com/en-ca/sage-business-cloud/accounting/",
+   "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/invoicing/",
+   "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/stock-management/",
+   "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/reporting/",
+   "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/connect-my-bank/",
+   "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-payable/",
+   "https://www.sage.com/en-ca/sage-business-cloud/accounting/features/accounts-receivable/",
+   "https://ca-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=240304191534673",
+   "https://ca-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=240816144327840&page=1&position=0&q=fiscal+year+end",
+   "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=222001000100863",
+   "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=222001000100993",
+   "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=222001000101102",
+   "https://www.sage.com/en-gb/sage-business-cloud/sage-accounting/features/app/"
+  ],
+  "tidak_terbaca": [
+   "https://www.sage.com/en-gb/pricing/ (ditolak situs)",
+   "https://www.sage.com/en-gb/sage-business-cloud/sage-accounting/ (ditolak situs)",
+   "https://sage.com/en-gb/sage-business-cloud/accounting/product-updates (ditolak situs)",
+   "https://ie-kb.sage.com (tabel perbandingan paket meminta izin masuk)",
+   "https://developer.sage.com (ditolak situs)"
+  ]
+ },
+ {
+  "nama": "Akaunting",
+  "pemilik": "Akaunting Inc.",
+  "situs": "https://akaunting.com/",
+  "segmen": "Usaha kecil dan pekerja lepas; sumber terbuka dengan toko aplikasi",
+  "harga": [
+   {
+    "paket": "Cloud Free",
+    "harga": "USD 0",
+    "catatan": "1 perusahaan, 20 faktur, 5 tagihan"
+   },
+   {
+    "paket": "Cloud Plus",
+    "harga": "USD 36/bulan atau USD 24/bulan bila tahunan",
+    "catatan": ""
+   },
+   {
+    "paket": "Cloud Pro",
+    "harga": "USD 60/bulan atau USD 40/bulan bila tahunan",
+    "catatan": "POS, gaji, proyek, stok, CRM, anggaran"
+   },
+   {
+    "paket": "On-Premise Standard",
+    "harga": "Gratis",
+    "catatan": "1 perusahaan, 1.000 faktur"
+   },
+   {
+    "paket": "On-Premise Premium",
+    "harga": "USD 72/tahun atau USD 756 sekali bayar",
+    "catatan": "10 perusahaan dan 10 pengguna"
+   },
+   {
+    "paket": "On-Premise Elite",
+    "harga": "USD 168/tahun atau USD 1.764 sekali bayar",
+    "catatan": "30 perusahaan dan 30 pengguna"
+   },
+   {
+    "paket": "On-Premise Ultimate",
+    "harga": "USD 684/tahun atau USD 7.224 sekali bayar",
+    "catatan": "Tanpa batas"
+   },
+   {
+    "paket": "Aplikasi Double-Entry atau Inventory",
+    "harga": "USD 72 per aplikasi",
+    "catatan": "Dibeli terpisah untuk versi pasang sendiri; periode tidak disebut"
+   }
+  ],
+  "sumber_harga": "https://akaunting.com/plans",
+  "platform": "Web (cloud) atau dipasang di server sendiri; tampilan ramah ponsel",
+  "fitur": {
+   "lampiran": "https://akaunting.com/features",
+   "faktur_jual": "https://akaunting.com/features",
+   "faktur_berulang": "https://akaunting.com/features",
+   "portal_pelanggan": "https://akaunting.com/features",
+   "bayar_online": "https://akaunting.com/features",
+   "faktur_beli": "https://akaunting.com/features",
+   "biaya": "https://akaunting.com/features",
+   "transfer_bank": "https://akaunting.com/features",
+   "ppn": "https://akaunting.com/features",
+   "multi_mata_uang": "https://akaunting.com/features",
+   "multi_perusahaan": "https://akaunting.com/features",
+   "hak_akses": "https://akaunting.com/features",
+   "dasbor": "https://akaunting.com/features",
+   "web": "https://akaunting.com/features",
+   "api": "https://akaunting.com/features",
+   "multi_bahasa": "https://akaunting.com/features",
+   "kirim_email": "https://akaunting.com/features",
+   "slip_gaji": "https://akaunting.com/features",
+   "timesheet": "https://akaunting.com/features",
+   "crm": "https://akaunting.com/features",
+   "penawaran": "https://akaunting.com/plans",
+   "klaim_biaya": "https://akaunting.com/plans",
+   "ocr": "https://akaunting.com/plans",
+   "pos": "https://akaunting.com/plans",
+   "bank_feed": "https://akaunting.com/plans",
+   "marketplace": "https://akaunting.com/plans",
+   "anggaran": "https://akaunting.com/plans",
+   "proyek": "https://akaunting.com/plans",
+   "penggajian": "https://akaunting.com/plans",
+   "kolom_kustom": "https://akaunting.com/plans",
+   "karyawan": "https://akaunting.com/plans-on-premise",
+   "pengingat_tagihan": "https://akaunting.com/plans-on-premise",
+   "impor_mutasi": "https://akaunting.com/plans-on-premise",
+   "multi_user": "https://akaunting.com/plans-on-premise",
+   "coa_template": "https://akaunting.com/apps/double-entry",
+   "jurnal_umum": "https://akaunting.com/apps/double-entry",
+   "saldo_awal": "https://akaunting.com/apps/double-entry",
+   "lap_keuangan": "https://akaunting.com/apps/double-entry",
+   "ekspor_excel_pdf": "https://akaunting.com/apps/double-entry",
+   "jadwal_laporan": "https://akaunting.com/apps/double-entry",
+   "multi_gudang": "https://akaunting.com/apps/inventory",
+   "transfer_gudang": "https://akaunting.com/apps/inventory",
+   "penyesuaian_stok": "https://akaunting.com/apps/inventory",
+   "varian": "https://akaunting.com/apps/inventory",
+   "barcode": "https://akaunting.com/apps/inventory",
+   "stok_minimum": "https://akaunting.com/apps/inventory",
+   "lap_stok": "https://akaunting.com/apps/inventory",
+   "lap_penjualan": "https://akaunting.com/apps/inventory",
+   "impor_data": "https://akaunting.com/apps",
+   "backup": "https://akaunting.com/apps",
+   "retur_jual": "https://akaunting.com/apps/categories/accounting",
+   "retur_beli": "https://akaunting.com/apps/categories/accounting",
+   "template_faktur": "https://akaunting.com/apps/categories/operation",
+   "umur_piutang": "https://akaunting.com/apps/categories/report",
+   "pesanan_jual": "https://akaunting.com/apps/sales-purchase-orders",
+   "pesanan_beli": "https://akaunting.com/apps/sales-purchase-orders",
+   "kasbon": "https://akaunting.com/apps/payroll"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Toko aplikasi",
+    "keterangan": "Lebih dari 100 tambahan dipasang dari dalam aplikasi",
+    "sumber": "https://akaunting.com/apps"
+   },
+   {
+    "nama": "Kode sumber terbuka",
+    "keterangan": "Data disimpan di server sendiri",
+    "sumber": "https://akaunting.com/features"
+   },
+   {
+    "nama": "Kalender tagihan",
+    "keterangan": "Jatuh tempo ditampilkan dalam kalender",
+    "sumber": "https://akaunting.com/plans"
+   },
+   {
+    "nama": "Bayar sekali untuk selamanya",
+    "keterangan": "Pilihan lisensi seumur pakai pada versi pasang sendiri",
+    "sumber": "https://akaunting.com/plans-on-premise"
+   },
+   {
+    "nama": "Catatan dokumen otomatis",
+    "keterangan": "Catatan faktur terisi mengikuti aturan",
+    "sumber": "https://akaunting.com/apps"
+   },
+   {
+    "nama": "Aksi massal",
+    "keterangan": "Banyak rekaman diaktifkan, diekspor, atau dihapus sekaligus",
+    "sumber": "https://akaunting.com/features"
+   },
+   {
+    "nama": "Bagan akun 33 negara",
+    "keterangan": "Template akun siap pakai per negara",
+    "sumber": "https://akaunting.com/apps/double-entry"
+   },
+   {
+    "nama": "Pilihan basis kas atau akrual",
+    "keterangan": "Laporan dapat berganti basis",
+    "sumber": "https://akaunting.com/apps/double-entry"
+   },
+   {
+    "nama": "Cetak cek dan kurs langsung",
+    "keterangan": "Tambahan untuk cetak cek dan mengambil kurs terbaru",
+    "sumber": "https://akaunting.com/apps/categories/accounting"
+   },
+   {
+    "nama": "Pelacakan tenaga penjual",
+    "keterangan": "Penjualan dicatat per tenaga penjual",
+    "sumber": "https://akaunting.com/apps/categories/operation"
+   },
+   {
+    "nama": "Ganti merek",
+    "keterangan": "Tampilan aplikasi dapat memakai merek sendiri",
+    "sumber": "https://akaunting.com/apps/categories/operation"
+   },
+   {
+    "nama": "Otomasi alur kerja",
+    "keterangan": "Aturan otomatis untuk pekerjaan berulang",
+    "sumber": "https://akaunting.com/apps/categories/operation"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://akaunting.com/features",
+   "https://akaunting.com/plans",
+   "https://akaunting.com/plans-on-premise",
+   "https://akaunting.com/hc/docs/getting-started/plans/on-premise-pricing-plans/",
+   "https://akaunting.com/apps/double-entry",
+   "https://akaunting.com/apps/inventory",
+   "https://akaunting.com/apps",
+   "https://akaunting.com/apps/categories/accounting",
+   "https://akaunting.com/apps/categories/operation",
+   "https://akaunting.com/apps/categories/report",
+   "https://akaunting.com/apps/sales-purchase-orders",
+   "https://akaunting.com/apps/payroll"
+  ],
+  "tidak_terbaca": []
+ },
+ {
+  "nama": "Manager.io",
+  "pemilik": "NGSoftware Pty Ltd",
+  "situs": "https://www.manager.io/",
+  "segmen": "Usaha kecil dan kantor pembukuan; edisi desktop gratis",
+  "harga": [
+   {
+    "paket": "Desktop",
+    "harga": "Gratis",
+    "catatan": "Satu pengguna, tanpa batas waktu dan pemakaian"
+   },
+   {
+    "paket": "Cloud",
+    "harga": "USD 59/bulan",
+    "catatan": "Pengguna dan usaha tanpa batas; coba gratis 14 hari"
+   },
+   {
+    "paket": "Server",
+    "harga": "Tidak dicantumkan",
+    "catatan": "Dipasang di server sendiri, tanpa biaya bulanan menurut halamannya"
+   }
+  ],
+  "sumber_harga": "https://www.manager.io/",
+  "platform": "Desktop Windows, Mac, dan Linux (offline); cloud lewat peramban; edisi server",
+  "fitur": {
+   "jurnal_umum": "https://www.manager.io/guides/journal-entries/",
+   "jurnal_berulang": "https://www.manager.io/guides/",
+   "tutup_buku": "https://www.manager.io/guides/",
+   "saldo_awal": "https://www.manager.io/guides/",
+   "penawaran": "https://www.manager.io/guides/",
+   "pesanan_jual": "https://www.manager.io/guides/",
+   "surat_jalan": "https://www.manager.io/guides/",
+   "faktur_jual": "https://www.manager.io/guides/",
+   "retur_jual": "https://www.manager.io/guides/",
+   "pesanan_beli": "https://www.manager.io/guides/",
+   "penerimaan_barang": "https://www.manager.io/guides/",
+   "faktur_beli": "https://www.manager.io/guides/",
+   "retur_beli": "https://www.manager.io/guides/",
+   "klaim_biaya": "https://www.manager.io/guides/",
+   "transfer_gudang": "https://www.manager.io/guides/",
+   "penyesuaian_stok": "https://www.manager.io/guides/",
+   "multi_gudang": "https://www.manager.io/guides/",
+   "bundel": "https://www.manager.io/guides/",
+   "produksi": "https://www.manager.io/guides/",
+   "transfer_bank": "https://www.manager.io/guides/",
+   "rekonsiliasi": "https://www.manager.io/guides/",
+   "aturan_bank": "https://www.manager.io/guides/",
+   "aset_tetap": "https://www.manager.io/guides/",
+   "penyusutan_otomatis": "https://www.manager.io/guides/",
+   "pph_potput": "https://www.manager.io/guides/",
+   "bukti_potong": "https://www.manager.io/guides/",
+   "karyawan": "https://www.manager.io/guides/",
+   "slip_gaji": "https://www.manager.io/guides/",
+   "proyek": "https://www.manager.io/guides/",
+   "departemen": "https://www.manager.io/guides/",
+   "timesheet": "https://www.manager.io/guides/",
+   "multi_mata_uang": "https://www.manager.io/guides/",
+   "hak_akses": "https://www.manager.io/guides/",
+   "kolom_kustom": "https://www.manager.io/guides/",
+   "kirim_email": "https://www.manager.io/guides/",
+   "template_faktur": "https://www.manager.io/guides/",
+   "ppn": "https://www2.manager.io/features/",
+   "perbandingan_periode": "https://www2.manager.io/features/",
+   "faktur_berulang": "https://www2.manager.io/features/",
+   "penggajian": "https://www2.manager.io/features/",
+   "biaya": "https://www2.manager.io/features/",
+   "lap_keuangan": "https://www.manager.io/guides/reports/",
+   "umur_piutang": "https://www.manager.io/guides/reports/",
+   "lap_penjualan": "https://www.manager.io/guides/reports/",
+   "lap_stok": "https://www.manager.io/guides/reports/",
+   "laporan_kustom": "https://www.manager.io/guides/reports/",
+   "anggaran": "https://www.manager.io/guides/reports/",
+   "portal_pelanggan": "https://www.manager.io/guides/settings/",
+   "api": "https://www.manager.io/guides/settings/",
+   "hpp_rata": "https://www.manager.io/guides/inventory-items/",
+   "stok_minimum": "https://www.manager.io/guides/inventory-items/",
+   "batas_kredit": "https://www.manager.io/guides/customers/",
+   "impor_mutasi": "https://www.manager.io/guides/bank-and-cash-accounts/",
+   "bank_feed": "https://www.manager.io/guides/bank-and-cash-accounts/",
+   "multi_perusahaan": "https://www.manager.io/guides/businesses/",
+   "backup": "https://www.manager.io/guides/businesses/",
+   "lampiran": "https://www.manager.io/",
+   "desktop_offline": "https://www.manager.io/",
+   "web": "https://www.manager.io/",
+   "multi_user": "https://www.manager.io/"
+  },
+  "fitur_lain": [
+   {
+    "nama": "Edisi desktop gratis penuh",
+    "keterangan": "Berjalan tanpa internet, tanpa iklan dan batas pemakaian",
+    "sumber": "https://www.manager.io/"
+   },
+   {
+    "nama": "Berkas data sama lintas sistem operasi",
+    "keterangan": "Backup dari Windows dapat dibuka di Mac atau Linux",
+    "sumber": "https://www.manager.io/"
+   },
+   {
+    "nama": "Investasi",
+    "keterangan": "Mencatat portofolio investasi dan harga pasarnya",
+    "sumber": "https://www.manager.io/guides/"
+   },
+   {
+    "nama": "Akun modal",
+    "keterangan": "Memantau modal tiap pemilik atau mitra",
+    "sumber": "https://www.manager.io/guides/"
+   },
+   {
+    "nama": "Aset tak berwujud",
+    "keterangan": "Pencatatan dan amortisasi terpisah dari aset tetap",
+    "sumber": "https://www.manager.io/guides/"
+   },
+   {
+    "nama": "Denda telat bayar",
+    "keterangan": "Biaya keterlambatan ditambahkan ke faktur",
+    "sumber": "https://www.manager.io/guides/"
+   },
+   {
+    "nama": "Permintaan harga ke pemasok",
+    "keterangan": "Penawaran pembelian dicatat sebelum pesanan",
+    "sumber": "https://www.manager.io/guides/"
+   },
+   {
+    "nama": "Kueri lanjutan",
+    "keterangan": "Pengguna menyusun laporan sendiri dengan menggabungkan sumber data",
+    "sumber": "https://www.manager.io/guides/reports/"
+   },
+   {
+    "nama": "Operasi massal dan salin ke papan klip",
+    "keterangan": "Data dibuat atau diubah banyak sekaligus lewat spreadsheet",
+    "sumber": "https://www.manager.io/guides/"
+   },
+   {
+    "nama": "Ekstensi",
+    "keterangan": "Fungsi aplikasi dapat diperluas",
+    "sumber": "https://www.manager.io/guides/settings/"
+   },
+   {
+    "nama": "Laporan perubahan ekuitas",
+    "keterangan": "Menunjukkan mutasi modal selama periode",
+    "sumber": "https://www2.manager.io/features/"
+   },
+   {
+    "nama": "Harga cloud rata",
+    "keterangan": "Tidak dihitung per pengguna atau per usaha",
+    "sumber": "https://www2.manager.io/cloud/pricing"
+   }
+  ],
+  "halaman_dibaca": [
+   "https://www.manager.io/",
+   "https://www.manager.io/guides/",
+   "https://www2.manager.io/features/",
+   "https://www.manager.io/guides/reports/",
+   "https://www.manager.io/guides/settings/",
+   "https://www.manager.io/guides/inventory-items/",
+   "https://www.manager.io/guides/customers/",
+   "https://www.manager.io/guides/bank-and-cash-accounts/",
+   "https://www.manager.io/guides/journal-entries/",
+   "https://www.manager.io/guides/businesses/",
+   "https://www2.manager.io/cloud/pricing",
+   "https://www.manager.io/server-edition/",
+   "https://www.manager.io/guides/recurring-transactions/",
+   "https://www.manager.io/guides/purchase-invoices/",
+   "https://www.manager.io/guides/sales-invoices/",
+   "https://www.manager.io/guides/user-permissions/"
+  ],
+  "tidak_terbaca": []
+ }
+]
