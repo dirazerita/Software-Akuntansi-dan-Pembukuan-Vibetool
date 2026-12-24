@@ -39,6 +39,10 @@ class AplikasiTest {
 
     @Before
     fun bersihkan() {
+        // Emulator yang baru menyala kadang menutup layar dengan "System UI isn't responding", yang bukan milik aplikasi ini.
+        hp.executeShellCommand("settings put global hide_error_dialogs 1")
+        hp.wakeUp()
+        hp.waitForIdle()
         Setelan(c).apply {
             alamat = null
             kunci = false
@@ -68,8 +72,9 @@ class AplikasiTest {
     @Test
     fun alurDariAlamatSampaiUnduhLaporan() {
         val s = ActivityScenario.launch<UtamaActivity>(Intent(c, UtamaActivity::class.java))
-        val isian = hp.wait(Until.findObject(By.res(c.packageName, "alamat").clazz("android.widget.EditText")), 20_000) ?: hp.wait(Until.findObject(By.clazz("android.widget.EditText")), 20_000)
+        val isian = hp.wait(Until.findObject(By.clazz("android.widget.EditText")), 60_000)
         gambar("1-alamat")
+        if (isian == null) throw AssertionError("Isian alamat tidak tampil. Di layar: ${hp.currentPackageName}, " + hp.findObjects(By.textContains("")).mapNotNull { it.text }.take(12))
         isian.text = server
         hp.findObject(By.text(c.getString(R.string.buka))).click()
 
