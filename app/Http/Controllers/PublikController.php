@@ -148,7 +148,7 @@ class PublikController extends Dasar
 
         $milik = fn () => Dokumen::where('kontak_id', $k->id)->whereIn('jenis', ['faktur_beli', 'retur_beli']);
         // Yang belum disetujui hanya tampil bila pemasok sendiri yang mengirimnya; draf buatan staf urusan dalam.
-        $tagihan = $k->pemasok ? $milik()->where(fn ($q) => $q->whereIn('status', Dokumen::SAH)->orWhere(fn ($x) => $x->whereIn('status', ['draf', 'menunggu', 'ditolak'])->where('meta', 'like', '%"dari_portal":true%')))->latest('tanggal')->latest('id')->limit(100)->get() : collect();
+        $tagihan = $k->pemasok ? $milik()->where(fn ($q) => $q->whereIn('status', Dokumen::SAH)->orWhere(fn ($x) => $x->whereIn('status', ['draf', 'menunggu', 'ditolak'])->whereNotNull('meta->dari_portal')))->latest('tanggal')->latest('id')->limit(100)->get() : collect();
 
         return response()->view('publik.portal', [
             'k' => $k, 'u' => $k->perusahaan, 'piutang' => $k->sisa('jual'), 'data' => $k->pelanggan || ! $k->pemasok ? $ambil(['faktur_jual', 'penawaran', 'retur_jual']) : collect(),
