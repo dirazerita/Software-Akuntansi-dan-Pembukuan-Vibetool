@@ -52,9 +52,9 @@
     </aside>
     <div class="min-w-0">
         <header class="tanpa-cetak sticky top-0 z-20 flex items-center gap-2 border-b border-garis bg-kertas/95 px-4 py-2.5 backdrop-blur lg:px-7">
-            <button type="button" class="tbl tbl-ikon lg:hidden" @click="menu = true" aria-label="Buka menu"><x-ikon n="menu" /></button>
-            <details class="relative" @click.outside="$el.open = false">
-                <summary class="flex cursor-pointer list-none items-center gap-1.5 rounded px-2 py-1.5 font-semibold hover:bg-garis2 [&::-webkit-details-marker]:hidden"><span class="max-w-[38vw] truncate sm:max-w-64">{{ $usaha->nama }}</span>@if ($usaha->contoh)<span class="cap cap-kuning">Contoh</span>@endif<x-ikon n="chevron-down" class="h-4 w-4 flex-none text-tinta3" /></summary>
+            <button type="button" class="tbl tbl-ikon flex-none lg:hidden" @click="menu = true" aria-label="Buka menu"><x-ikon n="menu" /></button>
+            <details class="relative min-w-0" @click.outside="$el.open = false">
+                <summary class="flex min-w-0 cursor-pointer list-none items-center gap-1.5 rounded px-2 py-1.5 font-semibold hover:bg-garis2 [&::-webkit-details-marker]:hidden"><span class="min-w-0 truncate sm:max-w-64">{{ $usaha->nama }}</span>@if ($usaha->contoh)<span class="cap cap-kuning max-sm:hidden">Contoh</span>@endif<x-ikon n="chevron-down" class="h-4 w-4 flex-none text-tinta3" /></summary>
                 <div class="lembar absolute left-0 z-30 mt-1 w-72 py-1 shadow-lg">
                     @foreach ($perusahaanSaya as $p)
                         <form method="post" action="/perusahaan/{{ $p->id }}/buka">@csrf<button class="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-lembar2">@if ($p->id === $usaha->id)<x-ikon n="check" class="h-4 w-4 text-aksen" />@else<span class="w-4"></span>@endif<span class="truncate">{{ $p->nama }}</span></button></form>
@@ -63,10 +63,10 @@
                 </div>
             </details>
             <form action="/cari" class="ml-auto hidden w-full max-w-xs sm:block" role="search"><div class="relative"><x-ikon n="search" class="absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-tinta3" /><input name="q" value="{{ request()->is('cari') ? request('q') : '' }}" class="isian pl-8" placeholder="Cari nomor, kontak, produk" aria-label="Cari di semua data"></div></form>
-            <a href="/cari" class="tbl tbl-ikon ml-auto sm:hidden" aria-label="Cari"><x-ikon n="search" /></a>
-            <button type="button" class="tbl tbl-ikon" x-data @click="$store.tema.ganti()" :aria-label="$store.tema.gelap ? 'Pakai tampilan terang' : 'Pakai tampilan gelap'"><span class="contents" x-show="!$store.tema.gelap"><x-ikon n="moon" /></span><span class="contents" x-show="$store.tema.gelap" x-cloak><x-ikon n="sun" /></span></button>
-            <a href="/pemberitahuan" class="tbl tbl-ikon relative" aria-label="Pemberitahuan{{ $kabar ? ', '.$kabar.' belum dibaca' : '' }}"><x-ikon n="bell" />@if ($kabar)<span class="absolute -top-1.5 -right-1.5 min-w-5 rounded-full bg-merah px-1 text-center text-xs font-bold text-white">{{ min(99, $kabar) }}</span>@endif</a>
-            <details class="relative" @click.outside="$el.open = false">
+            <a href="/cari" class="tbl tbl-ikon ml-auto flex-none sm:hidden" aria-label="Cari"><x-ikon n="search" /></a>
+            <button type="button" class="tbl tbl-ikon flex-none" x-data @click="$store.tema.ganti()" :aria-label="$store.tema.gelap ? 'Pakai tampilan terang' : 'Pakai tampilan gelap'"><span class="contents" x-show="!$store.tema.gelap"><x-ikon n="moon" /></span><span class="contents" x-show="$store.tema.gelap" x-cloak><x-ikon n="sun" /></span></button>
+            <a href="/pemberitahuan" class="tbl tbl-ikon relative flex-none" aria-label="Pemberitahuan{{ $kabar ? ', '.$kabar.' belum dibaca' : '' }}"><x-ikon n="bell" />@if ($kabar)<span class="absolute -top-1.5 -right-1.5 min-w-5 rounded-full bg-merah px-1 text-center text-xs font-bold text-white">{{ min(99, $kabar) }}</span>@endif</a>
+            <details class="relative flex-none" @click.outside="$el.open = false">
                 <summary class="tbl tbl-ikon list-none [&::-webkit-details-marker]:hidden" aria-label="Akun saya"><x-ikon n="user-round" /></summary>
                 <div class="lembar absolute right-0 z-30 mt-1 w-56 py-1 shadow-lg">
                     <p class="border-b border-garis2 px-3 py-2"><span class="block truncate font-semibold">{{ auth()->user()->name }}</span><span class="block truncate text-sm text-tinta2">{{ $anggota->peran->nama }}</span></p>

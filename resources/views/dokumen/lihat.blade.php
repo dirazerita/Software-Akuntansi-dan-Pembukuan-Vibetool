@@ -54,7 +54,7 @@
             @foreach ((array) $d->kustom as $k => $v)@if ($v)<div><p class="text-sm text-tinta2">{{ \App\Models\KolomKustom::where('kunci', $k)->value('nama') ?? $k }}</p><p class="font-medium">{{ $v }}</p></div>@endif @endforeach
         </div>
         <div class="bungkus-lajur"><table class="lajur">
-            <thead><tr><th>Keterangan</th>@unless (in_array($d->jenis, ['biaya', 'kas_masuk']))<th class="kanan">Jumlah</th>@endunless @if ($berharga)@unless (in_array($d->jenis, ['biaya', 'kas_masuk']))<th class="kanan">Harga</th>@endunless<th>Pajak</th><th class="kanan">Nilai</th>@endif</tr></thead>
+            <thead><tr><th class="min-w-40">Keterangan</th>@unless (in_array($d->jenis, ['biaya', 'kas_masuk']))<th class="kanan">Jumlah</th>@endunless @if ($berharga)@unless (in_array($d->jenis, ['biaya', 'kas_masuk']))<th class="kanan">Harga</th>@endunless<th>Pajak</th><th class="kanan">Nilai</th>@endif</tr></thead>
             <tbody>
                 @foreach ($d->baris as $b)
                     <tr>

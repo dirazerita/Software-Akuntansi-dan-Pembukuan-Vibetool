@@ -28,6 +28,18 @@ trait BukaPerusahaan
 
     protected Kontak $toko;
 
+    /** Permintaan web menutup perusahaan aktif di akhir; uji membukanya lagi. */
+    public function call($method, $uri, $parameters = [], $cookies = [], $files = [], $server = [], $content = null)
+    {
+        $p = Konteks::ada() ? Konteks::perusahaan() : null;
+        $r = parent::call($method, $uri, $parameters, $cookies, $files, $server, $content);
+        if ($p && ! Konteks::ada() && Perusahaan::whereKey($p->id)->exists()) {
+            Konteks::pakai($p->fresh());
+        }
+
+        return $r;
+    }
+
     protected function buka(array $lain = []): void
     {
         $this->pemilik = User::create(['name' => 'Pemilik', 'email' => 'pemilik'.random_int(1, 1e9).'@contoh.test', 'password' => 'rahasia-sekali']);

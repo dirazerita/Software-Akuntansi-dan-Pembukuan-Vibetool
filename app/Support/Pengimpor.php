@@ -261,6 +261,11 @@ final class Pengimpor
             $w->setCellValueExplicit("{$c}2", $contoh, 's');
             $w->getColumnDimension($c)->setWidth(max(14, mb_strlen($label) + 4));
         }
+        if ($jenis === 'jurnal') {
+            foreach (['1', '24/12/2026', 'Koreksi', '4100', '0', '100000'] as $k => $v) {
+                $w->setCellValueExplicit(\PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($k + 1).'3', $v, 's');
+            }
+        }
         $w->getStyle('1:1')->getFont()->setBold(true);
         $f = tempnam(sys_get_temp_dir(), 'tpl');
         (new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($s))->save($f);

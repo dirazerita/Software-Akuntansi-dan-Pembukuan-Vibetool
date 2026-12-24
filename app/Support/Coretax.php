@@ -69,7 +69,7 @@ final class Coretax
     public static function masalah(Dokumen $d): ?string
     {
         $k = $d->kontak;
-        $kode = $d->kode_transaksi ?? $d->baris->firstWhere('pajakRef')?->pajakRef?->kode_transaksi;
+        $kode = $d->kode_transaksi ?? $d->baris->first(fn ($b) => $b->pajakRef)?->pajakRef?->kode_transaksi;
 
         return match (true) {
             ! $k => 'Kontak belum dipilih', ! $k->npwp && ! $k->nik => 'NPWP atau NIK pembeli kosong', $k->npwp && strlen(self::npwp($k->npwp)) !== 16 => 'NPWP pembeli bukan 16 digit', ! $k->alamat => 'Alamat pembeli kosong',
@@ -97,7 +97,7 @@ final class Coretax
             $npwp = self::npwp($k->npwp);
             $x->startElement('TaxInvoice');
             self::isi($x, [
-                'TaxInvoiceDate' => $d->tanggal->toDateString(), 'TaxInvoiceOpt' => 'Normal', 'TrxCode' => $d->kode_transaksi ?? $d->baris->firstWhere('pajakRef')->pajakRef->kode_transaksi, 'AddInfo' => '', 'CustomDoc' => '', 'CustomDocMonthYear' => '', 'RefDesc' => $d->nomor, 'FacilityStamp' => '',
+                'TaxInvoiceDate' => $d->tanggal->toDateString(), 'TaxInvoiceOpt' => 'Normal', 'TrxCode' => $d->kode_transaksi ?? $d->baris->first(fn ($b) => $b->pajakRef)->pajakRef->kode_transaksi, 'AddInfo' => '', 'CustomDoc' => '', 'CustomDocMonthYear' => '', 'RefDesc' => $d->nomor, 'FacilityStamp' => '',
                 'SellerIDTKU' => $tku, 'BuyerTin' => $npwp ?: '0000000000000000', 'BuyerDocument' => $npwp ? 'TIN' : 'National ID', 'BuyerCountry' => 'IDN', 'BuyerDocumentNumber' => $npwp ? '' : $k->nik, 'BuyerName' => $k->nama, 'BuyerAdress' => preg_replace('/\s+/', ' ', trim($k->alamat.' '.$k->kota)), 'BuyerEmail' => $k->email,
                 'BuyerIDTKU' => $npwp ? (strlen((string) $k->nitku) === 22 ? $k->nitku : $npwp.'000000') : '000000',
             ]);
