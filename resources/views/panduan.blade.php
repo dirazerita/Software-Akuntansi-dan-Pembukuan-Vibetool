@@ -1,0 +1,15 @@
+@extends('layouts.app', ['judul' => 'Panduan'])
+@php $isi = [
+    ['Mulai memakai', ['Lengkapi nama, alamat, NPWP, dan logo di Pengaturan, Profil dan aturan.', 'Isi saldo buku lama di Akuntansi, Saldo awal. Piutang dan utang lama dicatat per faktur supaya bisa ditagih.', 'Masukkan pelanggan, pemasok, dan produk, atau impor dari Excel.', 'Buat faktur pertama. Jurnal, stok, dan piutangnya tercatat sendiri.']],
+    ['Menjual dan menagih', ['Penawaran bisa dilanjutkan menjadi pesanan, surat jalan, lalu faktur tanpa mengetik ulang.', 'Kirim faktur lewat WhatsApp, email, atau salin tautannya. Pelanggan membuka tanpa perlu masuk.', 'Catat uang masuk dari tombol Terima pembayaran di faktur. Satu pembayaran bisa melunasi beberapa faktur.', 'Untuk toko, pakai menu Kasir. Pemindai barcode USB langsung bisa dipakai.']],
+    ['Membeli dan mengeluarkan uang', ['Pakai Biaya untuk listrik, sewa, dan belanja kecil. Pakai Faktur pembelian untuk barang dagangan.', 'Foto nota bisa dilampirkan ke setiap transaksi.', 'Biaya yang manfaatnya beberapa bulan dibagi dari menu Biaya dan pendapatan di muka.']],
+    ['Mencocokkan bank', ['Unduh mutasi dari internet banking dalam bentuk CSV atau Excel, lalu impor di Kas dan bank.', 'Cocokkan dengan transaksi yang disarankan, atau catat langsung ke akun biaya.', 'Buat aturan otomatis untuk transaksi yang selalu sama, misalnya biaya admin.', 'Di akhir bulan, lakukan rekonsiliasi sampai selisihnya nol.']],
+    ['Stok dan produksi', ['Stok berkurang saat faktur atau surat jalan dicatat, bertambah saat pembelian diterima.', 'Lakukan stok opname dari Gerak stok. Selisihnya dicatat otomatis.', 'Barang yang dibuat sendiri diberi resep di halaman produk, lalu diproduksi dari Gerak stok.', 'Kalau pembelian lama terlambat dicatat, harga pokok dihitung ulang otomatis menurut tanggal.']],
+    ['Gaji', ['Isi data karyawan lengkap dengan status PTKP dan BPJS.', 'Isi absensi dan lembur, lalu buat penggajian per bulan. PPh 21, BPJS, dan kasbon dihitung sendiri.', 'Periksa drafnya, catat, lalu unduh berkas transfer bank dan slip gaji.']],
+    ['Pajak', ['Halaman Kewajiban pajak merangkum yang harus disetor dan batas waktunya.', 'Unduh XML faktur keluaran, bukti potong, dan PPh 21, lalu unggah ke Coretax.', 'Setelah membayar, catat setorannya supaya utang pajaknya lunas di buku.']],
+    ['Akhir bulan dan akhir tahun', ['Buka Tutup buku dan bereskan yang masih bertanda peringatan.', 'Catat penyusutan, cocokkan bank, lalu kunci periodenya.', 'Akhir tahun, tutup tahun buku supaya laba pindah ke laba ditahan.', 'Unduh cadangan di Pengaturan secara rutin dan simpan di tempat lain.']],
+]; @endphp
+@section('isi')
+<x-kepala judul="Panduan" />
+<div class="max-w-4xl space-y-3">@foreach ($isi as [$j, $l])<details class="lembar" @if ($loop->first) open @endif><summary class="cursor-pointer px-4 py-3 text-lg font-semibold">{{ $j }}</summary><ol class="list-decimal space-y-2 border-t border-garis2 py-4 pr-4 pl-9">@foreach ($l as $x)<li>{{ $x }}</li>@endforeach</ol></details>@endforeach</div>
+@endsection

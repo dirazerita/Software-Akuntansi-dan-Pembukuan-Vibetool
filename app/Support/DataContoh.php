@@ -55,7 +55,7 @@ final class DataContoh
         $bank = Peta::id('bank');
         Peta::akun('bank')->update(['nama' => 'Bank contoh', 'nomor_rekening' => '000-000-0000 a.n. Toko Kopi Contoh']);
         MesinJurnal::tulis(['tanggal' => $awal, 'jenis' => 'saldo_awal', 'keterangan' => 'Saldo awal'], [
-            ['akun_id' => $kas, 'debit' => $jt(8)], ['akun_id' => $bank, 'debit' => $jt(185)], ['akun_id' => Peta::id('saldo_awal'), 'debit' => $jt(62.4)], ['akun_id' => Peta::id('modal'), 'kredit' => $jt(255.4)],
+            ['akun_id' => $kas, 'debit' => $jt(8)], ['akun_id' => $bank, 'debit' => $jt(185)], ['akun_id' => Peta::id('saldo_awal'), 'debit' => $jt(36.3)], ['akun_id' => Peta::id('modal'), 'kredit' => $jt(229.3)],
         ]);
         $ppn = Pajak::where('kode_transaksi', '04')->value('id');
         $kat = [];
@@ -94,19 +94,19 @@ final class DataContoh
                     continue;
                 }
                 $pilih = $i ? array_slice($barang, 4, 3) : array_slice($barang, 0, 4);
-                $qty = $i ? [22, 7, 6] : [52, 60, 95, 70];
+                $qty = $i ? [34, 14, 14] : [80, 84, 88, 72];
                 self::faktur('faktur_beli', $tgl($h), $pemasok[$i ? 2 : self::r(0, 1)], array_map(fn ($x, $q) => ['produk_id' => $x->id, 'qty' => ($q + self::r(-4, 4)) * 10000, 'harga' => $x->harga_beli, 'pajak_id' => $ppn], $pilih, $qty));
             }
-            for ($n = 0; $n < 11; $n++) {
-                $t = $tgl(2 + $n * 2 + self::r(0, 5));
+            for ($n = 0; $n < 14; $n++) {
+                $t = $tgl(1 + $n * 2 + self::r(0, 3));
                 if ($t->gt($akhir)) {
                     continue;
                 }
                 $baris = [];
                 foreach (array_unique([self::r(0, 6), self::r(0, 6), self::r(0, 3)]) as $x) {
-                    $baris[] = ['produk_id' => $barang[$x]->id, 'qty' => ($x > 4 ? self::r(1, 2) : self::r(3, 11)) * 10000, 'harga' => $barang[$x]->harga_jual, 'pajak_id' => $ppn];
+                    $baris[] = ['produk_id' => $barang[$x]->id, 'qty' => ($x > 4 ? self::r(1, 3) : self::r(5, 15)) * 10000, 'harga' => $barang[$x]->harga_jual, 'pajak_id' => $ppn];
                 }
-                if ($n % 5 === 0) {
+                if ($n % 3 === 0) {
                     $baris[] = ['produk_id' => $jasa->id, 'qty' => 10000, 'harga' => $jasa->harga_jual, 'pajak_id' => $ppn];
                 }
                 self::faktur('faktur_jual', $t, $pelanggan[self::r(0, 5)], $baris);

@@ -30,6 +30,8 @@ return [
     'izinkan_daftar' => (bool) env('IZINKAN_DAFTAR', true),
 
     /* true di aplikasi Windows: data tersimpan di komputer itu sendiri. */
+    'versi' => '1.0.0',
+
     'desktop' => (bool) env('APP_DESKTOP', false),
 
     'env' => env('APP_ENV', 'production'),

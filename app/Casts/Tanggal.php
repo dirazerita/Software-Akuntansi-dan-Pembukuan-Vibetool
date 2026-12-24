@@ -22,6 +22,6 @@ class Tanggal implements CastsAttributes, SerializesCastableAttributes
 
     public function serialize(Model $model, string $key, mixed $value, array $attributes): ?string
     {
-        return $value?->toDateString();
+        return $value ? Carbon::parse($value)->toDateString() : null;
     }
 }

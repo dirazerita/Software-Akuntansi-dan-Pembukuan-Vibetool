@@ -32,7 +32,7 @@ class BerandaController extends Dasar
                 $kel = Akun::TIPE[$tipe[$id]][1] ?? '';
                 if (in_array($tipe[$id], ['pendapatan', 'pendapatan_lain'], true)) {
                     $p -= $n;
-                } elseif ($kel === 'beban') {
+                } elseif ($kel === 'laba_rugi') {
                     $k += $n;
                 }
             }

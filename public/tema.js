@@ -1,0 +1,1 @@
+(function () { var t = null; try { t = localStorage.getItem('tema'); } catch (e) {} if (t === 'gelap' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('gelap'); })();

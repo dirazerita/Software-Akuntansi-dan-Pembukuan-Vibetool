@@ -4,6 +4,7 @@ const kosong = () => ({ kunci: Math.random(), akun_id: '', akun_label: '', debit
 
 export default (o) => ({
     j: { ...o.jurnal, baris: (o.jurnal.baris?.length ? o.jurnal.baris : [{}, {}]).map((b) => ({ ...kosong(), ...b })) },
+    akun: o.akun,
     galat: '',
     sibuk: false,
     tulis,
@@ -22,7 +23,7 @@ export default (o) => ({
         this.galat = '';
         this.sibuk = true;
         try {
-            const r = await window.kirim(o.url, { ...this.j, posting, baris: this.j.baris.filter((b) => b.akun_id).map((b) => ({ ...b, debit: baca(b.debit), kredit: baca(b.kredit) })) });
+            const r = await window.kirim(o.url, { ...this.j, posting, baris: this.j.baris.filter((b) => b.akun_id).map((b) => ({ ...b, debit: baca(b.debit), kredit: baca(b.kredit) })) }, o.ubah ? 'PUT' : 'POST');
             window.location = r.ke;
         } catch (e) {
             this.galat = e.message;

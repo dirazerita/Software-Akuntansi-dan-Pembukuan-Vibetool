@@ -95,7 +95,7 @@ class PengaturanController extends Dasar
 
     public function pengguna()
     {
-        return view('pengaturan.pengguna', ['anggota' => Anggota::with('user', 'peran')->where('perusahaan_id', Konteks::id())->get(), 'peran' => Peran::orderBy('id')->get(), 'cabang' => Cabang::pluck('nama', 'id')]);
+        return view('pengaturan.pengguna', ['orang' => Anggota::with('user', 'peran')->where('perusahaan_id', Konteks::id())->get(), 'peran' => Peran::orderBy('id')->get(), 'cabang' => Cabang::pluck('nama', 'id')]);
     }
 
     private function cekPeran(int $id): Peran

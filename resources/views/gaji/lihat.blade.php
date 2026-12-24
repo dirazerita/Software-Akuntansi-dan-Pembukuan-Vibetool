@@ -1,0 +1,15 @@
+@extends('layouts.app', ['judul' => 'Gaji '.$p->nomor])
+@php use App\Akuntansi\Uang; $boleh = \App\Akuntansi\Konteks::boleh('gaji.buat'); $bln = \Illuminate\Support\Carbon::create($p->tahun, $p->bulan, 1)->translatedFormat('F Y'); @endphp
+@section('isi')
+<x-kepala :judul="($p->jenis === 'thr' ? 'THR ' : 'Gaji ').$bln" :sub="$p->nomor.', dicatat '.$p->tanggal->translatedFormat('j F Y')" :kembali="['/gaji', 'Penggajian']">
+    <a class="tbl" href="/gaji/{{ $p->id }}/slip" target="_blank"><x-ikon n="printer" />Semua slip</a><a class="tbl" href="/gaji/{{ $p->id }}/bank"><x-ikon n="download" />Berkas transfer bank</a>
+    @if ($boleh)@if ($p->status === 'draf')<form method="post" action="/gaji/{{ $p->id }}/hitung">@csrf<button class="tbl">Hitung ulang</button></form><form method="post" action="/gaji/{{ $p->id }}/posting">@csrf<button class="tbl tbl-utama">Catat gaji</button></form>@endif
+    <form method="post" action="/gaji/{{ $p->id }}/batal" data-tanya="{{ $p->status === 'draf' ? 'Hapus draf ini?' : 'Batalkan penggajian ini? Jurnalnya ikut dibatalkan.' }}">@csrf<button class="tbl tbl-bahaya">{{ $p->status === 'draf' ? 'Hapus draf' : 'Batalkan' }}</button></form>@endif
+</x-kepala>
+<x-ringkas :isi="[['Total pendapatan', $p->total_bruto], ['PPh 21', $p->total_pajak], ['Iuran BPJS perusahaan', (int) $p->slip->sum('bpjs_perusahaan')], ['Dibayarkan ke karyawan', $p->total_bersih]]" />
+@if ($boleh && $p->status === 'posting')<form method="post" action="/gaji/{{ $p->id }}/bayar" class="lembar mb-4 flex flex-wrap items-end gap-4 p-4">@csrf<x-pilihan nama="akun_kas_id" label="Dibayar dari" :dari="$kas" wajib /><x-isian nama="tanggal" label="Tanggal bayar" tipe="date" :nilai="today()->toDateString()" wajib /><button class="tbl tbl-utama">Catat pembayaran gaji</button></form>@endif
+<div class="lembar bungkus-lajur"><table class="lajur"><thead><tr><th>Karyawan</th><th>PTKP</th><th class="kanan">Pendapatan</th><th class="kanan">BPJS</th><th class="kanan">PPh 21</th><th class="kanan">Kasbon</th><th class="kanan">Potongan lain</th><th class="kanan">Dibawa pulang</th><th></th></tr></thead><tbody>
+    @foreach ($p->slip as $s)<tr><td><a class="font-medium" href="/karyawan/{{ $s->karyawan_id }}">{{ $s->karyawan->nama }}</a></td><td>{{ $s->rincian['ptkp'] ?? '' }}</td><td class="kanan">{{ Uang::tulis($s->pendapatan) }}</td><td class="kanan">{{ $s->bpjs_karyawan ? Uang::tulis($s->bpjs_karyawan) : '' }}</td><td class="kanan">{{ $s->pph21 ? Uang::tulis($s->pph21) : '' }}@if (($s->rincian['metode'] ?? '') === 'net' && $s->pph21)<span class="block text-sm text-tinta2">ditanggung perusahaan</span>@endif</td><td class="kanan">{{ $s->kasbon ? Uang::tulis($s->kasbon) : '' }}</td><td class="kanan">{{ $s->potongan ? Uang::tulis($s->potongan) : '' }}</td><td class="kanan font-semibold">{{ Uang::tulis($s->bersih) }}</td><td><a class="tbl tbl-kecil" href="/slip/{{ $s->id }}" target="_blank">Slip</a></td></tr>@endforeach
+</tbody></table></div>
+<x-jurnal :jurnal="$jurnal" />
+@endsection

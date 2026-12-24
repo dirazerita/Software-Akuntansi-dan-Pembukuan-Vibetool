@@ -23,8 +23,14 @@ final class Ekspor
 
         return match ($tipe) {
             'uang' => Uang::laporan((int) $v), 'qty' => Uang::tulisQty((int) $v), 'persen' => number_format($v / 10000, 1, ',', '.').'%', 'bulat' => number_format((int) $v, 0, ',', '.'),
-            'tanggal' => \Illuminate\Support\Carbon::parse($v)->translatedFormat('j M Y'), default => (string) $v,
+            'tanggal' => ! self::tgl($v) ? (string) $v : \Illuminate\Support\Carbon::parse($v)->translatedFormat('j M Y'), default => (string) $v,
         };
+    }
+
+    /** Baris jumlah dan judul mengisi kolom tanggal dengan teks. */
+    private static function tgl(mixed $v): bool
+    {
+        return $v instanceof \DateTimeInterface || preg_match('/^\d{4}-\d{2}-\d{2}/', (string) $v) === 1;
     }
 
     public static function kanan(string $tipe): bool
@@ -60,7 +66,7 @@ final class Ekspor
                     continue;
                 }
                 $c = Coordinate::stringFromColumnIndex($i + 1).$n;
-                match ($tipe) {
+                match ($tipe === 'tanggal' && ! self::tgl($v) ? 'teks' : $tipe) {
                     'uang' => $s->setCellValue($c, $v / 100)->getStyle($c)->getNumberFormat()->setFormatCode('#,##0.00;(#,##0.00);-'), 'qty' => $s->setCellValue($c, $v / 10000)->getStyle($c)->getNumberFormat()->setFormatCode('#,##0.####'),
                     'persen' => $s->setCellValue($c, $v / 1000000)->getStyle($c)->getNumberFormat()->setFormatCode('0.0%'), 'bulat' => $s->setCellValue($c, (int) $v),
                     'tanggal' => $s->setCellValue($c, Date::PHPToExcel(new \DateTime($v)))->getStyle($c)->getNumberFormat()->setFormatCode('dd/mm/yyyy'),

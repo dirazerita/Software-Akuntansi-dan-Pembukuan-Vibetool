@@ -28,7 +28,7 @@ final class MesinGerak
             $hasil = in_array($jenis, ['produksi', 'bongkar'], true) ? Produk::findOrFail($data['produk_id'] ?? 0) : null;
             $g = GerakStok::create([
                 'jenis' => $jenis, 'nomor' => ($data['nomor'] ?? null) ?: Nomor::berikut($jenis, $tanggal), 'tanggal' => $tanggal, 'gudang_id' => $gudang->id, 'gudang_tujuan_id' => $tujuan?->id,
-                'akun_id' => ($data['akun_id'] ?? null) ? Akun::findOrFail($data['akun_id'])->id : null, 'produk_id' => $hasil?->id,
+                'akun_id' => ($data['akun_id'] ?? null) ? Akun::findOrFail($data['akun_id'])->id : ($data['jenis'] === 'saldo_awal' ? Peta::id('saldo_awal') : null), 'produk_id' => $hasil?->id,
                 'qty_hasil' => (int) ($data['qty_hasil'] ?? 0), 'biaya_tambahan' => (int) ($data['biaya_tambahan'] ?? 0), 'keterangan' => $data['keterangan'] ?? null, 'dibuat_oleh' => auth()->id(),
             ]);
             $ada = false;
