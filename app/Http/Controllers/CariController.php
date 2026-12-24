@@ -9,6 +9,7 @@ use App\Models\Jurnal;
 use App\Models\Kontak;
 use App\Models\Pembayaran;
 use App\Models\Produk;
+use App\Support\Bahasa;
 use Illuminate\Http\Request;
 
 class CariController extends Dasar
@@ -17,15 +18,17 @@ class CariController extends Dasar
     {
         $c = trim((string) $r->q);
         $hanyaAkun = $r->hanya === 'akun';
+        // Nama akun bawaan tampil dalam bahasa pilihan, jadi harus bisa dicari dengan bahasa itu juga.
+        $lain = $c && Bahasa::kini() !== 'id' ? Akun::pluck('nama', 'id')->filter(fn ($n) => mb_stripos(Bahasa::t($n), $c) !== false)->keys() : [];
         $hasil = $hanyaAkun ? [] : Produk::with('satuanLain')->where('aktif', true)
             ->when($r->boolean('kasir'), fn ($q) => $q->where('dijual', true))->when($r->boolean('stok'), fn ($q) => $q->where('jenis', 'barang'))
             ->when($r->sisi === 'jual', fn ($q) => $q->where('dijual', true))->when($r->sisi === 'beli', fn ($q) => $q->where('dibeli', true)->where('jenis', '!=', 'bundel'))
             ->when($c, fn ($q) => $q->where(fn ($x) => $x->where('nama', 'like', "%{$c}%")->orWhere('kode', 'like', "%{$c}%")->orWhere('varian', 'like', "%{$c}%")->orWhere('barcode', $c)->orWhereHas('satuanLain', fn ($s) => $s->where('barcode', $c))))
             ->orderBy('nama')->limit($r->boolean('kasir') ? 60 : 25)->get()->map(fn ($p) => self::barang($p))->all();
         if ($hanyaAkun || $r->boolean('akun') && ($c || count($hasil) < 8)) {
-            foreach (Akun::where('aktif', true)->whereDoesntHave('anak')->whereNotIn('tipe', ['kas_bank'])->when($c, fn ($q) => $q->where(fn ($x) => $x->where('nama', 'like', "%{$c}%")->orWhere('kode', 'like', "{$c}%")))
+            foreach (Akun::where('aktif', true)->whereDoesntHave('anak')->whereNotIn('tipe', ['kas_bank'])->when($c, fn ($q) => $q->where(fn ($x) => $x->where('nama', 'like', "%{$c}%")->orWhere('kode', 'like', "{$c}%")->orWhereIn('id', $lain)))
                 ->when(! $c, fn ($q) => $q->whereIn('tipe', $r->sisi === 'jual' ? ['pendapatan', 'pendapatan_lain'] : ['beban', 'aset_tetap']))->orderBy('kode')->limit($hanyaAkun ? 60 : 15)->get() as $a) {
-                $hasil[] = ['id' => 'a'.$a->id, 'akun_id' => $a->id, 'jenis' => 'akun', 'nama' => $a->nama, 'label' => ($hanyaAkun ? '' : 'Akun ').$a->namaLengkap()];
+                $hasil[] = ['id' => 'a'.$a->id, 'akun_id' => $a->id, 'jenis' => 'akun', 'nama' => $a->nama, 'label' => Bahasa::t(($hanyaAkun ? '' : 'Akun ').$a->namaLengkap())];
             }
         }
 

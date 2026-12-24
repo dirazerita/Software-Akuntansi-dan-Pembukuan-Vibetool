@@ -158,7 +158,7 @@ class MasterController extends Dasar
                 $aturan[$n] = match ($t) { 'email' => "{$w}|email|max:255", 'tanggal' => "{$w}|date", 'bulat' => "{$w}|integer|min:0|max:99999", 'area' => "{$w}|string|max:5000", 'centang' => 'nullable', default => "{$w}|string|max:255" };
             }
         }
-        $r->validate($aturan, [], collect($d['isian'])->pluck(1, 0)->map(fn ($x) => mb_strtolower($x))->all());
+        $r->validate($aturan, [], collect($d['isian'])->pluck(1, 0)->map(fn ($x) => mb_strtolower(\App\Support\Bahasa::t($x)))->all());
         $isi = [];
         foreach ($d['isian'] as [$n, , $t]) {
             $v = $r->input($n);

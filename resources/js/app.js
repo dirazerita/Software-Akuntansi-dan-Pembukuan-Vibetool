@@ -6,6 +6,8 @@ import jurnal from './jurnal';
 import kasir from './kasir';
 import rakitan from './rakitan';
 
+const teks = (id, en) => (document.documentElement.lang === 'en' ? en : id);
+
 window.Angka = { baca, tulis, tulisQty };
 
 /** Kirim JSON dan tampilkan pesan kesalahan server apa adanya. */
@@ -18,7 +20,7 @@ window.kirim = async (url, isi, cara = 'POST') => {
     const j = await r.json().catch(() => ({}));
     if (!r.ok) {
         const salah = j.errors ? Object.values(j.errors).flat()[0] : null;
-        throw new Error(j.pesan || salah || (r.status === 419 ? 'Sesi berakhir. Muat ulang halaman ini.' : j.message) || 'Tidak bisa menyimpan. Coba lagi.');
+        throw new Error(j.pesan || salah || (r.status === 419 ? teks('Sesi berakhir. Muat ulang halaman ini.', 'Your session has ended. Reload this page.') : j.message) || teks('Tidak bisa menyimpan. Coba lagi.', 'Could not save. Try again.'));
     }
     return j;
 };

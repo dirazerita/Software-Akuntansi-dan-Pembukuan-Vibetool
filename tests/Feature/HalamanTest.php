@@ -6,6 +6,7 @@ use App\Akuntansi\Konteks;
 use App\Models\Dokumen;
 use App\Models\Perusahaan;
 use App\Models\User;
+use App\Support\Bahasa;
 use App\Support\DataContoh;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -27,6 +28,27 @@ class HalamanTest extends TestCase
     }
 
     public function test_semua_tautan_bisa_dibuka(): void
+    {
+        $this->jelajahi();
+    }
+
+    /** Setiap teks tetap di semua halaman harus ada di kamus, dan halamannya tetap bisa dibuka. */
+    public function test_semua_halaman_berbahasa_inggris(): void
+    {
+        $this->u->update(['bahasa' => 'en']);
+        Bahasa::kumpulkan();
+        $this->jelajahi();
+        foreach (['/masuk', '/daftar', '/lupa-sandi'] as $h) {
+            $this->withCookie('bahasa', 'en')->post('/keluar');
+            $this->withCookie('bahasa', 'en')->get($h);
+        }
+        // Yang sama di kedua bahasa: nama, singkatan, dan istilah pajak.
+        $sama = '/^[\W\d]*$|https?:|^[A-Z]{2,}\b|^(Data|Debit|Batch|Email|Label|Level|Margin|Model|Total|Subtotal|Status|Webhook|WhatsApp|PPh|Portal|Rp|No|Basis|Token|Bank|Barcode|Logo|SKU|FIFO|NPWP|Vibetool\.Id|Dibuat Oleh : Harindra Darmawan\. Powered By|Bahasa Indonesia|English|Normal|Transfer|KB|x)\b|^[,{]|^(Jl\. |Surabaya|Redirecting)/u';
+        $kurang = array_values(array_filter(array_map(fn ($x) => str_starts_with($x, 'S|') ? substr($x, 2) : '', Bahasa::terkumpul()), fn ($x) => $x !== '' && ! preg_match($sama, $x)));
+        $this->assertSame([], $kurang, implode("\n", $kurang));
+    }
+
+    private function jelajahi(): void
     {
         $antre = ['/'];
         $sudah = [];

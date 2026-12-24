@@ -1,7 +1,8 @@
 @php
-    use App\Laporan\Rakitan; use App\Akuntansi\Konteks;
+    use App\Laporan\Rakitan; use App\Akuntansi\Konteks; use App\Support\Bahasa;
     $r = Rakitan::rapikan($s->get('rakit')); $semua = Rakitan::sumber();
     $sumber = array_filter($semua, fn ($x) => Konteks::boleh($x['izin'].'.lihat') || Konteks::boleh('laporan.lihat'));
+    $js = array_map(fn ($x) => ['kolom' => array_map(fn ($k) => [Bahasa::t($k[0]), $k[1]], $x['kolom'])] + $x, $sumber);
     $contoh = [
         'Laba per pelanggan' => ['judul' => 'Laba per pelanggan', 'sumber' => 'penjualan', 'grup' => ['kontak'], 'kolom' => ['nilai', 'hpp', 'laba'], 'hitung' => [['nama' => 'Margin', 'a' => 'laba', 'op' => '%', 'b' => 'nilai']], 'urut' => 'laba', 'turun' => true],
         'Penjualan per kota dan kategori' => ['judul' => 'Penjualan per kota dan kategori', 'sumber' => 'penjualan', 'grup' => ['kota', 'kategori'], 'kolom' => ['qty', 'nilai']],
@@ -9,7 +10,7 @@
         'Produk yang nilainya mengendap' => ['judul' => 'Produk yang nilainya mengendap', 'sumber' => 'produk', 'kolom' => ['kode_produk', 'produk', 'stok', 'nilai_stok'], 'urut' => 'nilai_stok', 'turun' => true, 'batas' => 20],
     ];
 @endphp
-<form class="lembar tanpa-cetak mb-4" x-data="rakitan({{ Js::from(['susunan' => $r, 'sumber' => $sumber]) }})">
+<form class="lembar tanpa-cetak mb-4" x-data="rakitan({{ Js::from(['susunan' => $r, 'sumber' => $js]) }})">
     <input type="hidden" name="rakit" :value="isi">@if ($tersimpan)<input type="hidden" name="tersimpan" value="{{ $tersimpan->id }}">@endif
     <div class="flex flex-wrap items-end gap-3 border-b border-garis2 p-4">
         <label class="label mb-0">Data<select x-model="r.sumber" @change="gantiSumber()" class="isian">@foreach ($sumber as $k2 => $x)<option value="{{ $k2 }}">{{ $x['label'] }}</option>@endforeach</select></label>

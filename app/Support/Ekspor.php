@@ -41,15 +41,15 @@ final class Ekspor
     {
         $b = new Spreadsheet;
         $s = $b->getActiveSheet();
-        $s->setTitle(mb_substr(preg_replace('/[\\\\\/\?\*\[\]:]/', ' ', $t->judul), 0, 31));
+        $s->setTitle(mb_substr(preg_replace('/[\\\\\/\?\*\[\]:]/', ' ', Bahasa::t($t->judul)), 0, 31));
         $s->setCellValueExplicit('A1', Konteks::perusahaan()->nama, DataType::TYPE_STRING);
-        $s->setCellValueExplicit('A2', $t->judul, DataType::TYPE_STRING);
-        $s->setCellValueExplicit('A3', $t->sub, DataType::TYPE_STRING);
+        $s->setCellValueExplicit('A2', Bahasa::t($t->judul), DataType::TYPE_STRING);
+        $s->setCellValueExplicit('A3', Bahasa::t($t->sub), DataType::TYPE_STRING);
         $s->getStyle('A1:A2')->getFont()->setBold(true)->setSize(13);
         $akhir = Coordinate::stringFromColumnIndex(count($t->kolom));
         foreach ($t->kolom as $i => [$label, $tipe]) {
             $k = Coordinate::stringFromColumnIndex($i + 1);
-            $s->setCellValueExplicit("{$k}5", $label, DataType::TYPE_STRING);
+            $s->setCellValueExplicit("{$k}5", Bahasa::t($label), DataType::TYPE_STRING);
             $s->getColumnDimension($k)->setWidth($i === 0 ? 42 : (self::kanan($tipe) ? 18 : 24));
             if (self::kanan($tipe)) {
                 $s->getStyle("{$k}5")->getAlignment()->setHorizontal('right');
@@ -69,7 +69,7 @@ final class Ekspor
                     'uang' => $s->setCellValue($c, $v / 100)->getStyle($c)->getNumberFormat()->setFormatCode('#,##0.00;(#,##0.00);-'), 'qty' => $s->setCellValue($c, $v / 10000)->getStyle($c)->getNumberFormat()->setFormatCode('#,##0.####'),
                     'persen' => $s->setCellValue($c, $v / 1000000)->getStyle($c)->getNumberFormat()->setFormatCode('0.0%'), 'bulat' => $s->setCellValue($c, (int) $v),
                     'tanggal' => $s->setCellValue($c, Date::PHPToExcel(new \DateTime($v)))->getStyle($c)->getNumberFormat()->setFormatCode('dd/mm/yyyy'),
-                    default => $s->setCellValueExplicit($c, (string) $v, DataType::TYPE_STRING),
+                    default => $s->setCellValueExplicit($c, Bahasa::t((string) $v), DataType::TYPE_STRING),
                 };
             }
             if ($x['level']) {
@@ -85,7 +85,7 @@ final class Ekspor
             $n++;
         }
         foreach ($t->catatan as $c) {
-            $s->setCellValueExplicit('A'.++$n, $c, DataType::TYPE_STRING);
+            $s->setCellValueExplicit('A'.++$n, Bahasa::t($c), DataType::TYPE_STRING);
         }
         $s->freezePane('B6');
         $f = tempnam(sys_get_temp_dir(), 'xls');
@@ -100,7 +100,7 @@ final class Ekspor
     {
         $f = fopen('php://temp', 'r+');
         fwrite($f, "\xEF\xBB\xBF");
-        fputcsv($f, array_column($t->kolom, 0), ';', '"', '');
+        fputcsv($f, Bahasa::daftar(array_column($t->kolom, 0)), ';', '"', '');
         foreach ($t->baris as $b) {
             $r = [];
             foreach ($t->kolom as $i => [, $tipe]) {
@@ -108,7 +108,7 @@ final class Ekspor
                 $r[] = $v === null ? '' : match ($tipe) {
                     'uang' => str_replace('.', ',', Uang::polos((int) $v)), 'qty' => str_replace('.', ',', (string) ($v / 10000)), 'persen' => str_replace('.', ',', (string) ($v / 10000)),
                     // Cegah teks dijalankan sebagai rumus di Excel.
-                    default => preg_match('/^[=+\-@\t]/', (string) $v) && ! is_numeric($v) ? "'".$v : $v,
+                    default => preg_match('/^[=+\-@\t]/', (string) $v) && ! is_numeric($v) ? "'".$v : (is_string($v) ? Bahasa::t($v) : $v),
                 };
             }
             fputcsv($f, $r, ';', '"', '');

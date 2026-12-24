@@ -1,7 +1,7 @@
 {{-- Pilihan yang bisa dicari. daftar: [[id, label], ...] atau url ke pencarian server. --}}
 @props(['nama', 'label' => null, 'nilai' => '', 'teks' => '', 'daftar' => null, 'url' => null, 'petunjuk' => null, 'wajib' => false, 'lebar' => '', 'contoh' => 'Ketik untuk mencari'])
 @php $id = 'c-'.str_replace(['[', ']', '.'], '-', $nama); @endphp
-<div class="{{ $lebar }}" x-data="pilih({{ Js::from(['nilai' => old($nama, $nilai), 'label' => $teks, 'daftar' => $daftar, 'url' => $url]) }})" {{ $attributes }}>
+<div class="{{ $lebar }}" x-data="pilih({{ Js::from(['nilai' => old($nama, $nilai), 'label' => \App\Support\Bahasa::t($teks), 'daftar' => $daftar === null ? null : \App\Support\Bahasa::daftar(collect($daftar)->all()), 'url' => $url]) }})" {{ $attributes }}>
     @if ($label)<label class="label" for="{{ $id }}">{{ $label }}</label>@endif
     <div class="relative">
         <input id="{{ $id }}" class="isian pr-8" x-model="teks" @focus="cari()" @input="cari()" @blur="tutup()" @keydown="tombol($event)" placeholder="{{ $contoh }}" autocomplete="off" role="combobox" :aria-expanded="buka" @required($wajib)>

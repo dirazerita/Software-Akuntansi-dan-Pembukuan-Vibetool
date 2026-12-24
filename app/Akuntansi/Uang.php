@@ -165,6 +165,9 @@ final class Uang
 
     public static function terbilang(int $sen): string
     {
+        if (\App\Support\Bahasa::kini() === 'en') {
+            return ($sen < 0 ? 'minus ' : '').self::terbilangInggris(intdiv(abs($sen), 100)).(($p = abs($sen) % 100) ? ' point '.self::terbilangInggris($p) : '').' rupiah';
+        }
         $n = intdiv(abs($sen), 100);
         $teks = $n === 0 ? 'nol' : trim(self::eja($n));
         $pecahan = abs($sen) % 100;
@@ -191,5 +194,18 @@ final class Uang
             $n < 1_000_000_000_000 => self::eja(intdiv($n, 1_000_000_000)).' miliar'.self::eja($n % 1_000_000_000),
             default => self::eja(intdiv($n, 1_000_000_000_000)).' triliun'.self::eja($n % 1_000_000_000_000),
         };
+    }
+
+    private static function terbilangInggris(int $n): string
+    {
+        $satu = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+        $puluh = [2 => 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+        foreach ([1000000000000 => 'trillion', 1000000000 => 'billion', 1000000 => 'million', 1000 => 'thousand', 100 => 'hundred'] as $b => $l) {
+            if ($n >= $b) {
+                return self::terbilangInggris(intdiv($n, $b)).' '.$l.($n % $b ? ' '.self::terbilangInggris($n % $b) : '');
+            }
+        }
+
+        return $n < 20 ? $satu[$n] : $puluh[intdiv($n, 10)].($n % 10 ? '-'.$satu[$n % 10] : '');
     }
 }

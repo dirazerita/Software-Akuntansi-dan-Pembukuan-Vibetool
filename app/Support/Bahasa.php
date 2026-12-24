@@ -21,7 +21,12 @@ final class Bahasa
 
     private const ATRIBUT = '/(\s(?:placeholder|title|aria-label|alt|data-tanya)=")([^"]*)(")/';
 
+    /** Atribut Alpine dan onclick: hanya teks berkutip tunggal di dalamnya yang diterjemahkan. */
+    private const SKRIP = '/(\s(?:x-text|:aria-label|:title|:placeholder|onclick|@click)=")([^"]*)(")/';
+
     private const POTONG = '~(<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<textarea\b.*?</textarea>|<pre\b.*?</pre>|<(?:[^"\'<>]++|"[^"]*+"|\'[^\']*+\')*+>)~s';
+
+    private const BULAN = 'Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember|January|February|March|May|June|July|August|October|December';
 
     private static string $kini = 'id';
 
@@ -31,6 +36,9 @@ final class Bahasa
     /** @var array<int,array{0:string,1:string,2:string}>|null potongan terpanjang, pola, terjemahan */
     private static ?array $pola = null;
 
+    /** @var array<string,string>|null kamus dengan kunci huruf kecil */
+    private static ?array $kecil = null;
+
     /** @var array<string,string> */
     private static array $ingat = [];
 
@@ -39,7 +47,11 @@ final class Bahasa
 
     public static function pakai(?string $b): void
     {
-        self::$kini = isset(self::PILIHAN[$b]) ? $b : 'id';
+        $b = isset(self::PILIHAN[$b]) ? $b : 'id';
+        if ($b !== self::$kini) {
+            [self::$kamus, self::$kecil, self::$pola, self::$ingat] = [null, null, null, []];
+        }
+        self::$kini = $b;
         app()->setLocale(self::$kini);
     }
 
@@ -97,6 +109,9 @@ final class Bahasa
                 $bagian[$i] = preg_match('/\pL/u', $b) ? self::teks($b) : $b;
             } elseif (str_contains($b, '="') && $b[1] !== '!') {
                 $bagian[$i] = preg_replace_callback(self::ATRIBUT, fn ($m) => $m[1].self::teks($m[2]).$m[3], $b);
+                if (str_contains($b, "'")) {
+                    $bagian[$i] = preg_replace_callback(self::SKRIP, fn ($m) => $m[1].preg_replace_callback("/'((?:[^'\\\\]|\\\\.)+)'/u", self::literal(...), $m[2]).$m[3], $bagian[$i]);
+                }
             }
         }
         $h = str_replace([self::A, self::Z], '', implode('', $bagian));
@@ -121,6 +136,37 @@ final class Bahasa
         }
 
         return self::isikan($kunci, $isi);
+    }
+
+    /** Teks berkutip di dalam ekspresi JavaScript, misalnya x-text="n ? 'Kirim' : 'Pilih dulu'". Nama kunci seperti 'bundel' dilewati. */
+    private static function literal(array $m): string
+    {
+        [$kunci, $isi] = self::pisah($m[1]);
+        $inti = trim($kunci);
+        if (! preg_match('/^\p{Lu}|\s\pL|\pL\s/u', $kunci) || str_contains($kunci, '://')) {
+            return $m[0];
+        }
+        $t = self::cari($inti, false);
+        if ($t === $inti) {
+            return $m[0];
+        }
+        $t = e(addcslashes($t, "'\\"));
+
+        return "'".str_replace($inti, self::isikan($t, $isi), $kunci)."'";
+    }
+
+    /** Label pilihan [id, label] atau daftar label untuk dipakai JavaScript. */
+    public static function daftar(array $d): array
+    {
+        return self::menandai() ? array_map(function ($x) {
+            foreach (is_array($x) ? ['label', 1] : [] as $k) {
+                if (is_string($x[$k] ?? null)) {
+                    $x[$k] = self::t($x[$k]);
+                }
+            }
+
+            return is_string($x) ? self::t($x) : $x;
+        }, $d) : $d;
     }
 
     /** @return array{0:string,1:string[]} teks dengan {} di tempat bagian dinamis, dan bagian-bagiannya */
@@ -188,9 +234,26 @@ final class Bahasa
             return self::$ingat[$s];
         }
         $k = self::kamus();
+        self::$kecil ??= array_change_key_case(array_filter($k, fn ($x) => ! str_contains($x, '{') && strlen($x) < 60, ARRAY_FILTER_USE_KEY));
         $h = $k[$s] ?? null;
-        if ($h === null && $dinamis && preg_match('/\pL{2}.*\s/u', $s)) {
-            $h = self::cariPola($s);
+        // Akun ditulis dengan kodenya: "1-10001 Kas".
+        if ($h === null && $dinamis && preg_match('/^(\s*(?:Akun )?\d[\d.\-]*) (.+)$/u', $s, $m) && isset($k[$m[2]])) {
+            $h = str_replace('Akun ', 'Account ', $m[1]).' '.$k[$m[2]];
+        }
+        if ($h === null && $dinamis) {
+            $h = match (true) {
+                // Judul halaman: "Anggaran | Akuntansi Vibetool".
+                str_ends_with($s, ' | ') => self::cari(substr($s, 0, -3), true).' | ',
+                // "Faktur penjualan INV/2026/07/0001, Kedai Senja" atau "Pajak Agustus 2026"
+                preg_match('#^(\pL[\pL ]+?) ([A-Z]{2,5}/\S+.*|\d{4}|-?\(?(?:Rp|[A-Z]{3} )[\d.,]+\)?|(?:'.self::BULAN.') \d{4})$#u', $s, $m) && isset($k[$m[1]]) => (str_contains($m[2], '/') ? preg_replace('/(?<=[a-z])s$/', '', $k[$m[1]]) : $k[$m[1]]).' '.$m[2],
+                preg_match('/\pL{2}/u', $s) === 1 && preg_match('/\S\s+\S/u', $s) === 1 => self::cariPola($s),
+                default => null,
+            };
+        }
+        // "faktur pembelian" di tengah kalimat, "Kategori Produk" di judul.
+        if ($h === null && isset(self::$kecil[$r = mb_strtolower($s)])) {
+            $t = self::$kecil[$r];
+            $h = $s === $r && ! preg_match('/^\p{Lu}{2}/u', $t) ? mb_strtolower(mb_substr($t, 0, 1)).mb_substr($t, 1) : $t;
         }
         // Kalimat dengan titik di akhir sering muncul juga tanpa titik.
         if ($h === null && str_ends_with($s, '.') && isset($k[$x = substr($s, 0, -1)])) {
@@ -203,7 +266,7 @@ final class Bahasa
             self::$ingat = [];
         }
 
-        return self::$ingat[$s] = $h ?? $s;
+        return self::$ingat[$s] = self::$kini === 'id' ? $s : $h ?? $s;
     }
 
     private static function cariPola(string $s): ?string
@@ -212,7 +275,7 @@ final class Bahasa
             if (str_contains($s, $inti) && preg_match($pola, $s, $m)) {
                 array_shift($m);
 
-                return self::isikan($t, array_map(fn ($x) => self::kamus()[$x] ?? $x, $m));
+                return self::isikan($t, array_map(fn ($x) => preg_match('/\pL{3}/u', $x) ? self::cari($x, true) : $x, $m));
             }
         }
 
@@ -229,10 +292,12 @@ final class Bahasa
             $potong = explode('{}', $k);
             $inti = collect($potong)->sortByDesc(fn ($x) => strlen($x))->first();
             // Pola yang nyaris tanpa kata tetap akan cocok dengan data apa pun.
-            if (preg_match_all('/\pL/u', implode('', $potong)) < 5) {
+            if (preg_match_all('/\pL/u', implode('', $potong)) < 5 && ! preg_match('/^(\{\} \pL{3,4}|Ubah \{\}|Halo, \{\})$/u', $k)) {
                 continue;
             }
-            $h[] = [$inti, '/^'.implode('(.*?)', array_map(fn ($x) => preg_quote($x, '/'), $potong)).'$/us', $t, strlen(implode('', $potong))];
+            // "{} barang" hanya untuk angka, supaya "Persediaan barang" tidak ikut cocok.
+            $angka = preg_match('/^\{\} \pL{3,8}$/u', $k) ? '([\d.,]+)' : '(.*?)';
+            $h[] = [$inti, '/^'.implode($angka, array_map(fn ($x) => preg_quote($x, '/'), $potong)).'$/us', $t, strlen(implode('', $potong))];
         }
         usort($h, fn ($a, $b) => $b[3] <=> $a[3]);
 
@@ -261,6 +326,6 @@ final class Bahasa
     /** Lupakan isi proses sebelumnya; dipakai uji. */
     public static function lupakan(): void
     {
-        [self::$kini, self::$kamus, self::$pola, self::$ingat] = ['id', null, null, []];
+        [self::$kini, self::$kamus, self::$kecil, self::$pola, self::$ingat] = ['id', null, null, null, []];
     }
 }

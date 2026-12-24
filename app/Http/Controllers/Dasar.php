@@ -10,6 +10,7 @@ use App\Models\Gudang;
 use App\Models\Kontak;
 use App\Models\Pajak;
 use App\Models\Proyek;
+use App\Support\Bahasa;
 use Illuminate\Http\Request;
 
 abstract class Dasar
@@ -23,7 +24,7 @@ abstract class Dasar
     public static function akun(?array $tipe = null): array
     {
         return Akun::where('aktif', true)->when($tipe, fn ($q) => $q->whereIn('tipe', $tipe))->whereDoesntHave('anak')->orderBy('kode')->get()
-            ->map(fn ($a) => ['id' => $a->id, 'label' => $a->namaLengkap()])->all();
+            ->map(fn ($a) => ['id' => $a->id, 'label' => Bahasa::t($a->namaLengkap())])->all();
     }
 
     public static function dimensi(): array
