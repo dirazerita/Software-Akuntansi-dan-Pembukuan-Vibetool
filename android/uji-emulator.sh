@@ -1,6 +1,7 @@
 #!/bin/bash
 # Memasang aplikasi di emulator yang sudah menyala, menjalankan uji, lalu mengambil gambarnya.
 set -u
+adb shell settings put global hide_error_dialogs 1
 P=id.vibetool.akuntansi
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk || exit 1
 adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk || exit 1

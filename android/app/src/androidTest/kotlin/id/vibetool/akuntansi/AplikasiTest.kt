@@ -39,10 +39,10 @@ class AplikasiTest {
 
     @Before
     fun bersihkan() {
-        // Emulator yang baru menyala kadang menutup layar dengan "System UI isn't responding", yang bukan milik aplikasi ini.
+        // Emulator yang baru menyala kadang menutup layar dengan "Pixel Launcher isn't responding", yang bukan milik aplikasi ini.
         hp.executeShellCommand("settings put global hide_error_dialogs 1")
         hp.wakeUp()
-        hp.waitForIdle()
+        singkirkanDialogLain()
         Setelan(c).apply {
             alamat = null
             kunci = false
@@ -72,7 +72,10 @@ class AplikasiTest {
     @Test
     fun alurDariAlamatSampaiUnduhLaporan() {
         val s = ActivityScenario.launch<UtamaActivity>(Intent(c, UtamaActivity::class.java))
-        val isian = hp.wait(Until.findObject(By.clazz("android.widget.EditText")), 60_000)
+        val isian = sampai(90_000) {
+            singkirkanDialogLain()
+            hp.findObject(By.clazz("android.widget.EditText"))
+        }
         gambar("1-alamat")
         if (isian == null) throw AssertionError("Isian alamat tidak tampil. Di layar: ${hp.currentPackageName}, " + hp.findObjects(By.textContains("")).mapNotNull { it.text }.take(12))
         isian.text = server
@@ -145,6 +148,12 @@ class AplikasiTest {
             hp.pressBack()
             hp.executeShellCommand("locksettings clear --old 2468")
         }
+    }
+
+    /** Hanya menutup dialog milik aplikasi lain; bila aplikasi ini sendiri yang macet, ujinya harus gagal. */
+    private fun singkirkanDialogLain() {
+        val d = hp.findObject(By.textContains("isn't responding")) ?: return
+        if (!d.text.orEmpty().contains(c.getString(R.string.nama_aplikasi))) hp.findObject(By.text("Close app"))?.click()
     }
 
     private fun buka(s: ActivityScenario<UtamaActivity>, jalur: String) = s.onActivity { it.web.loadUrl(server + jalur) }
