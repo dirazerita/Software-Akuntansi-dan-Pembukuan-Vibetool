@@ -8,6 +8,8 @@ class AsetRiwayat extends Dasar
 {
     protected $table = 'aset_riwayat';
 
+    protected $attributes = ['jumlah' => 0, 'unit' => 0];
+
     protected bool $audit = false;
 
     protected $casts = ['tanggal' => \App\Casts\Tanggal::class];

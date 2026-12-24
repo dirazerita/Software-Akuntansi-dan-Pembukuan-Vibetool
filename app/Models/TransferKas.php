@@ -8,6 +8,8 @@ class TransferKas extends Dasar
 {
     protected $table = 'transfer_kas';
 
+    protected $attributes = ['biaya_admin' => 0, 'kurs' => 10000];
+
     protected $casts = ['tanggal' => \App\Casts\Tanggal::class];
 
     public function dari(): BelongsTo

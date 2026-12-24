@@ -10,6 +10,8 @@ class Pembayaran extends Dasar
 {
     protected $table = 'pembayaran';
 
+    protected $attributes = ['status' => 'posting', 'metode' => 'transfer', 'mata_uang' => 'IDR', 'kurs' => 10000, 'jumlah' => 0, 'biaya_admin' => 0, 'uang_muka' => 0];
+
     protected $casts = ['tanggal' => \App\Casts\Tanggal::class];
 
     public const METODE = ['tunai' => 'Tunai', 'transfer' => 'Transfer bank', 'qris' => 'QRIS', 'kartu' => 'Kartu', 'giro' => 'Cek atau giro', 'uang_muka' => 'Potong uang muka', 'daring' => 'Bayar daring', 'lain' => 'Lainnya'];

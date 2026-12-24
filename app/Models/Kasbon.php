@@ -8,6 +8,8 @@ class Kasbon extends Dasar
 {
     protected $table = 'kasbon';
 
+    protected $attributes = ['terbayar' => 0, 'status' => 'berjalan'];
+
     protected $casts = ['tanggal' => \App\Casts\Tanggal::class];
 
     public function karyawan(): BelongsTo

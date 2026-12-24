@@ -9,6 +9,8 @@ class Jurnal extends Dasar
 {
     protected $table = 'jurnal';
 
+    protected $attributes = ['jenis' => 'umum', 'status' => 'posting', 'total' => 0];
+
     protected $casts = ['tanggal' => \App\Casts\Tanggal::class, 'balik_pada' => \App\Casts\Tanggal::class];
 
     public const JENIS = [

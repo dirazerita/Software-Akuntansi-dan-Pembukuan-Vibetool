@@ -8,6 +8,8 @@ class Aktivitas extends Dasar
 {
     protected $table = 'aktivitas';
 
+    protected $attributes = ['jenis' => 'catatan', 'selesai' => false];
+
     protected bool $audit = false;
 
     protected $casts = ['tindak_lanjut' => \App\Casts\Tanggal::class, 'selesai' => 'boolean'];

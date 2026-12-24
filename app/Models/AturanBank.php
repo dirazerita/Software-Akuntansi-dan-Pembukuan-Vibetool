@@ -8,6 +8,8 @@ class AturanBank extends Dasar
 {
     protected $table = 'aturan_bank';
 
+    protected $attributes = ['urutan' => 10, 'arah' => 'keduanya', 'otomatis' => false, 'aktif' => true];
+
     protected $casts = ['otomatis' => 'boolean', 'aktif' => 'boolean'];
 
     public function akun(): BelongsTo

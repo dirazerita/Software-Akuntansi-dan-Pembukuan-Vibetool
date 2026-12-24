@@ -8,6 +8,8 @@ class JurnalBaris extends Dasar
 {
     protected $table = 'jurnal_baris';
 
+    protected $attributes = ['posting' => true, 'debit' => 0, 'kredit' => 0];
+
     public $timestamps = false;
 
     protected bool $audit = false;

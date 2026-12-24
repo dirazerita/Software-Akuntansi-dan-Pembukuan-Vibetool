@@ -8,6 +8,8 @@ class StokMutasi extends Dasar
 {
     protected $table = 'stok_mutasi';
 
+    protected $attributes = ['tetap' => 0];
+
     public $timestamps = false;
 
     protected bool $audit = false;

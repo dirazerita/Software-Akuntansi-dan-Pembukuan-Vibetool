@@ -9,6 +9,8 @@ class Pajak extends Dasar
 {
     protected $table = 'pajak';
 
+    protected $attributes = ['dpp_pembilang' => 1, 'dpp_penyebut' => 1, 'pemotongan' => false, 'aktif' => true];
+
     protected $casts = ['pemotongan' => 'boolean', 'aktif' => 'boolean'];
 
     public function akunJual(): BelongsTo

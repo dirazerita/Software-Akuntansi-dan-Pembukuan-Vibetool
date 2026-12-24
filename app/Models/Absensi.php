@@ -8,6 +8,8 @@ class Absensi extends Dasar
 {
     protected $table = 'absensi';
 
+    protected $attributes = ['status' => 'hadir', 'lembur_menit' => 0];
+
     protected bool $audit = false;
 
     protected $casts = ['tanggal' => \App\Casts\Tanggal::class];

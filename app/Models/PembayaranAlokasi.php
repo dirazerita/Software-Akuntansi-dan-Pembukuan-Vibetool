@@ -9,6 +9,8 @@ class PembayaranAlokasi extends Model
 {
     protected $table = 'pembayaran_alokasi';
 
+    protected $attributes = ['diskon' => 0, 'potongan' => 0, 'nilai_dasar' => 0];
+
     protected $guarded = ['id'];
 
     public $timestamps = false;

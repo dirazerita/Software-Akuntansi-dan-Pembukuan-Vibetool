@@ -8,6 +8,8 @@ class Amortisasi extends Dasar
 {
     protected $table = 'amortisasi';
 
+    protected $attributes = ['jenis' => 'beban', 'diakui' => 0, 'sudah' => 0, 'status' => 'berjalan'];
+
     protected $casts = ['mulai' => \App\Casts\Tanggal::class];
 
     public function akunAsal(): BelongsTo

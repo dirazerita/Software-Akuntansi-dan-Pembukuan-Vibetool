@@ -9,6 +9,8 @@ class Peluang extends Dasar
 {
     protected $table = 'peluang';
 
+    protected $attributes = ['tahap' => 'baru', 'nilai' => 0];
+
     protected $casts = ['perkiraan_tutup' => \App\Casts\Tanggal::class];
 
     public function kontak(): BelongsTo

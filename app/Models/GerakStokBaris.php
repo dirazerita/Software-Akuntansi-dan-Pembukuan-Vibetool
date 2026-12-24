@@ -9,6 +9,8 @@ class GerakStokBaris extends Model
 {
     protected $table = 'gerak_stok_baris';
 
+    protected $attributes = ['qty_buku' => 0];
+
     protected $guarded = ['id'];
 
     public $timestamps = false;

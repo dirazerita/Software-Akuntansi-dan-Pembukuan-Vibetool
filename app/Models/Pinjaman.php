@@ -9,6 +9,8 @@ class Pinjaman extends Dasar
 {
     protected $table = 'pinjaman';
 
+    protected $attributes = ['arah' => 'utang', 'metode' => 'anuitas', 'status' => 'berjalan'];
+
     protected $casts = ['tanggal' => \App\Casts\Tanggal::class];
 
     public function angsuran(): HasMany

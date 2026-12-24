@@ -9,6 +9,8 @@ class ProdukHarga extends Model
 {
     protected $table = 'produk_harga';
 
+    protected $attributes = ['min_qty' => 10000];
+
     protected $guarded = ['id'];
 
     public $timestamps = false;

@@ -10,6 +10,8 @@ class Dokumen extends Dasar
 {
     protected $table = 'dokumen';
 
+    protected $attributes = ['status' => 'draf', 'mata_uang' => 'IDR', 'kurs' => 10000, 'termasuk_pajak' => false, 'subtotal' => 0, 'diskon_persen' => 0, 'diskon' => 0, 'ongkir' => 0, 'dpp' => 0, 'pajak' => 0, 'potongan_pajak' => 0, 'pembulatan' => 0, 'total' => 0, 'total_dasar' => 0, 'terbayar' => 0, 'terbayar_dasar' => 0];
+
     protected $casts = ['tanggal' => \App\Casts\Tanggal::class, 'jatuh_tempo' => \App\Casts\Tanggal::class, 'kustom' => 'array', 'meta' => 'array', 'termasuk_pajak' => 'boolean', 'dilihat_pada' => 'datetime', 'dikirim_pada' => 'datetime'];
 
     protected $hidden = ['token'];

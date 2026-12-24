@@ -9,6 +9,8 @@ class GerakStok extends Dasar
 {
     protected $table = 'gerak_stok';
 
+    protected $attributes = ['qty_hasil' => 0, 'biaya_tambahan' => 0, 'nilai' => 0, 'status' => 'posting'];
+
     protected $casts = ['tanggal' => \App\Casts\Tanggal::class];
 
     public function baris(): HasMany

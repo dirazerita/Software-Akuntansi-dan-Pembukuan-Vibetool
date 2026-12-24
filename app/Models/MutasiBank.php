@@ -8,6 +8,8 @@ class MutasiBank extends Dasar
 {
     protected $table = 'mutasi_bank';
 
+    protected $attributes = ['status' => 'baru'];
+
     protected bool $audit = false;
 
     protected $casts = ['tanggal' => \App\Casts\Tanggal::class];

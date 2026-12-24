@@ -8,6 +8,8 @@ class TautanBayar extends Dasar
 {
     protected $table = 'tautan_bayar';
 
+    protected $attributes = ['status' => 'menunggu'];
+
     public function dokumen(): BelongsTo
     {
         return $this->belongsTo(Dokumen::class);

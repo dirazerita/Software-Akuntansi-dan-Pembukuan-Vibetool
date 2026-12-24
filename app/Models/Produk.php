@@ -12,6 +12,8 @@ class Produk extends Dasar
 {
     protected $table = 'produk';
 
+    protected $attributes = ['jenis' => 'barang', 'satuan' => 'pcs', 'harga_jual' => 0, 'harga_beli' => 0, 'harga_minimum' => 0, 'stok_minimum' => 0, 'jumlah_pesan' => 0, 'lacak' => 'tidak', 'stok' => 0, 'nilai_stok' => 0, 'dijual' => true, 'dibeli' => true, 'aktif' => true];
+
     protected $casts = ['kustom' => 'array', 'dijual' => 'boolean', 'dibeli' => 'boolean', 'aktif' => 'boolean'];
 
     public const JENIS = ['barang' => 'Barang berstok', 'jasa' => 'Jasa', 'nonstok' => 'Barang tanpa stok', 'bundel' => 'Paket (bundel)'];

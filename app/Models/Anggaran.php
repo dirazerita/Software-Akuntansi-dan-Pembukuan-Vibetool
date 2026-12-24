@@ -9,6 +9,8 @@ class Anggaran extends Dasar
 {
     protected $table = 'anggaran';
 
+    protected $attributes = ['aktif' => true];
+
     protected $casts = ['aktif' => 'boolean'];
 
     public function baris(): HasMany

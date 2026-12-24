@@ -8,6 +8,8 @@ class Gudang extends Dasar
 {
     protected $table = 'gudang';
 
+    protected $attributes = ['jenis' => 'biasa', 'utama' => false, 'aktif' => true];
+
     protected $casts = ['utama' => 'boolean', 'aktif' => 'boolean'];
 
     public static function utama(): self

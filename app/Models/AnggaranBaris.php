@@ -9,6 +9,8 @@ class AnggaranBaris extends Model
 {
     protected $table = 'anggaran_baris';
 
+    protected $attributes = ['jumlah' => 0];
+
     protected $guarded = ['id'];
 
     public $timestamps = false;

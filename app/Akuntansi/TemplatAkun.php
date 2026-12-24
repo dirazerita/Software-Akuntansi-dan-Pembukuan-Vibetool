@@ -49,7 +49,7 @@ final class TemplatAkun
         ['3100', 'Modal', 'ekuitas', 'modal'],
         ['3200', 'Pengambilan pemilik', 'ekuitas', 'prive'],
         ['3300', 'Laba ditahan', 'ekuitas', 'laba_ditahan'],
-        ['3400', 'Surplus revaluasi', 'ekuitas', 'surplus_revaluasi'],
+        ['3400', 'Surplus revaluasi', 'ekuitas', 'surplus_revaluasi', ['arus' => 'investasi']],
         ['3900', 'Penyeimbang saldo awal', 'ekuitas', 'saldo_awal'],
         ['4100', 'Penjualan', 'pendapatan', 'pendapatan'],
         ['4110', 'Pendapatan jasa', 'pendapatan', 'pendapatan_jasa'],

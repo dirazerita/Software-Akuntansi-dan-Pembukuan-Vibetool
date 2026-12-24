@@ -10,6 +10,8 @@ class Akun extends Dasar
 {
     protected $table = 'akun';
 
+    protected $attributes = ['koreksi_fiskal' => 'tidak', 'koreksi_persen' => 1000000, 'aktif' => true];
+
     protected $casts = ['aktif' => 'boolean'];
 
     /** tipe => [label, kelompok, saldo normal debit?, arus kas, kategori PSAK 118] */

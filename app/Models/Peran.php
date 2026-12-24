@@ -6,6 +6,8 @@ class Peran extends Dasar
 {
     protected $table = 'peran';
 
+    protected $attributes = ['pemilik' => false];
+
     protected $casts = ['izin' => 'array', 'pemilik' => 'boolean'];
 
     public const MODUL = [

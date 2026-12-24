@@ -9,6 +9,8 @@ class DokumenBaris extends Model
 {
     protected $table = 'dokumen_baris';
 
+    protected $attributes = ['urutan' => 0, 'qty' => 10000, 'konversi' => 10000, 'harga' => 0, 'diskon_persen' => 0, 'diskon' => 0, 'diskon_global' => 0, 'jumlah' => 0, 'dpp' => 0, 'pajak' => 0, 'potongan' => 0, 'qty_terpenuhi' => 0, 'qty_ditagih' => 0];
+
     protected $guarded = ['id'];
 
     public $timestamps = false;

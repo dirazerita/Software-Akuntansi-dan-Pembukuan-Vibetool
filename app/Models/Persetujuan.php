@@ -8,6 +8,8 @@ class Persetujuan extends Dasar
 {
     protected $table = 'persetujuan';
 
+    protected $attributes = ['status' => 'menunggu'];
+
     public function peran(): BelongsTo
     {
         return $this->belongsTo(Peran::class);

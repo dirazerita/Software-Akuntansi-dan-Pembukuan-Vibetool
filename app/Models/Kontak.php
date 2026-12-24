@@ -9,6 +9,8 @@ class Kontak extends Dasar
 {
     protected $table = 'kontak';
 
+    protected $attributes = ['pelanggan' => false, 'pemasok' => false, 'karyawan' => false, 'sales' => false, 'termin_hari' => 0, 'batas_kredit' => 0, 'diskon_persen' => 0, 'komisi_persen' => 0, 'poin' => 0, 'aktif' => true];
+
     protected $casts = ['kustom' => 'array', 'pelanggan' => 'boolean', 'pemasok' => 'boolean', 'karyawan' => 'boolean', 'sales' => 'boolean', 'aktif' => 'boolean'];
 
     protected $hidden = ['token'];
