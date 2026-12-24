@@ -113,6 +113,32 @@ jobs:
           $p = Start-Process -FilePath "$t\Akuntansi Vibetool.exe" -ArgumentList "--uji=$u" -PassThru -Wait
           if (Test-Path "$u\hasil.json") { Get-Content "$u\hasil.json" }
           if ($p.ExitCode -ne 0) { throw "Uji setelah dipasang gagal: $($p.ExitCode)" }
+      - name: Perbarui dari versi 1.0.0 tanpa kehilangan data
+        shell: pwsh
+        timeout-minutes: 12
+        working-directory: desktop
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.0.0 --repo $env:GITHUB_REPOSITORY --pattern '*Setup-1.0.0.exe' --pattern 'SHA256SUMS.txt' --dir lama
+          $f = Get-ChildItem lama\*Setup*.exe | Select-Object -First 1
+          $h = (Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower()
+          if (-not (Select-String -Path lama\SHA256SUMS.txt -Pattern $h -Quiet)) { throw 'Sidik jari Setup 1.0.0 tidak cocok.' }
+          $t = "C:\Uji Naik\Akuntansi"
+          New-Item -ItemType Directory -Force naik | Out-Null
+          $u = (Resolve-Path naik).Path
+          Start-Process -FilePath $f.FullName -ArgumentList "/S", "/D=$t" -Wait
+          $p = Start-Process -FilePath "$t\Akuntansi Vibetool.exe" -ArgumentList "--uji=$u" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { Get-Content "$u\hasil.json"; throw "Versi 1.0.0 gagal dijalankan: $($p.ExitCode)" }
+          Copy-Item "$u\hasil.json" "$u\hasil-1.0.0.json"
+          Copy-Item "$u\data\akuntansi.sqlite*" -Destination (New-Item -ItemType Directory -Force "$u\sebelum").FullName
+          $s = Get-ChildItem hasil\*Setup*.exe | Select-Object -First 1
+          Start-Process -FilePath $s.FullName -ArgumentList "/S", "/D=$t" -Wait
+          $p = Start-Process -FilePath "$t\Akuntansi Vibetool.exe" -ArgumentList "--uji=$u", "--uji-lanjut" -PassThru -Wait
+          if (Test-Path "$u\hasil.json") { Get-Content "$u\hasil.json" }
+          if ($p.ExitCode -ne 0) { throw "Uji setelah pembaruan gagal: $($p.ExitCode)" }
+          php ..\tests\bandingkan-basis.php "$u\sebelum\akuntansi.sqlite" "$u\sesudah.sqlite"
+          if ($LASTEXITCODE -ne 0) { throw 'Ada data 1.0.0 yang berubah atau hilang.' }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -121,6 +147,8 @@ jobs:
             desktop/uji/*.png
             desktop/uji/hasil.json
             desktop/uji/data/penyimpanan/logs/*
+            desktop/naik/*.png
+            desktop/naik/*.json
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:

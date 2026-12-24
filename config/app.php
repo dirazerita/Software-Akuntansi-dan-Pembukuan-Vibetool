@@ -30,7 +30,7 @@ return [
     'izinkan_daftar' => (bool) env('IZINKAN_DAFTAR', true),
 
     /* true di aplikasi Windows: data tersimpan di komputer itu sendiri. */
-    'versi' => '1.0.0',
+    'versi' => '1.1.0',
 
     // Alamat proksi yang dipercaya, dipisah koma, atau * bila semua permintaan lewat proksi.
     'proksi' => env('TRUSTED_PROXIES'),

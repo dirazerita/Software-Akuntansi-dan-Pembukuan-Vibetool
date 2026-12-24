@@ -28,7 +28,7 @@ o += ['## Yang belum ada atau baru sebagian', '']
 for _, k in urut:
     if S[k]['status'] in ('belum', 'sebagian'):
         o.append(f'- **{S[k]["nama"]}** ({LABEL[S[k]["status"]].lower()}; ada di {sum(k in p["fitur"] for p in P)} produk). {S[k]["di"]}'.rstrip())
-o += ['', 'Fitur lain milik sebagian pesaing yang juga belum dibuat: e-Meterai, tanda tangan digital, retensi konstruksi, BOM bertingkat dan perintah kerja, perencanaan kebutuhan bahan, metode LIFO, poin dan voucher pelanggan, kasir luring di versi web, deteksi anomali otomatis, faktur elektronik Peppol, PPOB, kartu virtual, pembiayaan, dan toko plugin.', '']
+o += ['', 'Fitur lain milik sebagian pesaing yang juga belum dibuat: e-Meterai, tanda tangan digital, BOM bertingkat dan perintah kerja, perencanaan kebutuhan bahan, metode LIFO, poin dan voucher pelanggan, kasir luring di versi web, deteksi anomali otomatis, faktur elektronik Peppol, PPOB, kartu virtual, pembiayaan, dan toko plugin.', '']
 g0 = None
 for g, k in urut:
     if g != g0:

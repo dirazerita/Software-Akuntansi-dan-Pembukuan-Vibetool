@@ -555,38 +555,38 @@
   "nama": "Asisten tanya jawab"
  },
  "laporan_kustom": {
-  "status": "sebagian",
-  "di": "Saringan laporan bisa disimpan. Belum ada penyusun kolom bebas",
+  "status": "ada",
+  "di": "Laporan, Susun laporan sendiri: 8 sumber data, kolom, kelompok, saringan, dan kolom hitungan",
   "nama": "Laporan buatan sendiri"
  },
  "marketplace": {
-  "status": "sebagian",
-  "di": "Penjualan marketplace masuk lewat impor Excel. Belum tersambung ke akun toko",
+  "status": "kunci",
+  "di": "Penjualan, Pesanan toko daring. Unggah berkas Seller Center langsung bisa dipakai. Sambungan langsung ke Shopee, TikTok Shop, Tokopedia, dan Lazada butuh akun developer Anda; WooCommerce cukup kunci dari toko Anda. Baru diuji dengan server tiruan",
   "nama": "Sambungan marketplace"
  },
  "android_ios": {
   "status": "sebagian",
-  "di": "Tampilan HP dan bisa dipasang ke layar utama. Belum ada aplikasi di Play Store atau App Store",
+  "di": "Aplikasi Android dan iPhone untuk membuka versi web, dengan kamera barcode, unduhan, cetak, dan kunci layar. Belum terbit di Play Store atau App Store, dan pemberitahuan baru ada di Android",
   "nama": "Aplikasi Android dan iOS"
  },
  "bank_feed": {
-  "status": "belum",
-  "di": "Butuh kerja sama dengan bank atau penyedia data. Penggantinya impor mutasi",
+  "status": "kunci",
+  "di": "Pengaturan, Sambungan. Lewat Moota, Mutasibank, atau API bank langsung dengan akun Anda. Baru diuji dengan server tiruan",
   "nama": "Mutasi bank otomatis"
  },
  "lapor_pajak": {
-  "status": "belum",
-  "di": "Butuh izin sebagai penyedia jasa aplikasi pajak. Penggantinya unggah XML ke Coretax",
+  "status": "sebagian",
+  "di": "Faktur pajak, bukti potong, kode billing, dan SPT Masa PPN lewat PJAP Sipajak dengan akun Anda; baru diuji dengan server tiruan. SPT PPh 21 dan unifikasi tetap diunggah ke Coretax",
   "nama": "Lapor pajak langsung"
  },
  "portal_pemasok": {
-  "status": "belum",
-  "di": "",
+  "status": "ada",
+  "di": "Halaman pemasok: isi harga, jawab pesanan, kirim tagihan, dan lihat pembayaran",
   "nama": "Portal pemasok"
  },
  "multi_bahasa": {
-  "status": "belum",
-  "di": "Seluruh aplikasi berbahasa Indonesia",
+  "status": "ada",
+  "di": "Indonesia dan Inggris, juga untuk faktur dan portal tiap pelanggan",
   "nama": "Pilihan bahasa"
  }
 }

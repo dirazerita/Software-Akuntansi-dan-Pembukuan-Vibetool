@@ -195,6 +195,24 @@ async function uji() {
     return hasil;
 }
 
+/** Uji pembaruan: membuka data yang dibuat versi sebelumnya, masuk dengan akun lama, dan membuka halaman baru. */
+async function ujiLanjut() {
+    const hasil = {}, w = jendela.webContents, js = (x) => w.executeJavaScript(x);
+    const siap = () => new Promise((r) => w.once('did-finish-load', () => setTimeout(r, 900)));
+    hasil.versi = app.getVersion();
+    hasil.cadanganSebelum = fs.readdirSync(simpanan).length;
+    const surel = (await artisan('akuntansi:pengguna')).trim().split(/\s+/).find((x) => x.includes('@'));
+    const sandi = (await artisan('akuntansi:sandi', surel)).match(/baru: (\S+)/)[1];
+    let s = siap(); w.loadURL(alamat + '/masuk'); await s;
+    s = siap(); await js(`document.querySelector('[name=email]').value=${JSON.stringify(surel)}; document.querySelector('[name=password]').value=${JSON.stringify(sandi)}; document.querySelector('[name=password]').form.submit()`); await s;
+    hasil.setelahMasuk = new URL(w.getURL()).pathname;
+    for (const u of ['/', '/laporan/neraca', '/dokumen/daftar/faktur_jual', '/sambungan', '/toko', '/pajak/kirim', '/laporan/rakitan']) hasil[u] = await js(`fetch(${JSON.stringify(u)}).then(r=>r.status+' '+new URL(r.url).pathname)`);
+    fs.writeFileSync(path.join(ujian, 'lanjut.png'), (await jendela.capturePage()).toPNG());
+    const t = path.join(ujian, 'sesudah.sqlite'); fs.rmSync(t, { force: true }); await artisan('akuntansi:salin', t);
+    hasil.lolos = hasil.setelahMasuk === '/' && hasil.cadanganSebelum > 0 && Object.entries(hasil).every(([k, v]) => !k.startsWith('/') || v === `200 ${k}`);
+    return hasil;
+}
+
 async function mulai() {
     const kunci = siapkanFolder();
     buatMenu();
@@ -228,7 +246,7 @@ else {
         try {
             await mulai();
             if (ujian) {
-                const h = await uji();
+                const h = await (process.argv.includes('--uji-lanjut') ? ujiLanjut() : uji());
                 fs.writeFileSync(path.join(ujian, 'hasil.json'), JSON.stringify(h, null, 2));
                 app.exit(h.lolos ? 0 : 1);
             }

@@ -1,6 +1,6 @@
 # Akuntansi Vibetool
 
-Software akuntansi dan pembukuan untuk usaha di Indonesia. Bisa dipakai lewat peramban di hosting sendiri, atau sebagai aplikasi Windows yang jalan tanpa internet.
+Software akuntansi dan pembukuan untuk usaha di Indonesia. Bisa dipakai lewat peramban di hosting sendiri, dari HP, atau sebagai aplikasi Windows yang jalan tanpa internet. Tampilannya berbahasa Indonesia atau Inggris.
 
 **Dibuat Oleh : Harindra Darmawan. Powered By [Vibetool.Id](https://vibetool.id)**
 
@@ -9,12 +9,13 @@ Software akuntansi dan pembukuan untuk usaha di Indonesia. Bisa dipakai lewat pe
 ## Isinya
 
 - **Penjualan:** penawaran, pesanan, surat jalan, faktur, retur, uang muka, faktur berulang, kasir, komisi, dan target
-- **Pembelian:** permintaan, pesanan, penerimaan, faktur, biaya, klaim karyawan, dan biaya impor
-- **Kas dan bank:** pembayaran, giro, impor mutasi, dan rekonsiliasi
+- **Toko daring:** pesanan Shopee, TikTok Shop, Tokopedia, Lazada, dan WooCommerce, lewat sambungan atau berkas Seller Center
+- **Pembelian:** permintaan, pesanan, penerimaan, faktur, biaya, klaim karyawan, biaya impor, dan portal pemasok
+- **Kas dan bank:** pembayaran, giro, mutasi otomatis atau impor, dan rekonsiliasi
 - **Stok:** banyak gudang, rata-rata atau FIFO, batch, nomor seri, paket, produksi, dan opname
 - **Akuntansi:** jurnal, tutup buku, anggaran, aset, pinjaman, mata uang asing, dan konsolidasi
-- **Pajak dan gaji:** PPN, PPh, PPh 21 TER, BPJS, slip gaji, dan berkas XML untuk Coretax
-- **Laporan:** 53 laporan, bisa diunduh sebagai Excel, CSV, dan PDF
+- **Pajak dan gaji:** PPN, PPh, PPh 21 TER, BPJS, slip gaji, berkas XML untuk Coretax, dan kirim lewat PJAP
+- **Laporan:** 53 laporan dan penyusun laporan sendiri, bisa diunduh sebagai Excel, CSV, dan PDF
 - **Lainnya:** peran pengguna, persetujuan, jejak perubahan, API, webhook, impor, dan cadangan
 
 Daftar lengkap, termasuk fitur pesaing yang belum dibuat, ada di [perbandingan fitur](docs/perbandingan-fitur.md).
@@ -46,6 +47,14 @@ Aplikasinya belum ditandatangani dengan sertifikat, jadi Windows bisa menampilka
 Data tersimpan di `%APPDATA%\Akuntansi Vibetool`. Salinannya dibuat sekali sehari saat aplikasi dibuka, dan 14 yang terakhir disimpan. Menu **Berkas** menyediakan salinan manual dan pemulihan. Menu **Bantuan** bisa membuat kata sandi baru.
 
 Fitur yang butuh alamat publik tidak bekerja di versi Windows: tautan faktur untuk pelanggan, bayar daring, dan webhook masuk.
+
+## Aplikasi HP
+
+Folder `android` dan `ios` berisi aplikasi untuk Android 8 ke atas dan iPhone dengan iOS 17 ke atas. Keduanya membuka versi web di hosting Anda, ditambah pemindai barcode, foto nota, unduhan, cetak, dan kunci layar. Android juga memberi tahu saat ada kabar baru. Aplikasi HP tidak bisa membuka data dari aplikasi Windows.
+
+- **Android, untuk dicoba:** ambil `Akuntansi-Vibetool-Android` dari halaman Actions. APK uji coba ditandatangani kunci sekali pakai, jadi hapus dulu yang lama sebelum memasang yang baru.
+- **Android, untuk dibagikan:** buat kunci dengan `keytool -genkeypair -v -keystore rilis.jks -alias akuntansi -keyalg RSA -keysize 2048 -validity 10000`. Simpan isinya di **Settings, Secrets** repo sebagai `ANDROID_KUNCI_BASE64` (hasil `base64 -w0 rilis.jks`), `ANDROID_KUNCI_SANDI`, dan `ANDROID_KUNCI_ALIAS`. Actions lalu membuat APK dan AAB untuk Play Store. Jangan sampai kunci ini hilang.
+- **iPhone:** buka `ios/AkuntansiVibetool.xcodeproj` di Xcode 16 atau lebih baru, pilih tim Apple Developer Anda, lalu Archive.
 
 ## Memasang di hosting
 
@@ -89,7 +98,7 @@ Kunci `APP_KEY` dipakai menyandikan kunci integrasi dan verifikasi dua langkah. 
 
 ## Yang perlu akun Anda sendiri
 
-Semuanya mati sampai kuncinya diisi di **Pengaturan, Integrasi dan API**:
+Semuanya mati sampai kuncinya diisi di **Pengaturan, Integrasi dan API** atau **Pengaturan, Sambungan**:
 
 | Fitur | Yang diperlukan |
 | --- | --- |
@@ -97,8 +106,12 @@ Semuanya mati sampai kuncinya diisi di **Pengaturan, Integrasi dan API**:
 | WhatsApp otomatis | Fonnte atau WhatsApp Cloud API |
 | Asisten dan baca struk | Kunci API Anthropic, biayanya ditagih ke akun Anda |
 | Email | Server SMTP, diisi di `.env` |
+| Mutasi bank otomatis | Moota, Mutasibank, atau kontrak API dengan bank |
+| Pesanan marketplace otomatis | Akun developer Shopee, TikTok Shop, atau Lazada. WooCommerce cukup kunci dari toko sendiri |
+| Kirim pajak | Akun API Sipajak dan Kode Otorisasi DJP |
+| Aplikasi HP di toko aplikasi | Akun Google Play Console dan Apple Developer |
 
-Tombol kirim WhatsApp biasa langsung bisa dipakai tanpa akun tambahan.
+Tombol kirim WhatsApp biasa dan unggah berkas pesanan dari Seller Center langsung bisa dipakai tanpa akun tambahan. Syarat tiap layanan dan mana yang belum dicoba dengan akun asli ada di [catatan sambungan](docs/riset/sambungan.md).
 
 ## Pajak
 
@@ -114,11 +127,12 @@ Berkas XML disusun menurut contoh DJP, tetapi belum pernah dicoba unggah ke Core
 | `php artisan akuntansi:sandi email` | Membuat kata sandi baru |
 | `php artisan akuntansi:pengguna` | Daftar akun |
 | `php artisan akuntansi:harian` | Pekerjaan harian, aman diulang |
+| `php artisan akuntansi:sambungan` | Mengambil mutasi dan pesanan, jalan sendiri lewat cron |
 | `php artisan akuntansi:salin berkas.sqlite` | Menyalin basis data SQLite |
 | `npm install && npm run build` | Membangun ulang tampilan setelah mengubah CSS atau JS |
 
 ## Menerbitkan versi baru
 
-Naikkan nomor di `config/app.php` dan `desktop/package.json`, lalu tulis catatannya di `docs/rilis/<versi>.md`. Setelah itu buka **Actions**, **Uji dan bangun**, **Run workflow**, dan isi nomor versinya. Rilis hanya terbit bila semua uji lulus.
+Naikkan nomor di `config/app.php`, `desktop/package.json`, dan `MARKETING_VERSION` di proyek iOS, lalu tulis catatannya di `docs/rilis/<versi>.md`. Setelah itu buka **Actions**, **Uji dan bangun**, **Run workflow**, dan isi nomor versinya. Rilis hanya terbit bila semua uji lulus.
 
 Struktur kode dan aturan pengembangannya ada di [CLAUDE.md](CLAUDE.md).

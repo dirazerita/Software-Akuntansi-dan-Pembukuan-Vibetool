@@ -118,7 +118,13 @@ final class MesinToko
 
             return 'dicatat';
         } catch (GalatAkuntansi $e) {
-            $o->refresh()->update(['galat' => mb_substr($e->getMessage(), 0, 500)]);
+            $dulu = [$o->getRawOriginal('status'), $o->getRawOriginal('pembayaran_id')];
+            $o->refresh();
+            // Proses lain, misalnya webhook, sudah menyelesaikannya lebih dulu.
+            if ($dulu !== [$o->getRawOriginal('status'), $o->getRawOriginal('pembayaran_id')]) {
+                return null;
+            }
+            $o->update(['galat' => mb_substr($e->getMessage(), 0, 500)]);
 
             return 'tertahan';
         }
@@ -196,23 +202,30 @@ final class MesinToko
         if (! $a['akun_id']) {
             throw new GalatAkuntansi('Pilih akun penerima uang '.self::KANAL[$o->kanal].' di pengaturan toko.');
         }
-        DB::transaction(function () use ($o, $a, $d) {
+
+        return DB::transaction(function () use ($o, $a, $d) {
             Konteks::kunci($o);
             $d->refresh();
             $sisa = $d->sisa();
+            if (PesananToko::whereKey($o->id)->value('pembayaran_id') || $sisa <= 0) {
+                return false;
+            }
             $cair = $o->cair ?? $sisa;
             $b = MesinPembayaran::simpan(['arah' => 'terima', 'tanggal' => ($o->cair_pada ?? $o->tanggal)->toDateString(), 'kontak_id' => $d->kontak_id, 'akun_kas_id' => $a['akun_id'], 'metode' => 'transfer', 'referensi' => $o->nomor,
                 'biaya_admin' => $sisa - $cair, 'akun_biaya_id' => $a['biaya_id'] ?: self::akunBiaya()->id, 'alokasi' => [['dokumen_id' => $d->id, 'jumlah' => $sisa]]]);
             $o->update(['pembayaran_id' => $b->id, 'galat' => null]);
-        });
 
-        return true;
+            return true;
+        });
     }
 
     private static function batal(PesananToko $o): bool
     {
         if ($o->status === 'baru') {
-            $o->update(['status' => 'batal', 'galat' => null]);
+            DB::transaction(function () use ($o) {
+                Konteks::kunci($o);
+                $o->update(['status' => 'batal', 'galat' => null]);
+            });
 
             return true;
         }
