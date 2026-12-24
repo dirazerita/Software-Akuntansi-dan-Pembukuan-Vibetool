@@ -2,7 +2,7 @@
 
 namespace App\Akuntansi;
 
-use RuntimeException;
+use InvalidArgumentException;
 
 /** Kesalahan yang aman ditampilkan apa adanya ke pengguna. */
-class GalatAkuntansi extends RuntimeException {}
+class GalatAkuntansi extends InvalidArgumentException {}

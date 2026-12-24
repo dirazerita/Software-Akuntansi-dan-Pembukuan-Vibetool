@@ -72,7 +72,7 @@ final class Uang
                 $s = str_replace('.', '', $s);
             }
             if (! preg_match('/^\d*(\.\d*)?$/', $s) || $s === '' || $s === '.') {
-                throw new InvalidArgumentException("Angka tidak dikenal: {$nilai}");
+                throw new GalatAkuntansi("Angka tidak dikenal: {$nilai}");
             }
             $nilai = ($negatif ? '-' : '').$s;
         }
@@ -81,7 +81,7 @@ final class Uang
         $digit = strlen((string) $skala) - 1;
         $pecahan = str_pad($pecahan, $digit + 1, '0');
         if (strlen(ltrim($bulat, '0')) > 15) {
-            throw new InvalidArgumentException('Angka terlalu besar.');
+            throw new GalatAkuntansi('Angka terlalu besar.');
         }
         $hasil = (int) $bulat * $skala + (int) substr($pecahan, 0, $digit);
         if ((int) $pecahan[$digit] >= 5) {
