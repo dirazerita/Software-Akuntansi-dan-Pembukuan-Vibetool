@@ -242,7 +242,8 @@ jobs:
 
   ios:
     needs: uji
-    runs-on: macos-15
+    # Mac Apple Silicon di GitHub sering penuh dan pekerjaannya dibatalkan setelah 15 menit menunggu.
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
